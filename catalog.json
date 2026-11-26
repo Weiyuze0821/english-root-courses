@@ -841,6 +841,801 @@
           "meaning": "监督；管理；指导"
         }
       ]
+    },
+    {
+      "id": "not-mot-scenes",
+      "title": "not / mot",
+      "order": 11,
+      "status": "ready",
+      "description": "从消息、记号和想法，到职位变化、动机与情绪。",
+      "roots": [
+        {
+          "id": "not",
+          "label": "not · 知道",
+          "meaning": "知道"
+        },
+        {
+          "id": "mot",
+          "label": "mot · 动",
+          "meaning": "动"
+        }
+      ],
+      "wordCount": 11,
+      "coreWordCount": 11,
+      "supplementWordCount": 0,
+      "href": "courses/not-mot/output/lesson.html",
+      "words": [
+        {
+          "word": "notify",
+          "root": "not",
+          "meaning": "通知；告知"
+        },
+        {
+          "word": "note",
+          "root": "not",
+          "meaning": "笔记；便条；注意到"
+        },
+        {
+          "word": "notice",
+          "root": "not",
+          "meaning": "注意到；通知；公告"
+        },
+        {
+          "word": "notion",
+          "root": "not",
+          "meaning": "想法；概念"
+        },
+        {
+          "word": "notorious",
+          "root": "not",
+          "meaning": "臭名昭著的；因坏事闻名的"
+        },
+        {
+          "word": "promote",
+          "root": "mot",
+          "meaning": "提升；晋升；促进"
+        },
+        {
+          "word": "demote",
+          "root": "mot",
+          "meaning": "降职；降低等级"
+        },
+        {
+          "word": "remote",
+          "root": "mot",
+          "meaning": "遥远的；偏僻的"
+        },
+        {
+          "word": "emotion",
+          "root": "mot",
+          "meaning": "情感；情绪"
+        },
+        {
+          "word": "motive",
+          "root": "mot",
+          "meaning": "动机；原因"
+        },
+        {
+          "word": "motivate",
+          "root": "mot",
+          "meaning": "激励；促使"
+        }
+      ]
+    },
+    {
+      "id": "spr-sign-scenes",
+      "title": "spr / sign",
+      "order": 12,
+      "status": "ready",
+      "description": "展开、喷洒与火花的画面联想，再看标记怎样传递意义。",
+      "roots": [
+        {
+          "id": "spr",
+          "label": "spr · 散开（字头与画面联想）",
+          "meaning": "散开（字头与画面联想）"
+        },
+        {
+          "id": "sign",
+          "label": "sign · 标记",
+          "meaning": "标记"
+        }
+      ],
+      "wordCount": 11,
+      "coreWordCount": 11,
+      "supplementWordCount": 0,
+      "href": "courses/spr-sign/output/lesson.html",
+      "words": [
+        {
+          "word": "spread",
+          "root": "spr",
+          "meaning": "展开；铺开；传播"
+        },
+        {
+          "word": "spray",
+          "root": "spr",
+          "meaning": "喷洒；喷雾"
+        },
+        {
+          "word": "spark",
+          "root": "spr",
+          "meaning": "火花；引发（动词）"
+        },
+        {
+          "word": "sign",
+          "root": "sign",
+          "meaning": "标志；签字"
+        },
+        {
+          "word": "signature",
+          "root": "sign",
+          "meaning": "签名"
+        },
+        {
+          "word": "significant",
+          "root": "sign",
+          "meaning": "重要的；显著的"
+        },
+        {
+          "word": "signify",
+          "root": "sign",
+          "meaning": "表示；意味着；象征"
+        },
+        {
+          "word": "signal",
+          "root": "sign",
+          "meaning": "信号；发信号"
+        },
+        {
+          "word": "assign",
+          "root": "sign",
+          "meaning": "分配；布置"
+        },
+        {
+          "word": "resign",
+          "root": "sign",
+          "meaning": "辞职；正式放弃职位"
+        },
+        {
+          "word": "design",
+          "root": "sign",
+          "meaning": "设计；设计方案"
+        }
+      ]
+    },
+    {
+      "id": "spect-serve-scenes",
+      "title": "spect / serve",
+      "order": 13,
+      "status": "ready",
+      "description": "仔细看、向前看，以及保留、保护和节约；辨清deserve的另一来源。",
+      "roots": [
+        {
+          "id": "spect",
+          "label": "spect · 看",
+          "meaning": "看"
+        },
+        {
+          "id": "serve",
+          "label": "serve · 保持 / 保护（deserve另辨）",
+          "meaning": "保持 / 保护（deserve另辨）"
+        }
+      ],
+      "wordCount": 10,
+      "coreWordCount": 10,
+      "supplementWordCount": 0,
+      "href": "courses/spect-serve/output/lesson.html",
+      "words": [
+        {
+          "word": "inspect",
+          "root": "spect",
+          "meaning": "检查；仔细查看"
+        },
+        {
+          "word": "expect",
+          "root": "spect",
+          "meaning": "预期；期待"
+        },
+        {
+          "word": "suspect",
+          "root": "spect",
+          "meaning": "怀疑；嫌疑人（名词）"
+        },
+        {
+          "word": "respect",
+          "root": "spect",
+          "meaning": "尊重；尊敬"
+        },
+        {
+          "word": "prospect",
+          "root": "spect",
+          "meaning": "前景；将来可能发生的事"
+        },
+        {
+          "word": "reserve",
+          "root": "serve",
+          "meaning": "预订；保留"
+        },
+        {
+          "word": "preserve",
+          "root": "serve",
+          "meaning": "保护；保存"
+        },
+        {
+          "word": "conserve",
+          "root": "serve",
+          "meaning": "节约；保护；避免浪费"
+        },
+        {
+          "word": "observe",
+          "root": "serve",
+          "meaning": "观察；遵守"
+        },
+        {
+          "word": "deserve",
+          "root": "serve",
+          "meaning": "值得；应得"
+        }
+      ]
+    },
+    {
+      "id": "tribute-priv-scenes",
+      "title": "tribute / priv",
+      "order": 14,
+      "status": "ready",
+      "description": "共同贡献、分别分发、归因于原因；从日记、窗帘理解私人空间。",
+      "roots": [
+        {
+          "id": "tribute",
+          "label": "tribute · 给予 / 分配",
+          "meaning": "给予 / 分配"
+        },
+        {
+          "id": "priv",
+          "label": "priv · 个人 / 单独",
+          "meaning": "个人 / 单独"
+        }
+      ],
+      "wordCount": 7,
+      "coreWordCount": 7,
+      "supplementWordCount": 0,
+      "href": "courses/tribute-priv/output/lesson.html",
+      "words": [
+        {
+          "word": "contribute",
+          "root": "tribute",
+          "meaning": "贡献；促成"
+        },
+        {
+          "word": "distribute",
+          "root": "tribute",
+          "meaning": "分发；分配"
+        },
+        {
+          "word": "attribute",
+          "root": "tribute",
+          "meaning": "把……归因于；认为是……所作"
+        },
+        {
+          "word": "private",
+          "root": "priv",
+          "meaning": "私人的；不公开的"
+        },
+        {
+          "word": "privacy",
+          "root": "priv",
+          "meaning": "隐私；不受打扰的状态"
+        },
+        {
+          "word": "privilege",
+          "root": "priv",
+          "meaning": "特权；特殊待遇"
+        },
+        {
+          "word": "deprive",
+          "root": "priv",
+          "meaning": "剥夺；使失去"
+        }
+      ]
+    },
+    {
+      "id": "mit-struct-scenes",
+      "title": "mit / struct",
+      "order": 15,
+      "status": "ready",
+      "description": "看信息被送进、送出和传输；用积木桥梁理解建造、结构与阻挡。",
+      "roots": [
+        {
+          "id": "mit",
+          "label": "mit · 送",
+          "meaning": "送"
+        },
+        {
+          "id": "struct",
+          "label": "struct · 建造",
+          "meaning": "建造"
+        }
+      ],
+      "wordCount": 11,
+      "coreWordCount": 11,
+      "supplementWordCount": 0,
+      "href": "courses/mit-struct/output/lesson.html",
+      "words": [
+        {
+          "word": "submit",
+          "root": "mit",
+          "meaning": "提交；屈服"
+        },
+        {
+          "word": "commit",
+          "root": "mit",
+          "meaning": "投入；承诺；犯下"
+        },
+        {
+          "word": "permit",
+          "root": "mit",
+          "meaning": "允许"
+        },
+        {
+          "word": "transmit",
+          "root": "mit",
+          "meaning": "传输；传播"
+        },
+        {
+          "word": "admit",
+          "root": "mit",
+          "meaning": "承认；准许进入"
+        },
+        {
+          "word": "emit",
+          "root": "mit",
+          "meaning": "发出；散发"
+        },
+        {
+          "word": "structure",
+          "root": "struct",
+          "meaning": "结构"
+        },
+        {
+          "word": "construct",
+          "root": "struct",
+          "meaning": "建造；构建"
+        },
+        {
+          "word": "destruct",
+          "root": "struct",
+          "meaning": "毁坏（常见于 self-destruct）"
+        },
+        {
+          "word": "instruct",
+          "root": "struct",
+          "meaning": "指导；教导"
+        },
+        {
+          "word": "obstruct",
+          "root": "struct",
+          "meaning": "阻挡；妨碍"
+        }
+      ]
+    },
+    {
+      "id": "volve-dict-scenes",
+      "title": "volve / dict",
+      "order": 16,
+      "status": "ready",
+      "description": "用模型、丝带理解卷转与发展；对照预测、反驳、指示和奉献的真实用法。",
+      "roots": [
+        {
+          "id": "volve",
+          "label": "volve · 卷 / 转",
+          "meaning": "卷 / 转"
+        },
+        {
+          "id": "dict",
+          "label": "dict · 说（含指示词族对照）",
+          "meaning": "说（含指示词族对照）"
+        }
+      ],
+      "wordCount": 11,
+      "coreWordCount": 11,
+      "supplementWordCount": 0,
+      "href": "courses/volve-dict/output/lesson.html",
+      "words": [
+        {
+          "word": "involve",
+          "root": "volve",
+          "meaning": "涉及；使参与"
+        },
+        {
+          "word": "evolve",
+          "root": "volve",
+          "meaning": "逐渐发展；进化"
+        },
+        {
+          "word": "revolve",
+          "root": "volve",
+          "meaning": "旋转；绕转"
+        },
+        {
+          "word": "devolve",
+          "root": "volve",
+          "meaning": "移交；下放"
+        },
+        {
+          "word": "convolve",
+          "root": "volve",
+          "meaning": "卷绕；盘绕"
+        },
+        {
+          "word": "predict",
+          "root": "dict",
+          "meaning": "预测"
+        },
+        {
+          "word": "contradict",
+          "root": "dict",
+          "meaning": "反驳；与……矛盾"
+        },
+        {
+          "word": "indicate",
+          "root": "dict",
+          "meaning": "指示；表明"
+        },
+        {
+          "word": "addict",
+          "root": "dict",
+          "meaning": "使上瘾；使沉迷"
+        },
+        {
+          "word": "dedicate",
+          "root": "dict",
+          "meaning": "奉献；把……用于"
+        },
+        {
+          "word": "indict",
+          "root": "dict",
+          "meaning": "起诉；正式控告"
+        }
+      ]
+    },
+    {
+      "id": "scribe-pel-scenes",
+      "title": "scribe / script · pel",
+      "order": 17,
+      "status": "ready",
+      "description": "描述、记录与不同方向的推动：从真实动作理解前缀。",
+      "roots": [
+        {
+          "id": "scribe",
+          "label": "scribe / script · 写",
+          "meaning": "写"
+        },
+        {
+          "id": "pel",
+          "label": "pel · 推",
+          "meaning": "推"
+        }
+      ],
+      "wordCount": 12,
+      "coreWordCount": 12,
+      "supplementWordCount": 0,
+      "href": "courses/scribe-pel/output/lesson.html",
+      "words": [
+        {
+          "word": "describe",
+          "root": "scribe",
+          "meaning": "描述"
+        },
+        {
+          "word": "prescribe",
+          "root": "scribe",
+          "meaning": "开处方；规定"
+        },
+        {
+          "word": "subscribe",
+          "root": "scribe",
+          "meaning": "订阅"
+        },
+        {
+          "word": "transcribe",
+          "root": "scribe",
+          "meaning": "转写；抄录"
+        },
+        {
+          "word": "inscribe",
+          "root": "scribe",
+          "meaning": "铭刻；题写"
+        },
+        {
+          "word": "ascribe",
+          "root": "scribe",
+          "meaning": "把……归因于；认为出自"
+        },
+        {
+          "word": "expel",
+          "root": "pel",
+          "meaning": "驱逐；排出"
+        },
+        {
+          "word": "propel",
+          "root": "pel",
+          "meaning": "推动；推进"
+        },
+        {
+          "word": "compel",
+          "root": "pel",
+          "meaning": "强迫；迫使"
+        },
+        {
+          "word": "dispel",
+          "root": "pel",
+          "meaning": "消除；驱散"
+        },
+        {
+          "word": "impel",
+          "root": "pel",
+          "meaning": "驱使；促使"
+        },
+        {
+          "word": "repel",
+          "root": "pel",
+          "meaning": "击退；排斥；使厌恶"
+        }
+      ]
+    },
+    {
+      "id": "fer-her-scenes",
+      "title": "fer · her / hes",
+      "order": 18,
+      "status": "ready",
+      "description": "带来、转移与粘附；辨清 inherit 和 inherent 的来源差别。",
+      "roots": [
+        {
+          "id": "fer",
+          "label": "fer · 带 / 承受",
+          "meaning": "带 / 承受"
+        },
+        {
+          "id": "her",
+          "label": "her / hes · 粘 / 坚持",
+          "meaning": "粘 / 坚持"
+        }
+      ],
+      "wordCount": 13,
+      "coreWordCount": 13,
+      "supplementWordCount": 0,
+      "href": "courses/fer-her/output/lesson.html",
+      "words": [
+        {
+          "word": "confer",
+          "root": "fer",
+          "meaning": "商讨；授予"
+        },
+        {
+          "word": "prefer",
+          "root": "fer",
+          "meaning": "更喜欢"
+        },
+        {
+          "word": "differ",
+          "root": "fer",
+          "meaning": "不同；有分歧"
+        },
+        {
+          "word": "transfer",
+          "root": "fer",
+          "meaning": "转移；调动；转乘"
+        },
+        {
+          "word": "infer",
+          "root": "fer",
+          "meaning": "推断；推论"
+        },
+        {
+          "word": "refer",
+          "root": "fer",
+          "meaning": "参考；提及；转介"
+        },
+        {
+          "word": "suffer",
+          "root": "fer",
+          "meaning": "遭受；受苦"
+        },
+        {
+          "word": "adhere",
+          "root": "her",
+          "meaning": "粘附；坚持；遵守"
+        },
+        {
+          "word": "adherence",
+          "root": "her",
+          "meaning": "遵守；坚持；粘附"
+        },
+        {
+          "word": "coherent",
+          "root": "her",
+          "meaning": "连贯的；有条理的"
+        },
+        {
+          "word": "inherent",
+          "root": "her",
+          "meaning": "固有的；内在的"
+        },
+        {
+          "word": "inherit",
+          "root": "her",
+          "meaning": "继承；遗传获得；接手"
+        },
+        {
+          "word": "adhesive",
+          "root": "her",
+          "meaning": "有粘性的；粘合剂"
+        }
+      ]
+    },
+    {
+      "id": "rupt-tinct-scenes",
+      "title": "rupt · tinct / tinguish",
+      "order": 19,
+      "status": "ready",
+      "description": "打断与扰乱，再分别理解灭绝、区分和本能的历史线索。",
+      "roots": [
+        {
+          "id": "rupt",
+          "label": "rupt · 破 / 断",
+          "meaning": "破 / 断"
+        },
+        {
+          "id": "tinct",
+          "label": "tinct / tinguish · 分别辨义",
+          "meaning": "分别辨义"
+        }
+      ],
+      "wordCount": 10,
+      "coreWordCount": 10,
+      "supplementWordCount": 0,
+      "href": "courses/rupt-tinct/output/lesson.html",
+      "words": [
+        {
+          "word": "bankrupt",
+          "root": "rupt",
+          "meaning": "破产的；破产者"
+        },
+        {
+          "word": "erupt",
+          "root": "rupt",
+          "meaning": "喷发；爆发"
+        },
+        {
+          "word": "corrupt",
+          "root": "rupt",
+          "meaning": "腐败的；使腐败；损坏"
+        },
+        {
+          "word": "interrupt",
+          "root": "rupt",
+          "meaning": "打断；中断"
+        },
+        {
+          "word": "abrupt",
+          "root": "rupt",
+          "meaning": "突然的；唐突的"
+        },
+        {
+          "word": "disrupt",
+          "root": "rupt",
+          "meaning": "扰乱；使中断"
+        },
+        {
+          "word": "extinct",
+          "root": "tinct",
+          "meaning": "灭绝的；不再存在的"
+        },
+        {
+          "word": "distinct",
+          "root": "tinct",
+          "meaning": "明显不同的；清晰的"
+        },
+        {
+          "word": "instinct",
+          "root": "tinct",
+          "meaning": "本能；直觉"
+        },
+        {
+          "word": "distinguish",
+          "root": "tinct",
+          "meaning": "辨别；区分"
+        }
+      ]
+    },
+    {
+      "id": "fine-tain-scenes",
+      "title": "fine / tain",
+      "order": 20,
+      "status": "ready",
+      "description": "用有限的票、划出的边界和装水的海绵理解限度与保持。",
+      "roots": [
+        {
+          "id": "fine",
+          "label": "fin / fine · 边界、限度",
+          "meaning": "边界、限度"
+        },
+        {
+          "id": "tain",
+          "label": "tain · 拿住、保持",
+          "meaning": "拿住、保持"
+        }
+      ],
+      "wordCount": 13,
+      "coreWordCount": 13,
+      "supplementWordCount": 0,
+      "href": "courses/fine-tain/output/lesson.html",
+      "words": [
+        {
+          "word": "finite",
+          "root": "fine",
+          "meaning": "有限的"
+        },
+        {
+          "word": "infinite",
+          "root": "fine",
+          "meaning": "无限的"
+        },
+        {
+          "word": "define",
+          "root": "fine",
+          "meaning": "界定；下定义"
+        },
+        {
+          "word": "confine",
+          "root": "fine",
+          "meaning": "限制在某个范围内"
+        },
+        {
+          "word": "refine",
+          "root": "fine",
+          "meaning": "改进；提纯"
+        },
+        {
+          "word": "obtain",
+          "root": "tain",
+          "meaning": "获得"
+        },
+        {
+          "word": "retain",
+          "root": "tain",
+          "meaning": "保留；留住"
+        },
+        {
+          "word": "maintain",
+          "root": "tain",
+          "meaning": "维持；保养"
+        },
+        {
+          "word": "sustain",
+          "root": "tain",
+          "meaning": "支撑；维持"
+        },
+        {
+          "word": "entertain",
+          "root": "tain",
+          "meaning": "使开心；款待"
+        },
+        {
+          "word": "contain",
+          "root": "tain",
+          "meaning": "装有；包含"
+        },
+        {
+          "word": "attain",
+          "root": "tain",
+          "meaning": "达到（目标或水平）"
+        },
+        {
+          "word": "detain",
+          "root": "tain",
+          "meaning": "扣留；耽搁"
+        }
+      ]
     }
   ]
 }
