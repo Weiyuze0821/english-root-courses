@@ -1636,6 +1636,841 @@
           "meaning": "扣留；耽搁"
         }
       ]
+    },
+    {
+      "id": "valu-equ-scenes",
+      "title": "valu / equ",
+      "order": 21,
+      "status": "ready",
+      "description": "价值的判断与变化，以及数量、机会和价值的相等。",
+      "roots": [
+        {
+          "id": "valu",
+          "label": "valu · 价值",
+          "meaning": "价值"
+        },
+        {
+          "id": "equ",
+          "label": "equ · 相等",
+          "meaning": "相等"
+        }
+      ],
+      "wordCount": 13,
+      "coreWordCount": 13,
+      "supplementWordCount": 0,
+      "href": "courses/valu-equ/output/lesson.html",
+      "words": [
+        {
+          "word": "value",
+          "root": "valu",
+          "meaning": "价值；重视（动词）"
+        },
+        {
+          "word": "valuable",
+          "root": "valu",
+          "meaning": "有价值的；宝贵的"
+        },
+        {
+          "word": "evaluate",
+          "root": "valu",
+          "meaning": "评估；评价"
+        },
+        {
+          "word": "overvalue",
+          "root": "valu",
+          "meaning": "高估价值；过分重视"
+        },
+        {
+          "word": "undervalue",
+          "root": "valu",
+          "meaning": "低估价值；轻视"
+        },
+        {
+          "word": "devalue",
+          "root": "valu",
+          "meaning": "使贬值；降低价值"
+        },
+        {
+          "word": "equal",
+          "root": "equ",
+          "meaning": "相等的；平等的"
+        },
+        {
+          "word": "equality",
+          "root": "equ",
+          "meaning": "平等；相等"
+        },
+        {
+          "word": "equation",
+          "root": "equ",
+          "meaning": "等式；方程式"
+        },
+        {
+          "word": "equivalent",
+          "root": "equ",
+          "meaning": "等值的；等同的"
+        },
+        {
+          "word": "equate",
+          "root": "equ",
+          "meaning": "等同；认为相等"
+        },
+        {
+          "word": "equalize",
+          "root": "equ",
+          "meaning": "使相等；拉平"
+        },
+        {
+          "word": "equator",
+          "root": "equ",
+          "meaning": "赤道"
+        }
+      ]
+    },
+    {
+      "id": "act-liter-scenes",
+      "title": "act / liter",
+      "order": 22,
+      "status": "ready",
+      "description": "行动、回应与相互作用，再从文字理解读写和文学。",
+      "roots": [
+        {
+          "id": "act",
+          "label": "act · 行动 / 做",
+          "meaning": "行动 / 做"
+        },
+        {
+          "id": "liter",
+          "label": "liter · 文字",
+          "meaning": "文字"
+        }
+      ],
+      "wordCount": 13,
+      "coreWordCount": 13,
+      "supplementWordCount": 0,
+      "href": "courses/act-liter/output/lesson.html",
+      "words": [
+        {
+          "word": "act",
+          "root": "act",
+          "meaning": "行动；表演（另义）"
+        },
+        {
+          "word": "active",
+          "root": "act",
+          "meaning": "活跃的；积极参与的"
+        },
+        {
+          "word": "activate",
+          "root": "act",
+          "meaning": "激活；启动"
+        },
+        {
+          "word": "react",
+          "root": "act",
+          "meaning": "反应；作出回应"
+        },
+        {
+          "word": "interact",
+          "root": "act",
+          "meaning": "互动；相互交流或作用"
+        },
+        {
+          "word": "enact",
+          "root": "act",
+          "meaning": "制定；通过（法律）；演出（另义）"
+        },
+        {
+          "word": "transaction",
+          "root": "act",
+          "meaning": "交易；办理事项"
+        },
+        {
+          "word": "literal",
+          "root": "liter",
+          "meaning": "字面的；按原义的"
+        },
+        {
+          "word": "literature",
+          "root": "liter",
+          "meaning": "文学；文献（另义）"
+        },
+        {
+          "word": "literary",
+          "root": "liter",
+          "meaning": "文学的；与文学有关的"
+        },
+        {
+          "word": "literacy",
+          "root": "liter",
+          "meaning": "识字能力；读写能力"
+        },
+        {
+          "word": "literate",
+          "root": "liter",
+          "meaning": "有读写能力的；识字的"
+        },
+        {
+          "word": "illiterate",
+          "root": "liter",
+          "meaning": "不识字的；缺乏读写能力的"
+        }
+      ]
+    },
+    {
+      "id": "viv-frag-scenes",
+      "title": "viv · vit · vig / frag · fract",
+      "order": 23,
+      "status": "ready",
+      "description": "恢复活力、存活和生动画面，再看易碎、裂缝与等分。",
+      "roots": [
+        {
+          "id": "viv",
+          "label": "viv / vit / vig · 生命 / 活力",
+          "meaning": "生命 / 活力"
+        },
+        {
+          "id": "frag",
+          "label": "frag / fract · 打碎 / 破裂",
+          "meaning": "打碎 / 破裂"
+        }
+      ],
+      "wordCount": 12,
+      "coreWordCount": 12,
+      "supplementWordCount": 0,
+      "href": "courses/viv-frag/output/lesson.html",
+      "words": [
+        {
+          "word": "revive",
+          "root": "viv",
+          "meaning": "恢复活力；复苏"
+        },
+        {
+          "word": "survive",
+          "root": "viv",
+          "meaning": "幸存；存活；挺过"
+        },
+        {
+          "word": "vital",
+          "root": "viv",
+          "meaning": "至关重要的；生命的"
+        },
+        {
+          "word": "vitamin",
+          "root": "viv",
+          "meaning": "维生素"
+        },
+        {
+          "word": "vigor",
+          "root": "viv",
+          "meaning": "活力；力量；精力"
+        },
+        {
+          "word": "vigorous",
+          "root": "viv",
+          "meaning": "精力充沛的；强劲的"
+        },
+        {
+          "word": "vivid",
+          "root": "viv",
+          "meaning": "生动的；鲜明的"
+        },
+        {
+          "word": "fragile",
+          "root": "frag",
+          "meaning": "易碎的；脆弱的"
+        },
+        {
+          "word": "frail",
+          "root": "frag",
+          "meaning": "脆弱的；不牢固的；虚弱的"
+        },
+        {
+          "word": "fragment",
+          "root": "frag",
+          "meaning": "碎片；片段"
+        },
+        {
+          "word": "fraction",
+          "root": "frag",
+          "meaning": "分数；一小部分"
+        },
+        {
+          "word": "fracture",
+          "root": "frag",
+          "meaning": "裂缝；断裂；骨折（另义）"
+        }
+      ]
+    },
+    {
+      "id": "audi-astr-scenes",
+      "title": "audi / astr",
+      "order": 24,
+      "status": "ready",
+      "description": "听声音、看表演，再用望远镜与太空场景理解天体词族。",
+      "roots": [
+        {
+          "id": "audi",
+          "label": "audi · 听",
+          "meaning": "听"
+        },
+        {
+          "id": "astr",
+          "label": "astr · 星 / 天体",
+          "meaning": "星 / 天体"
+        }
+      ],
+      "wordCount": 13,
+      "coreWordCount": 13,
+      "supplementWordCount": 0,
+      "href": "courses/audi-astr/output/lesson.html",
+      "words": [
+        {
+          "word": "audience",
+          "root": "audi",
+          "meaning": "观众；听众"
+        },
+        {
+          "word": "audible",
+          "root": "audi",
+          "meaning": "听得见的"
+        },
+        {
+          "word": "inaudible",
+          "root": "audi",
+          "meaning": "听不见的"
+        },
+        {
+          "word": "audio",
+          "root": "audi",
+          "meaning": "音频；声音的"
+        },
+        {
+          "word": "auditorium",
+          "root": "audi",
+          "meaning": "礼堂；观众厅"
+        },
+        {
+          "word": "auditor",
+          "root": "audi",
+          "meaning": "审计员；旁听者"
+        },
+        {
+          "word": "audit",
+          "root": "audi",
+          "meaning": "审计；旁听"
+        },
+        {
+          "word": "astronomy",
+          "root": "astr",
+          "meaning": "天文学"
+        },
+        {
+          "word": "astronomer",
+          "root": "astr",
+          "meaning": "天文学家"
+        },
+        {
+          "word": "astronaut",
+          "root": "astr",
+          "meaning": "宇航员"
+        },
+        {
+          "word": "astrology",
+          "root": "astr",
+          "meaning": "占星术"
+        },
+        {
+          "word": "asteroid",
+          "root": "astr",
+          "meaning": "小行星"
+        },
+        {
+          "word": "disaster",
+          "root": "astr",
+          "meaning": "灾难；惨败"
+        }
+      ]
+    },
+    {
+      "id": "ven-port-scenes",
+      "title": "ven / vent · port",
+      "order": 25,
+      "status": "ready",
+      "description": "观察人们来到一起、介入、防止，再看搬运与进出口的方向。",
+      "roots": [
+        {
+          "id": "ven",
+          "label": "ven · 来（ven / vent）",
+          "meaning": "来（ven / vent）"
+        },
+        {
+          "id": "port",
+          "label": "port · 搬运（含 passport 对照）",
+          "meaning": "搬运（含 passport 对照）"
+        }
+      ],
+      "wordCount": 14,
+      "coreWordCount": 14,
+      "supplementWordCount": 0,
+      "href": "courses/ven-port/output/lesson.html",
+      "words": [
+        {
+          "word": "advent",
+          "root": "ven",
+          "meaning": "到来；出现"
+        },
+        {
+          "word": "convene",
+          "root": "ven",
+          "meaning": "召集；集合开会"
+        },
+        {
+          "word": "convention",
+          "root": "ven",
+          "meaning": "大会；惯例"
+        },
+        {
+          "word": "invent",
+          "root": "ven",
+          "meaning": "发明；编造"
+        },
+        {
+          "word": "intervene",
+          "root": "ven",
+          "meaning": "介入；干预"
+        },
+        {
+          "word": "prevent",
+          "root": "ven",
+          "meaning": "防止；阻止"
+        },
+        {
+          "word": "venture",
+          "root": "ven",
+          "meaning": "冒险；冒险行动"
+        },
+        {
+          "word": "transport",
+          "root": "port",
+          "meaning": "运输；运送"
+        },
+        {
+          "word": "import",
+          "root": "port",
+          "meaning": "进口；输入"
+        },
+        {
+          "word": "export",
+          "root": "port",
+          "meaning": "出口；输出"
+        },
+        {
+          "word": "portable",
+          "root": "port",
+          "meaning": "便携的；可搬动的"
+        },
+        {
+          "word": "porter",
+          "root": "port",
+          "meaning": "搬运工"
+        },
+        {
+          "word": "passport",
+          "root": "port",
+          "meaning": "护照"
+        },
+        {
+          "word": "deport",
+          "root": "port",
+          "meaning": "驱逐出境"
+        }
+      ]
+    },
+    {
+      "id": "med-put-scenes",
+      "title": "med / put",
+      "order": 26,
+      "status": "ready",
+      "description": "站在中间调解、传递信息；从合计数字到归因和声誉，识别 putare 词族。",
+      "roots": [
+        {
+          "id": "med",
+          "label": "med · 中间",
+          "meaning": "中间"
+        },
+        {
+          "id": "put",
+          "label": "put · 计算 / 考虑（非 put 放）",
+          "meaning": "计算 / 考虑（非 put 放）"
+        }
+      ],
+      "wordCount": 11,
+      "coreWordCount": 11,
+      "supplementWordCount": 0,
+      "href": "courses/med-put/output/lesson.html",
+      "words": [
+        {
+          "word": "medium",
+          "root": "med",
+          "meaning": "媒介；中间的"
+        },
+        {
+          "word": "media",
+          "root": "med",
+          "meaning": "媒体；媒介（复数）"
+        },
+        {
+          "word": "mediate",
+          "root": "med",
+          "meaning": "调解；居间促成"
+        },
+        {
+          "word": "mediation",
+          "root": "med",
+          "meaning": "调解；调停"
+        },
+        {
+          "word": "immediate",
+          "root": "med",
+          "meaning": "立即的；直接的"
+        },
+        {
+          "word": "medieval",
+          "root": "med",
+          "meaning": "中世纪的"
+        },
+        {
+          "word": "compute",
+          "root": "put",
+          "meaning": "计算"
+        },
+        {
+          "word": "impute",
+          "root": "put",
+          "meaning": "归因于；归罪于"
+        },
+        {
+          "word": "dispute",
+          "root": "put",
+          "meaning": "争论；对……提出异议"
+        },
+        {
+          "word": "disputable",
+          "root": "put",
+          "meaning": "可争论的；有争议的"
+        },
+        {
+          "word": "reputation",
+          "root": "put",
+          "meaning": "名声；声誉"
+        }
+      ]
+    },
+    {
+      "id": "cept-test-scenes",
+      "title": "cept / test",
+      "order": 27,
+      "status": "ready",
+      "description": "接受、排除与拦截，再辨清见证、声明和考试的词源差别。",
+      "roots": [
+        {
+          "id": "cept",
+          "label": "cept · 拿 / 领会",
+          "meaning": "拿 / 领会"
+        },
+        {
+          "id": "test",
+          "label": "test · 见证 / 声明（本组）",
+          "meaning": "见证 / 声明（本组）"
+        }
+      ],
+      "wordCount": 12,
+      "coreWordCount": 12,
+      "supplementWordCount": 0,
+      "href": "courses/cept-test/output/lesson.html",
+      "words": [
+        {
+          "word": "accept",
+          "root": "cept",
+          "meaning": "接受；接纳"
+        },
+        {
+          "word": "except",
+          "root": "cept",
+          "meaning": "除了……以外"
+        },
+        {
+          "word": "concept",
+          "root": "cept",
+          "meaning": "概念；构想"
+        },
+        {
+          "word": "perception",
+          "root": "cept",
+          "meaning": "感知；看法；认识"
+        },
+        {
+          "word": "deception",
+          "root": "cept",
+          "meaning": "欺骗；欺诈；假象"
+        },
+        {
+          "word": "intercept",
+          "root": "cept",
+          "meaning": "拦截；截获"
+        },
+        {
+          "word": "protest",
+          "root": "test",
+          "meaning": "抗议；反对；声明"
+        },
+        {
+          "word": "contest",
+          "root": "test",
+          "meaning": "比赛；竞争；争辩"
+        },
+        {
+          "word": "detest",
+          "root": "test",
+          "meaning": "憎恶；非常厌恶"
+        },
+        {
+          "word": "attest",
+          "root": "test",
+          "meaning": "证明；证实；作证"
+        },
+        {
+          "word": "testify",
+          "root": "test",
+          "meaning": "作证；证明"
+        },
+        {
+          "word": "testimony",
+          "root": "test",
+          "meaning": "证词；证言；证明"
+        }
+      ]
+    },
+    {
+      "id": "cord-sem-scenes",
+      "title": "cord · sem / sim",
+      "order": 28,
+      "status": "ready",
+      "description": "友好与一致、相似与模拟；另辨cardinal的枢轴来源。",
+      "roots": [
+        {
+          "id": "cord",
+          "label": "cord · 心 / 一致",
+          "meaning": "心 / 一致"
+        },
+        {
+          "id": "sem",
+          "label": "sem / sim · 一起 / 相似",
+          "meaning": "一起 / 相似"
+        }
+      ],
+      "wordCount": 12,
+      "coreWordCount": 12,
+      "supplementWordCount": 0,
+      "href": "courses/cord-sem/output/lesson.html",
+      "words": [
+        {
+          "word": "cordial",
+          "root": "cord",
+          "meaning": "热情友好的；诚挚的"
+        },
+        {
+          "word": "cardinal",
+          "root": "cord",
+          "meaning": "首要的；基本的；最重要的"
+        },
+        {
+          "word": "discord",
+          "root": "cord",
+          "meaning": "不和；争执；不协调"
+        },
+        {
+          "word": "concord",
+          "root": "cord",
+          "meaning": "和睦；一致；和谐"
+        },
+        {
+          "word": "record",
+          "root": "cord",
+          "meaning": "记录；录制；记录（名词）"
+        },
+        {
+          "word": "accord",
+          "root": "cord",
+          "meaning": "协议；一致；给予（动词）"
+        },
+        {
+          "word": "assemble",
+          "root": "sem",
+          "meaning": "集合；组装"
+        },
+        {
+          "word": "resemble",
+          "root": "sem",
+          "meaning": "相像；类似"
+        },
+        {
+          "word": "similar",
+          "root": "sem",
+          "meaning": "相似的"
+        },
+        {
+          "word": "similarity",
+          "root": "sem",
+          "meaning": "相似性；相似之处"
+        },
+        {
+          "word": "assimilate",
+          "root": "sem",
+          "meaning": "吸收；理解并整合；同化"
+        },
+        {
+          "word": "simulate",
+          "root": "sem",
+          "meaning": "模拟；模仿"
+        }
+      ]
+    },
+    {
+      "id": "clar-sert-scenes",
+      "title": "clar / sert",
+      "order": 29,
+      "status": "ready",
+      "description": "解释清楚、正式声明，以及插入、抛弃、主张与施力。",
+      "roots": [
+        {
+          "id": "clar",
+          "label": "clar · 清楚",
+          "meaning": "清楚"
+        },
+        {
+          "id": "sert",
+          "label": "sert · 联结 / 放入（历史线索）",
+          "meaning": "联结 / 放入（历史线索）"
+        }
+      ],
+      "wordCount": 8,
+      "coreWordCount": 8,
+      "supplementWordCount": 0,
+      "href": "courses/clar-sert/output/lesson.html",
+      "words": [
+        {
+          "word": "clarity",
+          "root": "clar",
+          "meaning": "清晰；清楚；明确"
+        },
+        {
+          "word": "clarify",
+          "root": "clar",
+          "meaning": "澄清；解释清楚；使清澈"
+        },
+        {
+          "word": "declare",
+          "root": "clar",
+          "meaning": "宣布；声明"
+        },
+        {
+          "word": "declaration",
+          "root": "clar",
+          "meaning": "声明；宣言；申报"
+        },
+        {
+          "word": "insert",
+          "root": "sert",
+          "meaning": "插入；嵌入"
+        },
+        {
+          "word": "desert",
+          "root": "sert",
+          "meaning": "抛弃；擅离；沙漠（另一个名词用法）"
+        },
+        {
+          "word": "assert",
+          "root": "sert",
+          "meaning": "断言；坚称；主张"
+        },
+        {
+          "word": "exert",
+          "root": "sert",
+          "meaning": "施加；运用；使努力"
+        }
+      ]
+    },
+    {
+      "id": "nat-hum-scenes",
+      "title": "nat / hum",
+      "order": 30,
+      "status": "ready",
+      "description": "看小鸭第一次下水、志愿者递水，理解天生、本土、人性与善意。",
+      "roots": [
+        {
+          "id": "nat",
+          "label": "nat · 出生、天生",
+          "meaning": "出生、天生"
+        },
+        {
+          "id": "hum",
+          "label": "hum · 人与人性（另辨 humble、humid）",
+          "meaning": "人与人性（另辨 humble、humid）"
+        }
+      ],
+      "wordCount": 9,
+      "coreWordCount": 9,
+      "supplementWordCount": 0,
+      "href": "courses/nat-hum/output/lesson.html",
+      "words": [
+        {
+          "word": "innate",
+          "root": "nat",
+          "meaning": "天生的"
+        },
+        {
+          "word": "native",
+          "root": "nat",
+          "meaning": "原产于当地的"
+        },
+        {
+          "word": "nature",
+          "root": "nat",
+          "meaning": "大自然；本性"
+        },
+        {
+          "word": "nation",
+          "root": "nat",
+          "meaning": "国家；民族"
+        },
+        {
+          "word": "human",
+          "root": "hum",
+          "meaning": "人；人类的"
+        },
+        {
+          "word": "humanity",
+          "root": "hum",
+          "meaning": "人道、仁慈；人类"
+        },
+        {
+          "word": "humanism",
+          "root": "hum",
+          "meaning": "人文主义"
+        },
+        {
+          "word": "humble",
+          "root": "hum",
+          "meaning": "谦逊的"
+        },
+        {
+          "word": "humid",
+          "root": "hum",
+          "meaning": "空气潮湿的"
+        }
+      ]
     }
   ]
 }
