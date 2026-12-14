@@ -28,77 +28,104 @@
         {
           "word": "expose",
           "root": "pose",
-          "meaning": "使显露；暴露；揭露"
+          "meaning": "使显露；暴露；揭露",
+          "usIpa": "/ɪkˈspoʊz/"
         },
         {
           "word": "compose",
           "root": "pose",
-          "meaning": "创作；组成"
+          "meaning": "创作；组成",
+          "usIpa": "/kəmˈpoʊz/"
         },
         {
           "word": "propose",
           "root": "pose",
-          "meaning": "提议；求婚"
+          "meaning": "提议；求婚",
+          "usIpa": "/prəˈpoʊz/"
         },
         {
           "word": "oppose",
           "root": "pose",
-          "meaning": "反对"
+          "meaning": "反对",
+          "usIpa": "/əˈpoʊz/"
         },
         {
           "word": "dispose",
           "root": "pose",
-          "meaning": "处理；丢弃（此处用 dispose of）"
+          "meaning": "处理；丢弃（此处用 dispose of）",
+          "usIpa": "/dɪˈspoʊz/"
         },
         {
           "word": "impose",
           "root": "pose",
-          "meaning": "强加；施加；推行（规定等）"
+          "meaning": "强加；施加；推行（规定等）",
+          "usIpa": "/ˌɪmˈpoʊz/"
         },
         {
           "word": "depose",
           "root": "pose",
-          "meaning": "罢免；废黜"
+          "meaning": "罢免；废黜",
+          "usIpa": "/dɪˈpoʊz/"
         },
         {
           "word": "reverse",
           "root": "vert",
-          "meaning": "倒转；颠倒；扭转"
+          "meaning": "倒转；颠倒；扭转",
+          "usIpa": "/rɪˈvɝs/"
         },
         {
           "word": "convert",
           "root": "vert",
-          "meaning": "转化；改变"
+          "meaning": "转化；改变",
+          "usIpa": "/kənˈvɝt/"
         },
         {
           "word": "divert",
           "root": "vert",
-          "meaning": "使改道；转移（注意力等）"
+          "meaning": "使改道；转移（注意力等）",
+          "usIpa": "/daɪˈvɝt/"
         },
         {
           "word": "introvert",
           "root": "vert",
-          "meaning": "内向的人（名词）"
+          "meaning": "内向的人（名词）",
+          "usIpa": "/ˈɪntrəˌvɝt/"
         },
         {
           "word": "extrovert",
           "root": "vert",
-          "meaning": "外向的人（名词）"
+          "meaning": "外向的人（名词）",
+          "usIpa": "/ˈɛkstrəˌvɝt/"
         },
         {
           "word": "controversy",
           "root": "vert",
-          "meaning": "争议；争论（名词）"
+          "meaning": "争议；争论（名词）",
+          "usIpa": "/ˈkɑntrəˌvɝsi/"
         },
         {
           "word": "avert",
           "root": "vert",
-          "meaning": "移开（目光）；避免"
+          "meaning": "移开（目光）；避免",
+          "usIpa": "/əˈvɝt/"
         },
         {
           "word": "anniversary",
           "root": "vert",
-          "meaning": "周年纪念（日）"
+          "meaning": "周年纪念（日）",
+          "usIpa": "/ˌænəˈvɝsɚi/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "pose",
+          "title": "The Quietest Birthday Party",
+          "titleZh": "最安静的生日会"
+        },
+        {
+          "root": "vert",
+          "title": "One Party, Two Ways",
+          "titleZh": "一场派对，两种玩法"
         }
       ]
     },
@@ -128,87 +155,116 @@
         {
           "word": "compress",
           "root": "press",
-          "meaning": "压缩"
+          "meaning": "压缩",
+          "usIpa": "/kəmˈprɛs/"
         },
         {
           "word": "depress",
           "root": "press",
-          "meaning": "使心情低落；使萧条"
+          "meaning": "使心情低落；使萧条",
+          "usIpa": "/dɪˈprɛs/"
         },
         {
           "word": "impress",
           "root": "press",
-          "meaning": "使印象深刻"
+          "meaning": "使印象深刻",
+          "usIpa": "/ɪmˈprɛs/"
         },
         {
           "word": "express",
           "root": "press",
-          "meaning": "表达"
+          "meaning": "表达",
+          "usIpa": "/ɪksˈprɛs/"
         },
         {
           "word": "suppress",
           "root": "press",
-          "meaning": "抑制；压制"
+          "meaning": "抑制；压制",
+          "usIpa": "/səˈprɛs/"
         },
         {
           "word": "repress",
           "root": "press",
-          "meaning": "压抑（情绪）；抑制"
+          "meaning": "压抑（情绪）；抑制",
+          "usIpa": "/riˈprɛs/"
         },
         {
           "word": "press",
           "root": "press",
-          "meaning": "压；按"
+          "meaning": "压；按",
+          "usIpa": "/prɛs/"
         },
         {
           "word": "transform",
           "root": "form",
-          "meaning": "转变；改变"
+          "meaning": "转变；改变",
+          "usIpa": "/trænsˈfɔrm/"
         },
         {
           "word": "reform",
           "root": "form",
-          "meaning": "改革；改进"
+          "meaning": "改革；改进",
+          "usIpa": "/rɪˈfɔrm/"
         },
         {
           "word": "deform",
           "root": "form",
-          "meaning": "使变形"
+          "meaning": "使变形",
+          "usIpa": "/ˌdiˈfɔrm/"
         },
         {
           "word": "conform",
           "root": "form",
-          "meaning": "符合；遵守"
+          "meaning": "符合；遵守",
+          "usIpa": "/kənˈfɔrm/"
         },
         {
           "word": "uniform",
           "root": "form",
-          "meaning": "制服；统一的"
+          "meaning": "制服；统一的",
+          "usIpa": "/ˈjunəˌfɔrm/"
         },
         {
           "word": "formula",
           "root": "form",
-          "meaning": "公式；配方"
+          "meaning": "公式；配方",
+          "usIpa": "/ˈfɔrmjələ/"
         },
         {
           "word": "form",
           "root": "form",
-          "meaning": "形成；形状"
+          "meaning": "形成；形状",
+          "usIpa": "/fɔrm/"
         },
         {
           "word": "formal",
           "root": "form",
-          "meaning": "正式的"
+          "meaning": "正式的",
+          "usIpa": "/ˈfɔrməl/"
         },
         {
           "word": "multiform",
           "root": "form",
-          "meaning": "多种形式的"
+          "meaning": "多种形式的",
+          "usIpa": "/ˈmʌltəˌfɔrm/"
         },
         {
           "word": "formulate",
           "root": "form",
-          "meaning": "制定；系统阐述"
+          "meaning": "制定；系统阐述",
+          "usIpa": "/ˈfɔrmjəˌleɪt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "press",
+          "title": "Two Blankets, One Box",
+          "titleZh": "两条毯子，一个箱子"
+        },
+        {
+          "root": "form",
+          "title": "A Fish as Big as a Wall",
+          "titleZh": "一条墙那么大的鱼"
         }
       ]
     },
@@ -238,57 +294,80 @@
         {
           "word": "invade",
           "root": "vade",
-          "meaning": "入侵；侵入"
+          "meaning": "入侵；侵入",
+          "usIpa": "/ˌɪnˈveɪd/"
         },
         {
           "word": "evade",
           "root": "vade",
-          "meaning": "逃避；躲避"
+          "meaning": "逃避；躲避",
+          "usIpa": "/ɪˈveɪd/"
         },
         {
           "word": "pervade",
           "root": "vade",
-          "meaning": "弥漫；遍及"
+          "meaning": "弥漫；遍及",
+          "usIpa": "/pɚˈveɪd/"
         },
         {
           "word": "sense",
           "root": "sens",
-          "meaning": "感觉；意识；意义"
+          "meaning": "感觉；意识；意义",
+          "usIpa": "/sɛns/"
         },
         {
           "word": "consent",
           "root": "sens",
-          "meaning": "同意；准许"
+          "meaning": "同意；准许",
+          "usIpa": "/kənˈsɛnt/"
         },
         {
           "word": "resent",
           "root": "sens",
-          "meaning": "怨恨；对……感到不满"
+          "meaning": "怨恨；对……感到不满",
+          "usIpa": "/rɪˈzɛnt/"
         },
         {
           "word": "sensible",
           "root": "sens",
-          "meaning": "理智的；合理的"
+          "meaning": "理智的；合理的",
+          "usIpa": "/ˈsɛnsəbəl/"
         },
         {
           "word": "sensitive",
           "root": "sens",
-          "meaning": "敏感的；易受影响的"
+          "meaning": "敏感的；易受影响的",
+          "usIpa": "/ˈsɛnsətɪv/"
         },
         {
           "word": "sentiment",
           "root": "sens",
-          "meaning": "情感；观点"
+          "meaning": "情感；观点",
+          "usIpa": "/ˈsɛntəmənt/"
         },
         {
           "word": "nonsense",
           "root": "sens",
-          "meaning": "胡说；无意义的话"
+          "meaning": "胡说；无意义的话",
+          "usIpa": "/ˈnɑnsɛns/"
         },
         {
           "word": "presentiment",
           "root": "sens",
-          "meaning": "预感"
+          "meaning": "预感",
+          "usIpa": "/prɪˈzɛntəmənt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "vade",
+          "title": "The Moving Crumb",
+          "titleZh": "会动的面包屑"
+        },
+        {
+          "root": "sens",
+          "title": "The Quietest Parade",
+          "titleZh": "最安静的游行"
         }
       ]
     },
@@ -318,57 +397,80 @@
         {
           "word": "claim",
           "root": "claim",
-          "meaning": "声称；索赔；认领"
+          "meaning": "声称；索赔；认领",
+          "usIpa": "/kleɪm/"
         },
         {
           "word": "proclaim",
           "root": "claim",
-          "meaning": "宣布；宣告"
+          "meaning": "宣布；宣告",
+          "usIpa": "/prəˈkleɪm/"
         },
         {
           "word": "acclaim",
           "root": "claim",
-          "meaning": "称赞；喝彩"
+          "meaning": "称赞；喝彩",
+          "usIpa": "/əˈkleɪm/"
         },
         {
           "word": "exclaim",
           "root": "claim",
-          "meaning": "惊呼；大叫"
+          "meaning": "惊呼；大叫",
+          "usIpa": "/ɪkˈskleɪm/"
         },
         {
           "word": "reclaim",
           "root": "claim",
-          "meaning": "收回；重新利用；改造"
+          "meaning": "收回；重新利用；改造",
+          "usIpa": "/riˈkleɪm/"
         },
         {
           "word": "attract",
           "root": "tract",
-          "meaning": "吸引"
+          "meaning": "吸引",
+          "usIpa": "/əˈtrækt/"
         },
         {
           "word": "distract",
           "root": "tract",
-          "meaning": "使分心"
+          "meaning": "使分心",
+          "usIpa": "/dɪˈstrækt/"
         },
         {
           "word": "contract",
           "root": "tract",
-          "meaning": "收缩；合同"
+          "meaning": "收缩；合同",
+          "usIpa": "/kənˈtrækt/"
         },
         {
           "word": "extract",
           "root": "tract",
-          "meaning": "提取；抽出；拔出"
+          "meaning": "提取；抽出；拔出",
+          "usIpa": "/ɪkˈstrækt/"
         },
         {
           "word": "subtract",
           "root": "tract",
-          "meaning": "减去；扣除"
+          "meaning": "减去；扣除",
+          "usIpa": "/səbˈtrækt/"
         },
         {
           "word": "abstract",
           "root": "tract",
-          "meaning": "抽象的；摘要"
+          "meaning": "抽象的；摘要",
+          "usIpa": "/ˈæbˌstrækt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "claim",
+          "title": "Two Red Bags",
+          "titleZh": "两个红提包"
+        },
+        {
+          "root": "tract",
+          "title": "The Lemonade Sign",
+          "titleZh": "柠檬水招牌"
         }
       ]
     },
@@ -398,67 +500,92 @@
         {
           "word": "fluent",
           "root": "flu",
-          "meaning": "流利的；流畅的"
+          "meaning": "流利的；流畅的",
+          "usIpa": "/ˈfluənt/"
         },
         {
           "word": "affluent",
           "root": "flu",
-          "meaning": "富裕的"
+          "meaning": "富裕的",
+          "usIpa": "/ˈæfluənt/"
         },
         {
           "word": "fluctuate",
           "root": "flu",
-          "meaning": "波动；起伏"
+          "meaning": "波动；起伏",
+          "usIpa": "/ˈflʌktʃəˌweɪt/"
         },
         {
           "word": "superfluous",
           "root": "flu",
-          "meaning": "多余的；过剩的"
+          "meaning": "多余的；过剩的",
+          "usIpa": "/suˈpɝfluəs/"
         },
         {
           "word": "flu",
           "root": "flu",
-          "meaning": "流感（笔记补充；不是“流”的直接词根例词）"
+          "meaning": "流感（笔记补充；不是“流”的直接词根例词）",
+          "usIpa": "/flu/"
         },
         {
           "word": "include",
           "root": "clude",
-          "meaning": "包括；包含"
+          "meaning": "包括；包含",
+          "usIpa": "/ˌɪnˈklud/"
         },
         {
           "word": "exclude",
           "root": "clude",
-          "meaning": "排除；不包括"
+          "meaning": "排除；不包括",
+          "usIpa": "/ɪkˈsklud/"
         },
         {
           "word": "conclude",
           "root": "clude",
-          "meaning": "结束；得出结论"
+          "meaning": "结束；得出结论",
+          "usIpa": "/kənˈklud/"
         },
         {
           "word": "preclude",
           "root": "clude",
-          "meaning": "阻止；使不可能"
+          "meaning": "阻止；使不可能",
+          "usIpa": "/prɪˈklud/"
         },
         {
           "word": "exclusive",
           "root": "clude",
-          "meaning": "专用的；排他的"
+          "meaning": "专用的；排他的",
+          "usIpa": "/ɪkˈsklusɪv/"
         },
         {
           "word": "conclusive",
           "root": "clude",
-          "meaning": "确凿的；决定性的"
+          "meaning": "确凿的；决定性的",
+          "usIpa": "/kənˈklusɪv/"
         },
         {
           "word": "inconclusive",
           "root": "clude",
-          "meaning": "无定论的；不能确定的"
+          "meaning": "无定论的；不能确定的",
+          "usIpa": "/ˌɪnkənˈklusɪv/"
         },
         {
           "word": "conclusion",
           "root": "clude",
-          "meaning": "结论；结束"
+          "meaning": "结论；结束",
+          "usIpa": "/kənˈkluʒən/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "flu",
+          "title": "An Apple for Everyone",
+          "titleZh": "一人一个苹果"
+        },
+        {
+          "root": "clude",
+          "title": "The Missing Straw Hat",
+          "titleZh": "失踪的草帽"
         }
       ]
     },
