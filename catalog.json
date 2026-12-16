@@ -615,82 +615,110 @@
         {
           "word": "inject",
           "root": "ject",
-          "meaning": "注射；注入"
+          "meaning": "注射；注入",
+          "usIpa": "/ˌɪnˈdʒɛkt/"
         },
         {
           "word": "eject",
           "root": "ject",
-          "meaning": "弹出；驱逐"
+          "meaning": "弹出；驱逐",
+          "usIpa": "/ɪˈdʒɛkt/"
         },
         {
           "word": "project",
           "root": "ject",
-          "meaning": "投射；项目"
+          "meaning": "投射；项目",
+          "usIpa": "/prəˈdʒɛkt/"
         },
         {
           "word": "reject",
           "root": "ject",
-          "meaning": "拒绝；不接受"
+          "meaning": "拒绝；不接受",
+          "usIpa": "/rɪˈdʒɛkt/"
         },
         {
           "word": "object",
           "root": "ject",
-          "meaning": "反对；物体"
+          "meaning": "反对；物体",
+          "usIpa": "/əbˈdʒɛkt/"
         },
         {
           "word": "subject",
           "root": "ject",
-          "meaning": "使遭受；受……影响的；学科"
+          "meaning": "使遭受；受……影响的；学科",
+          "usIpa": "/səbˈdʒɛkt/"
         },
         {
           "word": "subjective",
           "root": "ject",
-          "meaning": "主观的"
+          "meaning": "主观的",
+          "usIpa": "/səbˈdʒɛktɪv/"
         },
         {
           "word": "objection",
           "root": "ject",
-          "meaning": "反对；异议"
+          "meaning": "反对；异议",
+          "usIpa": "/əbˈdʒɛkʃən/"
         },
         {
           "word": "objective",
           "root": "ject",
-          "meaning": "客观的；目标"
+          "meaning": "客观的；目标",
+          "usIpa": "/əbˈdʒɛktɪv/"
         },
         {
           "word": "objectivity",
           "root": "ject",
-          "meaning": "客观性"
+          "meaning": "客观性",
+          "usIpa": "/ˌɑbdʒɛkˈtɪvɪti/"
         },
         {
           "word": "sole",
           "root": "sol",
-          "meaning": "唯一的"
+          "meaning": "唯一的",
+          "usIpa": "/soʊl/"
         },
         {
           "word": "solo",
           "root": "sol",
-          "meaning": "独奏；单独的"
+          "meaning": "独奏；单独的",
+          "usIpa": "/ˈsoʊˌloʊ/"
         },
         {
           "word": "solitude",
           "root": "sol",
-          "meaning": "独处；独居"
+          "meaning": "独处；独居",
+          "usIpa": "/ˈsɑləˌtud/"
         },
         {
           "word": "solitary",
           "root": "sol",
-          "meaning": "独自的；单独的"
+          "meaning": "独自的；单独的",
+          "usIpa": "/ˈsɑləˌtɛri/"
         },
         {
           "word": "isolate",
           "root": "sol",
-          "meaning": "隔离；使分开"
+          "meaning": "隔离；使分开",
+          "usIpa": "/ˈaɪsəˌleɪt/"
         },
         {
           "word": "solar",
           "root": "sol",
-          "meaning": "太阳的；太阳能的"
+          "meaning": "太阳的；太阳能的",
+          "usIpa": "/ˈsoʊlɚ/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "ject",
+          "title": "The Blue Flower Test",
+          "titleZh": "蓝花实验"
+        },
+        {
+          "root": "sol",
+          "title": "A Concert for One",
+          "titleZh": "一位听众的音乐会"
         }
       ]
     },
@@ -720,42 +748,62 @@
         {
           "word": "receive",
           "root": "ceive",
-          "meaning": "收到；接收"
+          "meaning": "收到；接收",
+          "usIpa": "/rɪˈsiv/"
         },
         {
           "word": "conceive",
           "root": "ceive",
-          "meaning": "构想；怀孕"
+          "meaning": "构想；怀孕",
+          "usIpa": "/kənˈsiv/"
         },
         {
           "word": "perceive",
           "root": "ceive",
-          "meaning": "察觉；感知"
+          "meaning": "察觉；感知",
+          "usIpa": "/pɚˈsiv/"
         },
         {
           "word": "deceive",
           "root": "ceive",
-          "meaning": "欺骗；误导"
+          "meaning": "欺骗；误导",
+          "usIpa": "/dɪˈsiv/"
         },
         {
           "word": "vacation",
           "root": "vac",
-          "meaning": "假期"
+          "meaning": "假期",
+          "usIpa": "/veɪˈkeɪʃən/"
         },
         {
           "word": "vacant",
           "root": "vac",
-          "meaning": "空着的；空缺的"
+          "meaning": "空着的；空缺的",
+          "usIpa": "/ˈveɪkənt/"
         },
         {
           "word": "evacuate",
           "root": "vac",
-          "meaning": "疏散；撤离"
+          "meaning": "疏散；撤离",
+          "usIpa": "/ɪˈvækjəˌeɪt/"
         },
         {
           "word": "vacuum",
           "root": "vac",
-          "meaning": "真空；吸尘器"
+          "meaning": "真空；吸尘器",
+          "usIpa": "/ˈvækjum/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "ceive",
+          "title": "The Sea in the Mail",
+          "titleZh": "信封里的大海"
+        },
+        {
+          "root": "vac",
+          "title": "The Guest in Room Six",
+          "titleZh": "六号房的客人"
         }
       ]
     },
@@ -785,47 +833,68 @@
         {
           "word": "credit",
           "root": "cred",
-          "meaning": "信用；学分"
+          "meaning": "信用；学分",
+          "usIpa": "/ˈkrɛdɪt/"
         },
         {
           "word": "credible",
           "root": "cred",
-          "meaning": "可信的"
+          "meaning": "可信的",
+          "usIpa": "/ˈkrɛdəbəl/"
         },
         {
           "word": "incredible",
           "root": "cred",
-          "meaning": "难以置信的；惊人的"
+          "meaning": "难以置信的；惊人的",
+          "usIpa": "/ˌɪnˈkrɛdəbəl/"
         },
         {
           "word": "credulous",
           "root": "cred",
-          "meaning": "轻信的"
+          "meaning": "轻信的",
+          "usIpa": "/ˈkrɛdʒələs/"
         },
         {
           "word": "creed",
           "root": "cred",
-          "meaning": "信条；信仰"
+          "meaning": "信条；信仰",
+          "usIpa": "/krid/"
         },
         {
           "word": "sufficient",
           "root": "fic",
-          "meaning": "足够的"
+          "meaning": "足够的",
+          "usIpa": "/səˈfɪʃənt/"
         },
         {
           "word": "proficient",
           "root": "fic",
-          "meaning": "熟练的；精通的"
+          "meaning": "熟练的；精通的",
+          "usIpa": "/prəˈfɪʃənt/"
         },
         {
           "word": "efficient",
           "root": "fic",
-          "meaning": "高效的"
+          "meaning": "高效的",
+          "usIpa": "/ɪˈfɪʃənt/"
         },
         {
           "word": "deficient",
           "root": "fic",
-          "meaning": "不足的；缺乏的"
+          "meaning": "不足的；缺乏的",
+          "usIpa": "/dɪˈfɪʃənt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "cred",
+          "title": "The Giant Strawberry",
+          "titleZh": "巨大的草莓"
+        },
+        {
+          "root": "fic",
+          "title": "Soup Before Twelve",
+          "titleZh": "十二点前的汤"
         }
       ]
     },
@@ -855,37 +924,56 @@
         {
           "word": "novel",
           "root": "nov",
-          "meaning": "新颖的；小说（名词）"
+          "meaning": "新颖的；小说（名词）",
+          "usIpa": "/ˈnɑvəl/"
         },
         {
           "word": "novice",
           "root": "nov",
-          "meaning": "新手；初学者"
+          "meaning": "新手；初学者",
+          "usIpa": "/ˈnɑvəs/"
         },
         {
           "word": "innovate",
           "root": "nov",
-          "meaning": "创新；采用新方法"
+          "meaning": "创新；采用新方法",
+          "usIpa": "/ˈɪnəˌveɪt/"
         },
         {
           "word": "renovate",
           "root": "nov",
-          "meaning": "翻新；修复"
+          "meaning": "翻新；修复",
+          "usIpa": "/ˈrɛnəˌveɪt/"
         },
         {
           "word": "durable",
           "root": "dur",
-          "meaning": "耐用的"
+          "meaning": "耐用的",
+          "usIpa": "/ˈdʊrəbəl/"
         },
         {
           "word": "endure",
           "root": "dur",
-          "meaning": "忍受；持续"
+          "meaning": "忍受；持续",
+          "usIpa": "/ɪnˈdʊr/"
         },
         {
           "word": "duration",
           "root": "dur",
-          "meaning": "持续时间"
+          "meaning": "持续时间",
+          "usIpa": "/dʊˈreɪʃən/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "nov",
+          "title": "The Door That Reads",
+          "titleZh": "会讲故事的门"
+        },
+        {
+          "root": "dur",
+          "title": "A Roof for Two",
+          "titleZh": "两个人的屋顶"
         }
       ]
     },
@@ -915,57 +1003,80 @@
         {
           "word": "extend",
           "root": "tend",
-          "meaning": "延长；伸展；扩大"
+          "meaning": "延长；伸展；扩大",
+          "usIpa": "/ɪkˈstɛnd/"
         },
         {
           "word": "intend",
           "root": "tend",
-          "meaning": "打算；计划"
+          "meaning": "打算；计划",
+          "usIpa": "/ˌɪnˈtɛnd/"
         },
         {
           "word": "pretend",
           "root": "tend",
-          "meaning": "假装"
+          "meaning": "假装",
+          "usIpa": "/priˈtɛnd/"
         },
         {
           "word": "attend",
           "root": "tend",
-          "meaning": "出席；参加；照料"
+          "meaning": "出席；参加；照料",
+          "usIpa": "/əˈtɛnd/"
         },
         {
           "word": "contend",
           "root": "tend",
-          "meaning": "竞争；争论；主张"
+          "meaning": "竞争；争论；主张",
+          "usIpa": "/kənˈtɛnd/"
         },
         {
           "word": "visible",
           "root": "vis",
-          "meaning": "可见的；看得见的"
+          "meaning": "可见的；看得见的",
+          "usIpa": "/ˈvɪzəbəl/"
         },
         {
           "word": "visual",
           "root": "vis",
-          "meaning": "视觉的；与看有关的"
+          "meaning": "视觉的；与看有关的",
+          "usIpa": "/ˈvɪʒuəl/"
         },
         {
           "word": "visualize",
           "root": "vis",
-          "meaning": "在脑中想象；使形象化"
+          "meaning": "在脑中想象；使形象化",
+          "usIpa": "/ˈvɪʒuəlaɪz/"
         },
         {
           "word": "vision",
           "root": "vis",
-          "meaning": "视力；视觉；愿景"
+          "meaning": "视力；视觉；愿景",
+          "usIpa": "/ˈvɪʒən/"
         },
         {
           "word": "revise",
           "root": "vis",
-          "meaning": "修改；复习（英式用法）"
+          "meaning": "修改；复习（英式用法）",
+          "usIpa": "/rɪˈvaɪz/"
         },
         {
           "word": "supervise",
           "root": "vis",
-          "meaning": "监督；管理；指导"
+          "meaning": "监督；管理；指导",
+          "usIpa": "/ˈsupɚˌvaɪz/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "tend",
+          "title": "One More Seat",
+          "titleZh": "再加一个座位"
+        },
+        {
+          "root": "vis",
+          "title": "The Bridge After Dark",
+          "titleZh": "夜里的桥"
         }
       ]
     },
@@ -995,57 +1106,80 @@
         {
           "word": "notify",
           "root": "not",
-          "meaning": "通知；告知"
+          "meaning": "通知；告知",
+          "usIpa": "/ˈnoʊtəˌfaɪ/"
         },
         {
           "word": "note",
           "root": "not",
-          "meaning": "笔记；便条；注意到"
+          "meaning": "笔记；便条；注意到",
+          "usIpa": "/noʊt/"
         },
         {
           "word": "notice",
           "root": "not",
-          "meaning": "注意到；通知；公告"
+          "meaning": "注意到；通知；公告",
+          "usIpa": "/ˈnoʊtɪs/"
         },
         {
           "word": "notion",
           "root": "not",
-          "meaning": "想法；概念"
+          "meaning": "想法；概念",
+          "usIpa": "/ˈnoʊʃən/"
         },
         {
           "word": "notorious",
           "root": "not",
-          "meaning": "臭名昭著的；因坏事闻名的"
+          "meaning": "臭名昭著的；因坏事闻名的",
+          "usIpa": "/noʊˈtɔriəs/"
         },
         {
           "word": "promote",
           "root": "mot",
-          "meaning": "提升；晋升；促进"
+          "meaning": "提升；晋升；促进",
+          "usIpa": "/prəˈmoʊt/"
         },
         {
           "word": "demote",
           "root": "mot",
-          "meaning": "降职；降低等级"
+          "meaning": "降职；降低等级",
+          "usIpa": "/dɪˈmoʊt/"
         },
         {
           "word": "remote",
           "root": "mot",
-          "meaning": "遥远的；偏僻的"
+          "meaning": "遥远的；偏僻的",
+          "usIpa": "/rɪˈmoʊt/"
         },
         {
           "word": "emotion",
           "root": "mot",
-          "meaning": "情感；情绪"
+          "meaning": "情感；情绪",
+          "usIpa": "/ɪˈmoʊʃən/"
         },
         {
           "word": "motive",
           "root": "mot",
-          "meaning": "动机；原因"
+          "meaning": "动机；原因",
+          "usIpa": "/ˈmoʊtɪv/"
         },
         {
           "word": "motivate",
           "root": "mot",
-          "meaning": "激励；促使"
+          "meaning": "激励；促使",
+          "usIpa": "/ˈmoʊtəˌveɪt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "not",
+          "title": "The Flying Notice",
+          "titleZh": "会飞的通知"
+        },
+        {
+          "root": "mot",
+          "title": "The Long Way Home",
+          "titleZh": "绕远路回家"
         }
       ]
     },
@@ -1075,57 +1209,80 @@
         {
           "word": "spread",
           "root": "spr",
-          "meaning": "展开；铺开；传播"
+          "meaning": "展开；铺开；传播",
+          "usIpa": "/sprɛd/"
         },
         {
           "word": "spray",
           "root": "spr",
-          "meaning": "喷洒；喷雾"
+          "meaning": "喷洒；喷雾",
+          "usIpa": "/spreɪ/"
         },
         {
           "word": "spark",
           "root": "spr",
-          "meaning": "火花；引发（动词）"
+          "meaning": "火花；引发（动词）",
+          "usIpa": "/spɑrk/"
         },
         {
           "word": "sign",
           "root": "sign",
-          "meaning": "标志；签字"
+          "meaning": "标志；签字",
+          "usIpa": "/saɪn/"
         },
         {
           "word": "signature",
           "root": "sign",
-          "meaning": "签名"
+          "meaning": "签名",
+          "usIpa": "/ˈsɪɡnətʃɚ/"
         },
         {
           "word": "significant",
           "root": "sign",
-          "meaning": "重要的；显著的"
+          "meaning": "重要的；显著的",
+          "usIpa": "/sɪɡˈnɪfɪkənt/"
         },
         {
           "word": "signify",
           "root": "sign",
-          "meaning": "表示；意味着；象征"
+          "meaning": "表示；意味着；象征",
+          "usIpa": "/ˈsɪɡnəˌfaɪ/"
         },
         {
           "word": "signal",
           "root": "sign",
-          "meaning": "信号；发信号"
+          "meaning": "信号；发信号",
+          "usIpa": "/ˈsɪɡnəl/"
         },
         {
           "word": "assign",
           "root": "sign",
-          "meaning": "分配；布置"
+          "meaning": "分配；布置",
+          "usIpa": "/əˈsaɪn/"
         },
         {
           "word": "resign",
           "root": "sign",
-          "meaning": "辞职；正式放弃职位"
+          "meaning": "辞职；正式放弃职位",
+          "usIpa": "/rɪˈzaɪn/"
         },
         {
           "word": "design",
           "root": "sign",
-          "meaning": "设计；设计方案"
+          "meaning": "设计；设计方案",
+          "usIpa": "/dɪˈzaɪn/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "spr",
+          "title": "A Garden on the Wall",
+          "titleZh": "墙上的花园"
+        },
+        {
+          "root": "sign",
+          "title": "The Flag That Stopped the Race",
+          "titleZh": "让比赛停下来的旗子"
         }
       ]
     },
@@ -1155,52 +1312,74 @@
         {
           "word": "inspect",
           "root": "spect",
-          "meaning": "检查；仔细查看"
+          "meaning": "检查；仔细查看",
+          "usIpa": "/ˌɪnˈspɛkt/"
         },
         {
           "word": "expect",
           "root": "spect",
-          "meaning": "预期；期待"
+          "meaning": "预期；期待",
+          "usIpa": "/ɪkˈspɛkt/"
         },
         {
           "word": "suspect",
           "root": "spect",
-          "meaning": "怀疑；嫌疑人（名词）"
+          "meaning": "怀疑；嫌疑人（名词）",
+          "usIpa": "/səˈspɛkt/"
         },
         {
           "word": "respect",
           "root": "spect",
-          "meaning": "尊重；尊敬"
+          "meaning": "尊重；尊敬",
+          "usIpa": "/rɪˈspɛkt/"
         },
         {
           "word": "prospect",
           "root": "spect",
-          "meaning": "前景；将来可能发生的事"
+          "meaning": "前景；将来可能发生的事",
+          "usIpa": "/ˈprɑspɛkt/"
         },
         {
           "word": "reserve",
           "root": "serve",
-          "meaning": "预订；保留"
+          "meaning": "预订；保留",
+          "usIpa": "/rɪˈzɝv/"
         },
         {
           "word": "preserve",
           "root": "serve",
-          "meaning": "保护；保存"
+          "meaning": "保护；保存",
+          "usIpa": "/prɪˈzɝv/"
         },
         {
           "word": "conserve",
           "root": "serve",
-          "meaning": "节约；保护；避免浪费"
+          "meaning": "节约；保护；避免浪费",
+          "usIpa": "/kənˈsɝv/"
         },
         {
           "word": "observe",
           "root": "serve",
-          "meaning": "观察；遵守"
+          "meaning": "观察；遵守",
+          "usIpa": "/əbˈzɝv/"
         },
         {
           "word": "deserve",
           "root": "serve",
-          "meaning": "值得；应得"
+          "meaning": "值得；应得",
+          "usIpa": "/dɪˈzɝv/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "spect",
+          "title": "Who Ate the Moon?",
+          "titleZh": "谁吃了月亮"
+        },
+        {
+          "root": "serve",
+          "title": "Breakfast at the Pond",
+          "titleZh": "池塘边的早餐"
         }
       ]
     },
@@ -1230,37 +1409,56 @@
         {
           "word": "contribute",
           "root": "tribute",
-          "meaning": "贡献；促成"
+          "meaning": "贡献；促成",
+          "usIpa": "/kənˈtrɪbjut/"
         },
         {
           "word": "distribute",
           "root": "tribute",
-          "meaning": "分发；分配"
+          "meaning": "分发；分配",
+          "usIpa": "/dɪˈstrɪbjut/"
         },
         {
           "word": "attribute",
           "root": "tribute",
-          "meaning": "把……归因于；认为是……所作"
+          "meaning": "把……归因于；认为是……所作",
+          "usIpa": "/əˈtrɪbjut/"
         },
         {
           "word": "private",
           "root": "priv",
-          "meaning": "私人的；不公开的"
+          "meaning": "私人的；不公开的",
+          "usIpa": "/ˈpraɪvət/"
         },
         {
           "word": "privacy",
           "root": "priv",
-          "meaning": "隐私；不受打扰的状态"
+          "meaning": "隐私；不受打扰的状态",
+          "usIpa": "/ˈpraɪvəsi/"
         },
         {
           "word": "privilege",
           "root": "priv",
-          "meaning": "特权；特殊待遇"
+          "meaning": "特权；特殊待遇",
+          "usIpa": "/ˈprɪvɪlədʒ/"
         },
         {
           "word": "deprive",
           "root": "priv",
-          "meaning": "剥夺；使失去"
+          "meaning": "剥夺；使失去",
+          "usIpa": "/dɪˈpraɪv/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "tribute",
+          "title": "The Last Bowl of Soup",
+          "titleZh": "最后一碗汤"
+        },
+        {
+          "root": "priv",
+          "title": "A Room with a Tail",
+          "titleZh": "长尾巴的小屋"
         }
       ]
     },
@@ -1290,57 +1488,80 @@
         {
           "word": "submit",
           "root": "mit",
-          "meaning": "提交；屈服"
+          "meaning": "提交；屈服",
+          "usIpa": "/səbˈmɪt/"
         },
         {
           "word": "commit",
           "root": "mit",
-          "meaning": "投入；承诺；犯下"
+          "meaning": "投入；承诺；犯下",
+          "usIpa": "/kəˈmɪt/"
         },
         {
           "word": "permit",
           "root": "mit",
-          "meaning": "允许"
+          "meaning": "允许",
+          "usIpa": "/pɚˈmɪt/"
         },
         {
           "word": "transmit",
           "root": "mit",
-          "meaning": "传输；传播"
+          "meaning": "传输；传播",
+          "usIpa": "/trænzˈmɪt/"
         },
         {
           "word": "admit",
           "root": "mit",
-          "meaning": "承认；准许进入"
+          "meaning": "承认；准许进入",
+          "usIpa": "/ədˈmɪt/"
         },
         {
           "word": "emit",
           "root": "mit",
-          "meaning": "发出；散发"
+          "meaning": "发出；散发",
+          "usIpa": "/ɪˈmɪt/"
         },
         {
           "word": "structure",
           "root": "struct",
-          "meaning": "结构"
+          "meaning": "结构",
+          "usIpa": "/ˈstrʌktʃɚ/"
         },
         {
           "word": "construct",
           "root": "struct",
-          "meaning": "建造；构建"
+          "meaning": "建造；构建",
+          "usIpa": "/kənˈstrʌkt/"
         },
         {
           "word": "destruct",
           "root": "struct",
-          "meaning": "毁坏（常见于 self-destruct）"
+          "meaning": "毁坏（常见于 self-destruct）",
+          "usIpa": "/dɪˈstrʌkt/"
         },
         {
           "word": "instruct",
           "root": "struct",
-          "meaning": "指导；教导"
+          "meaning": "指导；教导",
+          "usIpa": "/ˌɪnˈstrʌkt/"
         },
         {
           "word": "obstruct",
           "root": "struct",
-          "meaning": "阻挡；妨碍"
+          "meaning": "阻挡；妨碍",
+          "usIpa": "/əbˈstrʌkt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "mit",
+          "title": "Radio in the Rain",
+          "titleZh": "雨中的电台"
+        },
+        {
+          "root": "struct",
+          "title": "The Bridge That Counts Down",
+          "titleZh": "会倒计时的桥"
         }
       ]
     },
@@ -1370,57 +1591,80 @@
         {
           "word": "involve",
           "root": "volve",
-          "meaning": "涉及；使参与"
+          "meaning": "涉及；使参与",
+          "usIpa": "/ˌɪnˈvɑlv/"
         },
         {
           "word": "evolve",
           "root": "volve",
-          "meaning": "逐渐发展；进化"
+          "meaning": "逐渐发展；进化",
+          "usIpa": "/ɪˈvɑlv/"
         },
         {
           "word": "revolve",
           "root": "volve",
-          "meaning": "旋转；绕转"
+          "meaning": "旋转；绕转",
+          "usIpa": "/riˈvɑlv/"
         },
         {
           "word": "devolve",
           "root": "volve",
-          "meaning": "移交；下放"
+          "meaning": "移交；下放",
+          "usIpa": "/dɪˈvɑlv/"
         },
         {
           "word": "convolve",
           "root": "volve",
-          "meaning": "卷绕；盘绕"
+          "meaning": "卷绕；盘绕",
+          "usIpa": "/kənˈvɑlv/"
         },
         {
           "word": "predict",
           "root": "dict",
-          "meaning": "预测"
+          "meaning": "预测",
+          "usIpa": "/prɪˈdɪkt/"
         },
         {
           "word": "contradict",
           "root": "dict",
-          "meaning": "反驳；与……矛盾"
+          "meaning": "反驳；与……矛盾",
+          "usIpa": "/ˌkɑntrəˈdɪkt/"
         },
         {
           "word": "indicate",
           "root": "dict",
-          "meaning": "指示；表明"
+          "meaning": "指示；表明",
+          "usIpa": "/ˈɪndəˌkeɪt/"
         },
         {
           "word": "addict",
           "root": "dict",
-          "meaning": "使上瘾；使沉迷"
+          "meaning": "使上瘾；使沉迷",
+          "usIpa": "/əˈdɪkt/"
         },
         {
           "word": "dedicate",
           "root": "dict",
-          "meaning": "奉献；把……用于"
+          "meaning": "奉献；把……用于",
+          "usIpa": "/ˈdɛdəˌkeɪt/"
         },
         {
           "word": "indict",
           "root": "dict",
-          "meaning": "起诉；正式控告"
+          "meaning": "起诉；正式控告",
+          "usIpa": "/ˌɪnˈdaɪt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "volve",
+          "title": "The Dancing Garden",
+          "titleZh": "会跳舞的花园"
+        },
+        {
+          "root": "dict",
+          "title": "The Case of the Wet Pie",
+          "titleZh": "湿漉漉的馅饼案"
         }
       ]
     },
@@ -1450,62 +1694,86 @@
         {
           "word": "describe",
           "root": "scribe",
-          "meaning": "描述"
+          "meaning": "描述",
+          "usIpa": "/dɪsˈkraɪb/"
         },
         {
           "word": "prescribe",
           "root": "scribe",
-          "meaning": "开处方；规定"
+          "meaning": "开处方；规定",
+          "usIpa": "/prɪˈskraɪb/"
         },
         {
           "word": "subscribe",
           "root": "scribe",
-          "meaning": "订阅"
+          "meaning": "订阅",
+          "usIpa": "/səbsˈkraɪb/"
         },
         {
           "word": "transcribe",
           "root": "scribe",
-          "meaning": "转写；抄录"
+          "meaning": "转写；抄录",
+          "usIpa": "/trænsˈkraɪb/"
         },
         {
           "word": "inscribe",
           "root": "scribe",
-          "meaning": "铭刻；题写"
+          "meaning": "铭刻；题写",
+          "usIpa": "/ˌɪnsˈkraɪb/"
         },
         {
           "word": "ascribe",
           "root": "scribe",
-          "meaning": "把……归因于；认为出自"
+          "meaning": "把……归因于；认为出自",
+          "usIpa": "/əsˈkraɪb/"
         },
         {
           "word": "expel",
           "root": "pel",
-          "meaning": "驱逐；排出"
+          "meaning": "驱逐；排出",
+          "usIpa": "/ɪkˈspɛl/"
         },
         {
           "word": "propel",
           "root": "pel",
-          "meaning": "推动；推进"
+          "meaning": "推动；推进",
+          "usIpa": "/prəˈpɛl/"
         },
         {
           "word": "compel",
           "root": "pel",
-          "meaning": "强迫；迫使"
+          "meaning": "强迫；迫使",
+          "usIpa": "/kəmˈpɛl/"
         },
         {
           "word": "dispel",
           "root": "pel",
-          "meaning": "消除；驱散"
+          "meaning": "消除；驱散",
+          "usIpa": "/dɪˈspɛl/"
         },
         {
           "word": "impel",
           "root": "pel",
-          "meaning": "驱使；促使"
+          "meaning": "驱使；促使",
+          "usIpa": "/ˌɪmˈpɛl/"
         },
         {
           "word": "repel",
           "root": "pel",
-          "meaning": "击退；排斥；使厌恶"
+          "meaning": "击退；排斥；使厌恶",
+          "usIpa": "/rɪˈpɛl/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "scribe",
+          "title": "A Song for the Clock",
+          "titleZh": "给老钟的一首歌"
+        },
+        {
+          "root": "pel",
+          "title": "The Boat with No Sail",
+          "titleZh": "没有帆的小船"
         }
       ]
     },
@@ -1535,67 +1803,92 @@
         {
           "word": "confer",
           "root": "fer",
-          "meaning": "商讨；授予"
+          "meaning": "商讨；授予",
+          "usIpa": "/kənˈfɝ/"
         },
         {
           "word": "prefer",
           "root": "fer",
-          "meaning": "更喜欢"
+          "meaning": "更喜欢",
+          "usIpa": "/prɪˈfɝ/"
         },
         {
           "word": "differ",
           "root": "fer",
-          "meaning": "不同；有分歧"
+          "meaning": "不同；有分歧",
+          "usIpa": "/ˈdɪfɚ/"
         },
         {
           "word": "transfer",
           "root": "fer",
-          "meaning": "转移；调动；转乘"
+          "meaning": "转移；调动；转乘",
+          "usIpa": "/trænsˈfɝ/"
         },
         {
           "word": "infer",
           "root": "fer",
-          "meaning": "推断；推论"
+          "meaning": "推断；推论",
+          "usIpa": "/ˌɪnˈfɝ/"
         },
         {
           "word": "refer",
           "root": "fer",
-          "meaning": "参考；提及；转介"
+          "meaning": "参考；提及；转介",
+          "usIpa": "/rɪˈfɝ/"
         },
         {
           "word": "suffer",
           "root": "fer",
-          "meaning": "遭受；受苦"
+          "meaning": "遭受；受苦",
+          "usIpa": "/ˈsʌfɚ/"
         },
         {
           "word": "adhere",
           "root": "her",
-          "meaning": "粘附；坚持；遵守"
+          "meaning": "粘附；坚持；遵守",
+          "usIpa": "/ədˈhɪr/"
         },
         {
           "word": "adherence",
           "root": "her",
-          "meaning": "遵守；坚持；粘附"
+          "meaning": "遵守；坚持；粘附",
+          "usIpa": "/ədˈhɪrəns/"
         },
         {
           "word": "coherent",
           "root": "her",
-          "meaning": "连贯的；有条理的"
+          "meaning": "连贯的；有条理的",
+          "usIpa": "/koʊˈhɪrənt/"
         },
         {
           "word": "inherent",
           "root": "her",
-          "meaning": "固有的；内在的"
+          "meaning": "固有的；内在的",
+          "usIpa": "/ɪnˈhɛrənt/"
         },
         {
           "word": "inherit",
           "root": "her",
-          "meaning": "继承；遗传获得；接手"
+          "meaning": "继承；遗传获得；接手",
+          "usIpa": "/ˌɪnˈhɛrət/"
         },
         {
           "word": "adhesive",
           "root": "her",
-          "meaning": "有粘性的；粘合剂"
+          "meaning": "有粘性的；粘合剂",
+          "usIpa": "/ədˈhisɪv/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "fer",
+          "title": "The Green Bus Again",
+          "titleZh": "又是那辆绿车"
+        },
+        {
+          "root": "her",
+          "title": "A Puzzle in the Attic",
+          "titleZh": "阁楼里的拼图"
         }
       ]
     },
@@ -1625,52 +1918,74 @@
         {
           "word": "bankrupt",
           "root": "rupt",
-          "meaning": "破产的；破产者"
+          "meaning": "破产的；破产者",
+          "usIpa": "/ˈbæŋkrʌpt/"
         },
         {
           "word": "erupt",
           "root": "rupt",
-          "meaning": "喷发；爆发"
+          "meaning": "喷发；爆发",
+          "usIpa": "/ɪˈrʌpt/"
         },
         {
           "word": "corrupt",
           "root": "rupt",
-          "meaning": "腐败的；使腐败；损坏"
+          "meaning": "腐败的；使腐败；损坏",
+          "usIpa": "/kəˈrʌpt/"
         },
         {
           "word": "interrupt",
           "root": "rupt",
-          "meaning": "打断；中断"
+          "meaning": "打断；中断",
+          "usIpa": "/ˌɪntəˈrʌpt/"
         },
         {
           "word": "abrupt",
           "root": "rupt",
-          "meaning": "突然的；唐突的"
+          "meaning": "突然的；唐突的",
+          "usIpa": "/əˈbrʌpt/"
         },
         {
           "word": "disrupt",
           "root": "rupt",
-          "meaning": "扰乱；使中断"
+          "meaning": "扰乱；使中断",
+          "usIpa": "/dɪsˈrʌpt/"
         },
         {
           "word": "extinct",
           "root": "tinct",
-          "meaning": "灭绝的；不再存在的"
+          "meaning": "灭绝的；不再存在的",
+          "usIpa": "/ɪkˈstɪŋkt/"
         },
         {
           "word": "distinct",
           "root": "tinct",
-          "meaning": "明显不同的；清晰的"
+          "meaning": "明显不同的；清晰的",
+          "usIpa": "/dɪˈstɪŋkt/"
         },
         {
           "word": "instinct",
           "root": "tinct",
-          "meaning": "本能；直觉"
+          "meaning": "本能；直觉",
+          "usIpa": "/ˈɪnstɪŋkt/"
         },
         {
           "word": "distinguish",
           "root": "tinct",
-          "meaning": "辨别；区分"
+          "meaning": "辨别；区分",
+          "usIpa": "/dɪˈstɪŋɡwɪʃ/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "rupt",
+          "title": "The Volcano on Stage",
+          "titleZh": "舞台上的火山"
+        },
+        {
+          "root": "tinct",
+          "title": "Footprints in the Flour",
+          "titleZh": "面粉里的脚印"
         }
       ]
     },
@@ -1700,67 +2015,92 @@
         {
           "word": "finite",
           "root": "fine",
-          "meaning": "有限的"
+          "meaning": "有限的",
+          "usIpa": "/ˈfaɪˌnaɪt/"
         },
         {
           "word": "infinite",
           "root": "fine",
-          "meaning": "无限的"
+          "meaning": "无限的",
+          "usIpa": "/ˈɪnfənət/"
         },
         {
           "word": "define",
           "root": "fine",
-          "meaning": "界定；下定义"
+          "meaning": "界定；下定义",
+          "usIpa": "/dɪˈfaɪn/"
         },
         {
           "word": "confine",
           "root": "fine",
-          "meaning": "限制在某个范围内"
+          "meaning": "限制在某个范围内",
+          "usIpa": "/kənˈfaɪn/"
         },
         {
           "word": "refine",
           "root": "fine",
-          "meaning": "改进；提纯"
+          "meaning": "改进；提纯",
+          "usIpa": "/rɪˈfaɪn/"
         },
         {
           "word": "obtain",
           "root": "tain",
-          "meaning": "获得"
+          "meaning": "获得",
+          "usIpa": "/əbˈteɪn/"
         },
         {
           "word": "retain",
           "root": "tain",
-          "meaning": "保留；留住"
+          "meaning": "保留；留住",
+          "usIpa": "/rɪˈteɪn/"
         },
         {
           "word": "maintain",
           "root": "tain",
-          "meaning": "维持；保养"
+          "meaning": "维持；保养",
+          "usIpa": "/meɪnˈteɪn/"
         },
         {
           "word": "sustain",
           "root": "tain",
-          "meaning": "支撑；维持"
+          "meaning": "支撑；维持",
+          "usIpa": "/səˈsteɪn/"
         },
         {
           "word": "entertain",
           "root": "tain",
-          "meaning": "使开心；款待"
+          "meaning": "使开心；款待",
+          "usIpa": "/ˌɛntɚˈteɪn/"
         },
         {
           "word": "contain",
           "root": "tain",
-          "meaning": "装有；包含"
+          "meaning": "装有；包含",
+          "usIpa": "/kənˈteɪn/"
         },
         {
           "word": "attain",
           "root": "tain",
-          "meaning": "达到（目标或水平）"
+          "meaning": "达到（目标或水平）",
+          "usIpa": "/əˈteɪn/"
         },
         {
           "word": "detain",
           "root": "tain",
-          "meaning": "扣留；耽搁"
+          "meaning": "扣留；耽搁",
+          "usIpa": "/dɪˈteɪn/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "fine",
+          "title": "The Endless Train",
+          "titleZh": "开不完的小火车"
+        },
+        {
+          "root": "tain",
+          "title": "A Show on Wheels",
+          "titleZh": "车轮上的演出"
         }
       ]
     },
@@ -1790,67 +2130,92 @@
         {
           "word": "value",
           "root": "valu",
-          "meaning": "价值；重视（动词）"
+          "meaning": "价值；重视（动词）",
+          "usIpa": "/ˈvælju/"
         },
         {
           "word": "valuable",
           "root": "valu",
-          "meaning": "有价值的；宝贵的"
+          "meaning": "有价值的；宝贵的",
+          "usIpa": "/ˈvæljəbəl/"
         },
         {
           "word": "evaluate",
           "root": "valu",
-          "meaning": "评估；评价"
+          "meaning": "评估；评价",
+          "usIpa": "/ɪˈvæljuˌeɪt/"
         },
         {
           "word": "overvalue",
           "root": "valu",
-          "meaning": "高估价值；过分重视"
+          "meaning": "高估价值；过分重视",
+          "usIpa": "/ˈoʊvɚˌvælju/"
         },
         {
           "word": "undervalue",
           "root": "valu",
-          "meaning": "低估价值；轻视"
+          "meaning": "低估价值；轻视",
+          "usIpa": "/ˈʌndɚˌvælju/"
         },
         {
           "word": "devalue",
           "root": "valu",
-          "meaning": "使贬值；降低价值"
+          "meaning": "使贬值；降低价值",
+          "usIpa": "/diˈvælju/"
         },
         {
           "word": "equal",
           "root": "equ",
-          "meaning": "相等的；平等的"
+          "meaning": "相等的；平等的",
+          "usIpa": "/ˈikwəl/"
         },
         {
           "word": "equality",
           "root": "equ",
-          "meaning": "平等；相等"
+          "meaning": "平等；相等",
+          "usIpa": "/ɪˈkwɑləti/"
         },
         {
           "word": "equation",
           "root": "equ",
-          "meaning": "等式；方程式"
+          "meaning": "等式；方程式",
+          "usIpa": "/ɪˈkweɪʒən/"
         },
         {
           "word": "equivalent",
           "root": "equ",
-          "meaning": "等值的；等同的"
+          "meaning": "等值的；等同的",
+          "usIpa": "/ɪˈkwɪvələnt/"
         },
         {
           "word": "equate",
           "root": "equ",
-          "meaning": "等同；认为相等"
+          "meaning": "等同；认为相等",
+          "usIpa": "/ɪˈkweɪt/"
         },
         {
           "word": "equalize",
           "root": "equ",
-          "meaning": "使相等；拉平"
+          "meaning": "使相等；拉平",
+          "usIpa": "/ˈikwəˌlaɪz/"
         },
         {
           "word": "equator",
           "root": "equ",
-          "meaning": "赤道"
+          "meaning": "赤道",
+          "usIpa": "/ɪˈkweɪtɚ/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "valu",
+          "title": "The Button with a Scratch",
+          "titleZh": "有划痕的纽扣"
+        },
+        {
+          "root": "equ",
+          "title": "Two Halves of the World",
+          "titleZh": "地球的两半"
         }
       ]
     },
@@ -1880,67 +2245,92 @@
         {
           "word": "act",
           "root": "act",
-          "meaning": "行动；表演（另义）"
+          "meaning": "行动；表演（另义）",
+          "usIpa": "/ækt/"
         },
         {
           "word": "active",
           "root": "act",
-          "meaning": "活跃的；积极参与的"
+          "meaning": "活跃的；积极参与的",
+          "usIpa": "/ˈæktɪv/"
         },
         {
           "word": "activate",
           "root": "act",
-          "meaning": "激活；启动"
+          "meaning": "激活；启动",
+          "usIpa": "/ˈæktəˌveɪt/"
         },
         {
           "word": "react",
           "root": "act",
-          "meaning": "反应；作出回应"
+          "meaning": "反应；作出回应",
+          "usIpa": "/riˈækt/"
         },
         {
           "word": "interact",
           "root": "act",
-          "meaning": "互动；相互交流或作用"
+          "meaning": "互动；相互交流或作用",
+          "usIpa": "/ˌɪntɚˈækt/"
         },
         {
           "word": "enact",
           "root": "act",
-          "meaning": "制定；通过（法律）；演出（另义）"
+          "meaning": "制定；通过（法律）；演出（另义）",
+          "usIpa": "/ɪˈnækt/"
         },
         {
           "word": "transaction",
           "root": "act",
-          "meaning": "交易；办理事项"
+          "meaning": "交易；办理事项",
+          "usIpa": "/trænˈzækʃən/"
         },
         {
           "word": "literal",
           "root": "liter",
-          "meaning": "字面的；按原义的"
+          "meaning": "字面的；按原义的",
+          "usIpa": "/ˈlɪtɚəl/"
         },
         {
           "word": "literature",
           "root": "liter",
-          "meaning": "文学；文献（另义）"
+          "meaning": "文学；文献（另义）",
+          "usIpa": "/ˈlɪtərətʃɚ/"
         },
         {
           "word": "literary",
           "root": "liter",
-          "meaning": "文学的；与文学有关的"
+          "meaning": "文学的；与文学有关的",
+          "usIpa": "/ˈlɪtɚˌɛri/"
         },
         {
           "word": "literacy",
           "root": "liter",
-          "meaning": "识字能力；读写能力"
+          "meaning": "识字能力；读写能力",
+          "usIpa": "/ˈlɪtɚəsi/"
         },
         {
           "word": "literate",
           "root": "liter",
-          "meaning": "有读写能力的；识字的"
+          "meaning": "有读写能力的；识字的",
+          "usIpa": "/ˈlɪtɚət/"
         },
         {
           "word": "illiterate",
           "root": "liter",
-          "meaning": "不识字的；缺乏读写能力的"
+          "meaning": "不识字的；缺乏读写能力的",
+          "usIpa": "/ˌɪˈlɪtɚət/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "act",
+          "title": "The Dancing Ticket",
+          "titleZh": "会跳舞的车票"
+        },
+        {
+          "root": "liter",
+          "title": "A Book with Wings",
+          "titleZh": "长翅膀的书"
         }
       ]
     },
@@ -1970,62 +2360,86 @@
         {
           "word": "revive",
           "root": "viv",
-          "meaning": "恢复活力；复苏"
+          "meaning": "恢复活力；复苏",
+          "usIpa": "/rɪˈvaɪv/"
         },
         {
           "word": "survive",
           "root": "viv",
-          "meaning": "幸存；存活；挺过"
+          "meaning": "幸存；存活；挺过",
+          "usIpa": "/sɚˈvaɪv/"
         },
         {
           "word": "vital",
           "root": "viv",
-          "meaning": "至关重要的；生命的"
+          "meaning": "至关重要的；生命的",
+          "usIpa": "/ˈvaɪtəl/"
         },
         {
           "word": "vitamin",
           "root": "viv",
-          "meaning": "维生素"
+          "meaning": "维生素",
+          "usIpa": "/ˈvaɪtəmən/"
         },
         {
           "word": "vigor",
           "root": "viv",
-          "meaning": "活力；力量；精力"
+          "meaning": "活力；力量；精力",
+          "usIpa": "/ˈvɪɡɚ/"
         },
         {
           "word": "vigorous",
           "root": "viv",
-          "meaning": "精力充沛的；强劲的"
+          "meaning": "精力充沛的；强劲的",
+          "usIpa": "/ˈvɪɡɚəs/"
         },
         {
           "word": "vivid",
           "root": "viv",
-          "meaning": "生动的；鲜明的"
+          "meaning": "生动的；鲜明的",
+          "usIpa": "/ˈvɪvɪd/"
         },
         {
           "word": "fragile",
           "root": "frag",
-          "meaning": "易碎的；脆弱的"
+          "meaning": "易碎的；脆弱的",
+          "usIpa": "/ˈfrædʒəl/"
         },
         {
           "word": "frail",
           "root": "frag",
-          "meaning": "脆弱的；不牢固的；虚弱的"
+          "meaning": "脆弱的；不牢固的；虚弱的",
+          "usIpa": "/freɪl/"
         },
         {
           "word": "fragment",
           "root": "frag",
-          "meaning": "碎片；片段"
+          "meaning": "碎片；片段",
+          "usIpa": "/ˈfræɡmənt/"
         },
         {
           "word": "fraction",
           "root": "frag",
-          "meaning": "分数；一小部分"
+          "meaning": "分数；一小部分",
+          "usIpa": "/ˈfrækʃən/"
         },
         {
           "word": "fracture",
           "root": "frag",
-          "meaning": "裂缝；断裂；骨折（另义）"
+          "meaning": "裂缝；断裂；骨折（另义）",
+          "usIpa": "/ˈfræktʃɚ/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "viv",
+          "title": "A Race to the Window",
+          "titleZh": "奔向窗台"
+        },
+        {
+          "root": "frag",
+          "title": "The Missing Piece of Sky",
+          "titleZh": "丢失的一角天空"
         }
       ]
     },
@@ -2055,67 +2469,92 @@
         {
           "word": "audience",
           "root": "audi",
-          "meaning": "观众；听众"
+          "meaning": "观众；听众",
+          "usIpa": "/ˈɑdiəns/"
         },
         {
           "word": "audible",
           "root": "audi",
-          "meaning": "听得见的"
+          "meaning": "听得见的",
+          "usIpa": "/ˈɑdəbəl/"
         },
         {
           "word": "inaudible",
           "root": "audi",
-          "meaning": "听不见的"
+          "meaning": "听不见的",
+          "usIpa": "/ˌɪˈnɔdəbəl/"
         },
         {
           "word": "audio",
           "root": "audi",
-          "meaning": "音频；声音的"
+          "meaning": "音频；声音的",
+          "usIpa": "/ˈɑdiˌoʊ/"
         },
         {
           "word": "auditorium",
           "root": "audi",
-          "meaning": "礼堂；观众厅"
+          "meaning": "礼堂；观众厅",
+          "usIpa": "/ˌɔdəˈtɔriəm/"
         },
         {
           "word": "auditor",
           "root": "audi",
-          "meaning": "审计员；旁听者"
+          "meaning": "审计员；旁听者",
+          "usIpa": "/ˈɔdɪtɚ/"
         },
         {
           "word": "audit",
           "root": "audi",
-          "meaning": "审计；旁听"
+          "meaning": "审计；旁听",
+          "usIpa": "/ˈɔdɪt/"
         },
         {
           "word": "astronomy",
           "root": "astr",
-          "meaning": "天文学"
+          "meaning": "天文学",
+          "usIpa": "/əˈstrɑnəmi/"
         },
         {
           "word": "astronomer",
           "root": "astr",
-          "meaning": "天文学家"
+          "meaning": "天文学家",
+          "usIpa": "/əˈstrɑnəmɚ/"
         },
         {
           "word": "astronaut",
           "root": "astr",
-          "meaning": "宇航员"
+          "meaning": "宇航员",
+          "usIpa": "/ˈæstrəˌnɑt/"
         },
         {
           "word": "astrology",
           "root": "astr",
-          "meaning": "占星术"
+          "meaning": "占星术",
+          "usIpa": "/əˈstrɑlədʒi/"
         },
         {
           "word": "asteroid",
           "root": "astr",
-          "meaning": "小行星"
+          "meaning": "小行星",
+          "usIpa": "/ˈæstɚˌɔɪd/"
         },
         {
           "word": "disaster",
           "root": "astr",
-          "meaning": "灾难；惨败"
+          "meaning": "灾难；惨败",
+          "usIpa": "/dɪˈzæstɚ/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "audi",
+          "title": "The Quietest Concert",
+          "titleZh": "最安静的音乐会"
+        },
+        {
+          "root": "astr",
+          "title": "A Potato in Space",
+          "titleZh": "太空里的土豆"
         }
       ]
     },
@@ -2145,72 +2584,98 @@
         {
           "word": "advent",
           "root": "ven",
-          "meaning": "到来；出现"
+          "meaning": "到来；出现",
+          "usIpa": "/ˈædˌvɛnt/"
         },
         {
           "word": "convene",
           "root": "ven",
-          "meaning": "召集；集合开会"
+          "meaning": "召集；集合开会",
+          "usIpa": "/kənˈvin/"
         },
         {
           "word": "convention",
           "root": "ven",
-          "meaning": "大会；惯例"
+          "meaning": "大会；惯例",
+          "usIpa": "/kənˈvɛnʃən/"
         },
         {
           "word": "invent",
           "root": "ven",
-          "meaning": "发明；编造"
+          "meaning": "发明；编造",
+          "usIpa": "/ˌɪnˈvɛnt/"
         },
         {
           "word": "intervene",
           "root": "ven",
-          "meaning": "介入；干预"
+          "meaning": "介入；干预",
+          "usIpa": "/ˌɪntɚˈvin/"
         },
         {
           "word": "prevent",
           "root": "ven",
-          "meaning": "防止；阻止"
+          "meaning": "防止；阻止",
+          "usIpa": "/prɪˈvɛnt/"
         },
         {
           "word": "venture",
           "root": "ven",
-          "meaning": "冒险；冒险行动"
+          "meaning": "冒险；冒险行动",
+          "usIpa": "/ˈvɛntʃɚ/"
         },
         {
           "word": "transport",
           "root": "port",
-          "meaning": "运输；运送"
+          "meaning": "运输；运送",
+          "usIpa": "/trænˈspɔrt/"
         },
         {
           "word": "import",
           "root": "port",
-          "meaning": "进口；输入"
+          "meaning": "进口；输入",
+          "usIpa": "/ɪmˈpɔrt/"
         },
         {
           "word": "export",
           "root": "port",
-          "meaning": "出口；输出"
+          "meaning": "出口；输出",
+          "usIpa": "/ɪkˈspɔrt/"
         },
         {
           "word": "portable",
           "root": "port",
-          "meaning": "便携的；可搬动的"
+          "meaning": "便携的；可搬动的",
+          "usIpa": "/ˈpɔrtəbəl/"
         },
         {
           "word": "porter",
           "root": "port",
-          "meaning": "搬运工"
+          "meaning": "搬运工",
+          "usIpa": "/ˈpɔrtɚ/"
         },
         {
           "word": "passport",
           "root": "port",
-          "meaning": "护照"
+          "meaning": "护照",
+          "usIpa": "/ˈpæsˌpɔrt/"
         },
         {
           "word": "deport",
           "root": "port",
-          "meaning": "驱逐出境"
+          "meaning": "驱逐出境",
+          "usIpa": "/dɪˈpɔrt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "ven",
+          "title": "The Runaway Breakfast",
+          "titleZh": "逃跑的早餐"
+        },
+        {
+          "root": "port",
+          "title": "A Bear at the Border",
+          "titleZh": "小熊过关记"
         }
       ]
     },
@@ -2240,57 +2705,80 @@
         {
           "word": "medium",
           "root": "med",
-          "meaning": "媒介；中间的"
+          "meaning": "媒介；中间的",
+          "usIpa": "/ˈmidiəm/"
         },
         {
           "word": "media",
           "root": "med",
-          "meaning": "媒体；媒介（复数）"
+          "meaning": "媒体；媒介（复数）",
+          "usIpa": "/ˈmidiə/"
         },
         {
           "word": "mediate",
           "root": "med",
-          "meaning": "调解；居间促成"
+          "meaning": "调解；居间促成",
+          "usIpa": "/ˈmidiˌeɪt/"
         },
         {
           "word": "mediation",
           "root": "med",
-          "meaning": "调解；调停"
+          "meaning": "调解；调停",
+          "usIpa": "/ˌmidiˈeɪʃən/"
         },
         {
           "word": "immediate",
           "root": "med",
-          "meaning": "立即的；直接的"
+          "meaning": "立即的；直接的",
+          "usIpa": "/ɪˈmidiət/"
         },
         {
           "word": "medieval",
           "root": "med",
-          "meaning": "中世纪的"
+          "meaning": "中世纪的",
+          "usIpa": "/ˌmidiˈivəl/"
         },
         {
           "word": "compute",
           "root": "put",
-          "meaning": "计算"
+          "meaning": "计算",
+          "usIpa": "/kəmˈpjut/"
         },
         {
           "word": "impute",
           "root": "put",
-          "meaning": "归因于；归罪于"
+          "meaning": "归因于；归罪于",
+          "usIpa": "/ˌɪmˈpjut/"
         },
         {
           "word": "dispute",
           "root": "put",
-          "meaning": "争论；对……提出异议"
+          "meaning": "争论；对……提出异议",
+          "usIpa": "/dɪˈspjut/"
         },
         {
           "word": "disputable",
           "root": "put",
-          "meaning": "可争论的；有争议的"
+          "meaning": "可争论的；有争议的",
+          "usIpa": "/dɪˈspjutəbəl/"
         },
         {
           "word": "reputation",
           "root": "put",
-          "meaning": "名声；声誉"
+          "meaning": "名声；声誉",
+          "usIpa": "/ˌrɛpjəˈteɪʃən/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "med",
+          "title": "A Castle for Two",
+          "titleZh": "两个人的城堡"
+        },
+        {
+          "root": "put",
+          "title": "The Extra Scoop",
+          "titleZh": "多出来的一勺"
         }
       ]
     },
@@ -2320,62 +2808,86 @@
         {
           "word": "accept",
           "root": "cept",
-          "meaning": "接受；接纳"
+          "meaning": "接受；接纳",
+          "usIpa": "/əkˈsɛpt/"
         },
         {
           "word": "except",
           "root": "cept",
-          "meaning": "除了……以外"
+          "meaning": "除了……以外",
+          "usIpa": "/ɪkˈsɛpt/"
         },
         {
           "word": "concept",
           "root": "cept",
-          "meaning": "概念；构想"
+          "meaning": "概念；构想",
+          "usIpa": "/ˈkɑnsɛpt/"
         },
         {
           "word": "perception",
           "root": "cept",
-          "meaning": "感知；看法；认识"
+          "meaning": "感知；看法；认识",
+          "usIpa": "/pɚˈsɛpʃən/"
         },
         {
           "word": "deception",
           "root": "cept",
-          "meaning": "欺骗；欺诈；假象"
+          "meaning": "欺骗；欺诈；假象",
+          "usIpa": "/dɪˈsɛpʃən/"
         },
         {
           "word": "intercept",
           "root": "cept",
-          "meaning": "拦截；截获"
+          "meaning": "拦截；截获",
+          "usIpa": "/ˌɪntɚˈsɛpt/"
         },
         {
           "word": "protest",
           "root": "test",
-          "meaning": "抗议；反对；声明"
+          "meaning": "抗议；反对；声明",
+          "usIpa": "/prəˈtɛst/"
         },
         {
           "word": "contest",
           "root": "test",
-          "meaning": "比赛；竞争；争辩"
+          "meaning": "比赛；竞争；争辩",
+          "usIpa": "/ˈkɑntɛst/"
         },
         {
           "word": "detest",
           "root": "test",
-          "meaning": "憎恶；非常厌恶"
+          "meaning": "憎恶；非常厌恶",
+          "usIpa": "/dɪˈtɛst/"
         },
         {
           "word": "attest",
           "root": "test",
-          "meaning": "证明；证实；作证"
+          "meaning": "证明；证实；作证",
+          "usIpa": "/əˈtɛst/"
         },
         {
           "word": "testify",
           "root": "test",
-          "meaning": "作证；证明"
+          "meaning": "作证；证明",
+          "usIpa": "/ˈtɛstəˌfaɪ/"
         },
         {
           "word": "testimony",
           "root": "test",
-          "meaning": "证词；证言；证明"
+          "meaning": "证词；证言；证明",
+          "usIpa": "/ˈtɛstəˌmoʊni/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "cept",
+          "title": "The Giant Cookie",
+          "titleZh": "巨型饼干"
+        },
+        {
+          "root": "test",
+          "title": "Who Crossed the Line?",
+          "titleZh": "谁先过线了？"
         }
       ]
     },
@@ -2405,62 +2917,86 @@
         {
           "word": "cordial",
           "root": "cord",
-          "meaning": "热情友好的；诚挚的"
+          "meaning": "热情友好的；诚挚的",
+          "usIpa": "/ˈkɔrdʒəl/"
         },
         {
           "word": "cardinal",
           "root": "cord",
-          "meaning": "首要的；基本的；最重要的"
+          "meaning": "首要的；基本的；最重要的",
+          "usIpa": "/ˈkɑrdənəl/"
         },
         {
           "word": "discord",
           "root": "cord",
-          "meaning": "不和；争执；不协调"
+          "meaning": "不和；争执；不协调",
+          "usIpa": "/ˈdɪskɔrd/"
         },
         {
           "word": "concord",
           "root": "cord",
-          "meaning": "和睦；一致；和谐"
+          "meaning": "和睦；一致；和谐",
+          "usIpa": "/ˈkɑnˌkɔrd/"
         },
         {
           "word": "record",
           "root": "cord",
-          "meaning": "记录；录制；记录（名词）"
+          "meaning": "记录；录制；记录（名词）",
+          "usIpa": "/rɪˈkɔrd/"
         },
         {
           "word": "accord",
           "root": "cord",
-          "meaning": "协议；一致；给予（动词）"
+          "meaning": "协议；一致；给予（动词）",
+          "usIpa": "/əˈkɔrd/"
         },
         {
           "word": "assemble",
           "root": "sem",
-          "meaning": "集合；组装"
+          "meaning": "集合；组装",
+          "usIpa": "/əˈsɛmbəl/"
         },
         {
           "word": "resemble",
           "root": "sem",
-          "meaning": "相像；类似"
+          "meaning": "相像；类似",
+          "usIpa": "/rɪˈzɛmbəl/"
         },
         {
           "word": "similar",
           "root": "sem",
-          "meaning": "相似的"
+          "meaning": "相似的",
+          "usIpa": "/ˈsɪməlɚ/"
         },
         {
           "word": "similarity",
           "root": "sem",
-          "meaning": "相似性；相似之处"
+          "meaning": "相似性；相似之处",
+          "usIpa": "/ˌsɪməˈlɛrəti/"
         },
         {
           "word": "assimilate",
           "root": "sem",
-          "meaning": "吸收；理解并整合；同化"
+          "meaning": "吸收；理解并整合；同化",
+          "usIpa": "/əˈsɪməˌleɪt/"
         },
         {
           "word": "simulate",
           "root": "sem",
-          "meaning": "模拟；模仿"
+          "meaning": "模拟；模仿",
+          "usIpa": "/ˈsɪmjəˌleɪt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "cord",
+          "title": "A Song for the Train",
+          "titleZh": "写给火车的歌"
+        },
+        {
+          "root": "sem",
+          "title": "A Frog That Jumps",
+          "titleZh": "会跳的青蛙"
         }
       ]
     },
@@ -2490,42 +3026,62 @@
         {
           "word": "clarity",
           "root": "clar",
-          "meaning": "清晰；清楚；明确"
+          "meaning": "清晰；清楚；明确",
+          "usIpa": "/ˈklɛrəti/"
         },
         {
           "word": "clarify",
           "root": "clar",
-          "meaning": "澄清；解释清楚；使清澈"
+          "meaning": "澄清；解释清楚；使清澈",
+          "usIpa": "/ˈklɛrəˌfaɪ/"
         },
         {
           "word": "declare",
           "root": "clar",
-          "meaning": "宣布；声明"
+          "meaning": "宣布；声明",
+          "usIpa": "/dɪˈklɛr/"
         },
         {
           "word": "declaration",
           "root": "clar",
-          "meaning": "声明；宣言；申报"
+          "meaning": "声明；宣言；申报",
+          "usIpa": "/ˌdɛklɚˈeɪʃən/"
         },
         {
           "word": "insert",
           "root": "sert",
-          "meaning": "插入；嵌入"
+          "meaning": "插入；嵌入",
+          "usIpa": "/ɪnˈsɝt/"
         },
         {
           "word": "desert",
           "root": "sert",
-          "meaning": "抛弃；擅离；沙漠（另一个名词用法）"
+          "meaning": "抛弃；擅离；沙漠（另一个名词用法）",
+          "usIpa": "/dɪˈzɝt/"
         },
         {
           "word": "assert",
           "root": "sert",
-          "meaning": "断言；坚称；主张"
+          "meaning": "断言；坚称；主张",
+          "usIpa": "/əˈsɝt/"
         },
         {
           "word": "exert",
           "root": "sert",
-          "meaning": "施加；运用；使努力"
+          "meaning": "施加；运用；使努力",
+          "usIpa": "/ɪɡˈzɝt/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "clar",
+          "title": "The Backward Banner",
+          "titleZh": "反过来的横幅"
+        },
+        {
+          "root": "sert",
+          "title": "One Last Ride",
+          "titleZh": "最后坐一次"
         }
       ]
     },
@@ -2555,47 +3111,68 @@
         {
           "word": "innate",
           "root": "nat",
-          "meaning": "天生的"
+          "meaning": "天生的",
+          "usIpa": "/ˌɪˈneɪt/"
         },
         {
           "word": "native",
           "root": "nat",
-          "meaning": "原产于当地的"
+          "meaning": "原产于当地的",
+          "usIpa": "/ˈneɪtɪv/"
         },
         {
           "word": "nature",
           "root": "nat",
-          "meaning": "大自然；本性"
+          "meaning": "大自然；本性",
+          "usIpa": "/ˈneɪtʃɚ/"
         },
         {
           "word": "nation",
           "root": "nat",
-          "meaning": "国家；民族"
+          "meaning": "国家；民族",
+          "usIpa": "/ˈneɪʃən/"
         },
         {
           "word": "human",
           "root": "hum",
-          "meaning": "人；人类的"
+          "meaning": "人；人类的",
+          "usIpa": "/ˈhjumən/"
         },
         {
           "word": "humanity",
           "root": "hum",
-          "meaning": "人道、仁慈；人类"
+          "meaning": "人道、仁慈；人类",
+          "usIpa": "/hjuˈmænɪti/"
         },
         {
           "word": "humanism",
           "root": "hum",
-          "meaning": "人文主义"
+          "meaning": "人文主义",
+          "usIpa": "/ˈhjuməˌnɪzəm/"
         },
         {
           "word": "humble",
           "root": "hum",
-          "meaning": "谦逊的"
+          "meaning": "谦逊的",
+          "usIpa": "/ˈhʌmbəl/"
         },
         {
           "word": "humid",
           "root": "hum",
-          "meaning": "空气潮湿的"
+          "meaning": "空气潮湿的",
+          "usIpa": "/ˈhjumɪd/"
+        }
+      ],
+      "episodes": [
+        {
+          "root": "nat",
+          "title": "A Flower for the Whole Country",
+          "titleZh": "送给全国的一朵花"
+        },
+        {
+          "root": "hum",
+          "title": "The Coolest Seat in Town",
+          "titleZh": "全城最凉快的座位"
         }
       ]
     }
