@@ -1,5 +1,5 @@
-# English Root Courses
+# English study
 
-A mobile-friendly collection of 60 English word roots and 344 illustrated word entries. Open index.html or the GitHub Pages website.
+Use [the study library](https://weiyuze0821.github.io/english-root-courses/) to search the prepared lessons. The 60 animated topics cover 344 words. Companion lessons include 256 further headwords and their families, 21 illustrated daily vocabulary sets and 20 listening groups.
 
-Lessons contain their own animations and original-speed audio. Browser positions are stored on each device. No learner records, reference PDFs, credentials, or source-development files are included.
+Reading positions stay in your browser. This site contains original learning materials and coverage totals. Original scans, full book indexes and personal learning records stay private.

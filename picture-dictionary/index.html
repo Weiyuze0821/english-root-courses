@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图解日常 · 英语学习</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<nav><a class="brand" href="../">学习总览</a><a href="../word-chains/">串词速记 →</a></nav>
+<header class="hero"><div><div class="eyebrow">Picture dictionary</div><h1>图解日常</h1><p>点一张图卡听发音，也可以连续听完整个场景。</p></div></header>
+<div class="bar controls" id="picture-controls"><select id="scene" aria-label="生活场景"></select><div class="line"><button id="hide" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
+<div class="bar"><h2 id="topic"></h2><span id="status" role="status" class="sub"></span></div>
+<div id="deck"></div>
+<div class="bar" style="margin-top:22px"><button id="prev">← 上一场景</button><button id="next">下一场景 →</button></div>
+<audio id="player" playsinline></audio>
+</main><script>
+const scenes=[["hello","日常对话",9],["morning","早晨与通勤",13],["evening","晚间作息",12],["clock","钟点",17],["calendar","星期与频率",68],["feelings","身体感受",25],["moods","情绪",14],["position","方位",12],["profile","个人信息",24],["family","家庭成员",25],["weather","天气",23],["shopping","购物",18],["cafe","咖啡店菜单",24],["restaurant","餐厅",17],["market","超市",29],["chores","家务",17],["transit","公共交通",25],["directions","问路与路标",23],["clothing","日常穿着",17],["symptoms","症状与受伤",23],["kitchen","厨房用品",27]];
+const $=id=>document.getElementById(id),player=$('player'),picker=$('scene');
+for(const [name,title,n] of scenes)picker.add(new Option(title+' · '+n+' 张图卡',name));
+const url=new URL(location.href),which=url.searchParams.get('scene');
+picker.value=scenes.some(x=>x[0]===which)?which:'kitchen';
+let cards=[],current=0,seq=0,playId=0,continuous=false;
+const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
+function mark(n){
+ document.querySelectorAll('.here').forEach(b=>b.classList.remove('here'));
+ const b=$('card-'+n);b.classList.add('here');
+ if(b.getBoundingClientRect().bottom>innerHeight||b.getBoundingClientRect().top<$('picture-controls').offsetHeight)b.scrollIntoView({block:'center'});
+}
+function stop(){
+ player.pause();playId++;continuous=false;$('listen').textContent='▶ 连播';
+ document.querySelectorAll('.playing').forEach(b=>b.classList.remove('playing'));
+}
+function play(n,all){
+ stop();current=n;continuous=all;mark(n);const id=playId;
+ $('card-'+n).classList.add('playing');
+ $('listen').textContent='■ 停止';
+ $('status').textContent=(n+1)+' / '+cards.length+' · '+(all?'场景连播':'单张点读');
+ player.src='data:audio/mp4;base64,'+cards[n].audio;
+ player.onended=()=>{
+   if(id!==playId)return;
+   if(continuous&&(n+1<cards.length||$('loop').ariaPressed==='true'))play((n+1)%cards.length,true);
+   else{stop();$('status').textContent=cards.length+' 张图卡'}
+ };
+ player.play().catch(()=>{if(id!==playId)return;stop();$('status').textContent='播放失败，点图卡重试'});
+}
+async function load(first=false){
+ stop(); const version=++seq,name=picker.value;
+ $('deck').replaceChildren();$('listen').disabled=true;
+ $('topic').textContent=scenes[picker.selectedIndex][1];$('status').textContent='载入图卡…';
+ if(!first)history.replaceState(null,'','?scene='+name);
+ try{
+ const response=await fetch(name+'.json');
+ if(!response.ok)throw Error();
+ const data=await response.json();if(version!==seq)return;
+ cards=data;let last='',grid;
+ cards.forEach(({en,zh,art,usIpa,section,focus},i)=>{
+   if(last!==section){
+     const block=el('section','');grid=el('div','','grid');
+     block.append(el('h3',section),grid);$('deck').append(block);last=section;
+   }
+   const b=el('button','','picture'),pic=el('span','','drawing'),copy=el('span','');
+   b.id='card-'+i;pic.setAttribute('aria-hidden','true');
+   if(art.startsWith('<svg '))pic.innerHTML=art;
+   else{pic.textContent=art;if(art.length>2)pic.classList.add('narrow')}
+   copy.append(el('strong',focus||en));
+   if(focus)copy.append(el('small',en));
+   copy.append(el('small',usIpa),el('small',zh,'cn'));
+   b.append(pic,copy);b.onclick=()=>play(i,false);grid.append(b);
+ });
+ $('listen').disabled=false;$('status').textContent=cards.length+' 张图卡';
+ const found=/^#card-(\d+)$/.exec(location.hash);
+ current=found&&Number(found[1])<cards.length?Number(found[1]):0;
+ if(found)requestAnimationFrame(()=>mark(current));
+ }catch{if(seq===version){$('status').textContent='图卡加载失败，请重新载入';const retry=el('button','重试');retry.onclick=()=>load(true);$('deck').append(retry)}}
+}
+picker.onchange=()=>load();
+$('hide').onclick=()=>{const hidden=$('deck').classList.toggle('hidden-cn');$('hide').ariaPressed=String(hidden);$('hide').textContent=hidden?'显示中文':'遮住中文'};
+$('loop').onclick=()=>$('loop').ariaPressed=String($('loop').ariaPressed!=='true');
+$('listen').onclick=()=>{if(!player.paused||continuous){stop();$('status').textContent='已停止'}else play(current===cards.length-1?0:current,true)};
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{picker.selectedIndex=(picker.selectedIndex+delta+scenes.length)%scenes.length;scrollTo(0,0);load()};
+window.addEventListener('pagehide',stop);load(true);
+</script></body></html>

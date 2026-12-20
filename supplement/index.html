@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>增补词课 · 词根词缀</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<nav><a class="brand" href="../">学习总览</a><a href="../roots.html">情景动画 →</a></nav>
+<header class="hero"><div><div class="eyebrow">Word families</div><h1>增补词课</h1><p>256 个主词条，按主题看拆解、听例句，再练一个词族变化。</p></div></header>
+<div class="bar controls"><select id="root" aria-label="选主题"></select><div class="line"><button id="prev">← 上一个</button><button id="next">下一个 →</button></div></div>
+<div class="board">
+<aside class="panel"><div class="bar" style="margin-bottom:12px"><b>本组单词</b><small id="position"></small></div><div class="chips" id="words"></div></aside>
+<article class="panel" id="detail"><p class="sub" role="status">正在载入…</p></article>
+</div><audio id="player" playsinline></audio>
+</main><script>
+const menu=[["astr","astr · 星 / 天体",["asterisk","star"]],["claim","claim · 喊 / 声称",["disclaim","allege","applaud","praise","commend","blame","criticize","reproach","scream","shriek"]],["cord","cord · 心 / 一致",["core"]],["cred","cred · 相信",["discredit","accredit"]],["dict","dict · 说（含指示词族对照）",["dictionary","contradictory","unpredictable","indicator"]],["dom","dom / domin · 家、主人、支配",["domain","domestic","dominate","dominant","predominate","predominance"]],["duce","duce / duct · 引导、带领",["produce","induce","seduce","deduce","educe","educate","traduce","introduce","reduce","product","production","productive","producer","tempt"]],["dur","dur · 持久",["during"]],["equ","equ · 相等",["equilateral","equivocate"]],["face","face · 外表、表面；形近词辨析",["deface","preface","efface","facetious","surface","facet","face"]],["fer","fer · 带 / 承受",["meeting","summit","session"]],["fic","fic · 做（历史词族）",["factory","manufacture","malefactor","benefactor","fact","factor","faculty","adequate","enough","excellent","good"]],["fine","fin / fine · 边界、限度",["definite"]],["firm","firm · 坚实、稳固",["firm","infirm","affirm","affirmative","confirm"]],["flu","flu · 流",["swing"]],["form","form · 形 / 形成",["uniformity","informal","change","vary","multiple"]],["frag","frag / fract · 打碎 / 破裂",["fragrance"]],["gress","gress · 迈步、行进",["congress","regress","aggressive","progress","transgress","progression","progressive","progressively","recede","decline","advance","advancement","headway"]],["hibit","hibit · 持有、拿住",["exhibit","exhibition","prohibit","inhibit","show","display","demonstrate","forbid","ban"]],["hum","hum · 人与人性（另辨 humble、humid）",["humor","humiliate"]],["ject","ject · 投 / 射",["dislodge"]],["liter","liter · 文字",["letter"]],["med","med · 中间",["middle"]],["mot","mot · 动",["motion","motor","move"]],["not","not · 知道",["notable","noteworthy","notebook","inform","tell","remarkable"]],["nounce","nounce · 传达、说出",["announce","denounce","pronounce","pronounced","condemn"]],["nov","nov · 新",["innovative"]],["pend","pend / pens · 悬挂；称量、支付",["appendix","depend","pending","suspend","expend","pension","independent"]],["port","port · 搬运（含 passport 对照）",["port"]],["pose","pose · 放",["composition","composite","opponent","deposit","reveal","disclose","uncover","discard"]],["preci","preci · 价格、价值",["price","precious","depreciate","appreciate"]],["press","press · 压",["depression","impressive","impressionable","condense","compact"]],["priv","priv · 个人 / 单独",["legal"]],["put","put · 计算 / 考虑（非 put 放）",["computable"]],["radi","radic- 根；radi- 射线",["radical","eradicate","radiate","radiant","radio","radioactive","radium"]],["scribe","scribe / script · 写",["subscriber","script"]],["sem","sem / sim · 一起 / 相似",["dissemble","same","hide","mask","disguise","cover"]],["sens","sens / sent · 感觉",["insensitive","grant","comply","hatred","rational","dislike"]],["sequ","sequ / secut · 跟随",["consequent","consequently","consequence","sequence","subsequent","persecute","prosecute","execute","executive"]],["sign","sign · 标记",["consign"]],["sist","sist · 站立、保持",["assist","assistant","persist","persistence","consist","insist","resist","irresistible"]],["sol","sol · 单独（含同形异源对照）",["only","single"]],["spect","spect · 看",["inspector","unexpected","unexpectedly"]],["spire","spir · 呼吸",["inspire","expire","conspire","aspire","spirit","respire","aspiration","aspirational","encourage","decease"]],["spr","spr · 散开（字头与画面联想）",["sprawl","sprinkle","spring","sprout"]],["stitute","stitu / stitut · 设立、放置",["institute","constitute","constitution","destitute","prostitute","substitute","establish","poor"]],["strain","strain · 拉紧、约束",["strain","restrain","constrain","stress","curb","stop","force"]],["struct","struct · 建造",["constructive","destructive","destructible","instructor"]],["sure","sure · 确定、保障",["assure","ensure","insure","sure"]],["tinct","tinct / tinguish · 分别辨义",["extinguish"]],["tract","tract · 拉 / 抽",["unattractive","contractor","contractual","draw","lure","deflect","plus"]],["tribute","tribute · 给予 / 分配",["distributor"]],["vac","vac · 空",["vocation"]],["vade","vade · 走",["permeate","intrude","escape"]],["valu","valu · 价值",["valueless","devaluate"]],["vert","vers / vert · 转",["diverse","diversity","verse","divorce","alert","annual","shift"]],["vis","vis · 看",["envision","envisage","imagine"]],["vok","voc / vok · 呼喊、召唤",["provoke","evoke","revoke","advocate"]],["volve","volve · 卷 / 转",["intervolve"]]];
+const $=id=>document.getElementById(id),player=$('player'),root=$('root'),url=new URL(location.href);
+const el=(tag,text,cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
+for(const [key,label,words] of menu)root.add(new Option(label+' · '+words.length+' 词',key));
+const first=url.searchParams.get('root');
+root.value=menu.some(x=>x[0]===first)?first:'dict';
+let words=[],i=0,ticket=0,playing=0;
+function stop(){
+ player.pause();playing++;
+ for(const b of document.querySelectorAll('.speak'))b.textContent=b.dataset.label;
+}
+function speak(b,data){
+ const active=b.textContent==='■ 停止';stop();if(active)return;
+ const now=playing;
+ player.src='data:audio/mp4;base64,'+data;
+ b.textContent='■ 停止';player.onended=stop;
+ player.play().catch(()=>{if(now===playing)b.textContent='点此重试'});
+}
+function heading(title,txt,sound){
+ const line=el('div','','bar'),b=el('button',txt,'primary speak');
+ b.dataset.label=txt;b.onclick=()=>speak(b,sound);
+ line.append(el('h2',title),b);return line;
+}
+function show(n,family=false,autoplay=false){
+ stop();i=n;const w=words[n],f=w.family;
+ history.replaceState(null,'','?root='+root.value+'&word='+encodeURIComponent(w.word)+(family?'#family':''));
+ $('position').textContent=(n+1)+' / '+words.length;
+ $('words').replaceChildren();
+ words.forEach((x,j)=>{
+  const b=el('button',x.word,j===n?'active':'');b.onclick=()=>show(j,false,true);
+  $('words').append(b);if(n===j)$('words').scrollLeft=b.offsetLeft-$('words').offsetLeft-30;
+ });
+ const parts=el('div','','parts'),story=el('div','','story');
+ for(const part of w.morphemes){
+  const box=el('div','','part '+part.role);box.append(el('b',part.text),el('span',part.meaning));parts.append(box);
+ }
+ w.lines.forEach((s,j)=>story.append(el('p',s,'example'),el('p',w.zh[j],'sub')));
+ const a=$('detail');
+ a.replaceChildren(el('div',w.label,'eyebrow'),heading(w.word,'▶ 听例句',w.audio),el('p',w.meaning),parts,
+  el('p',w.morphNote),story);
+ if(w.extra)a.append(el('p',w.extra.replace('画面顺序：','回想场景 · '),'sub'));
+ const second=el('section','');second.id='family';
+ second.append(el('div','词族变化','eyebrow'),heading(f.word,'▶ 听词族',w.second),el('p',f.pos),el('p',f.spelling),
+   el('p',f.suffix,'sub'),el('div',f.example,'story example'));
+ a.append(el('hr',''),second);
+ if(family)requestAnimationFrame(()=>second.scrollIntoView({block:'center'}));
+ if(autoplay)a.querySelector('.speak').click();
+}
+async function load(t='',family=false,auto=false){
+ const seq=++ticket;stop();words=[];$('words').replaceChildren();$('detail').textContent='正在载入…';
+ try{
+  const res=await fetch(root.value+'.json');if(!res.ok)throw Error();
+  const data=await res.json();if(seq!==ticket)return;
+  words=data;show(Math.max(0,words.findIndex(w=>w.word===t)),family,auto);
+ }catch{if(seq===ticket){const b=el('button','载入失败，点此重试');b.onclick=()=>load(t,family);$('detail').replaceChildren(b)}}
+}
+function move(step){
+ if(!words.length)return;
+ if(words[i+step])show(i+step,false,true);
+ else{
+  root.selectedIndex=(root.selectedIndex+step+menu.length)%menu.length;
+  load(menu[root.selectedIndex][2].at(step===1?0:-1),false,true);
+ }
+}
+root.onchange=()=>load();$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea')||e.isComposing)return;
+ if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);
+ if(e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey){stop();document.querySelector('.speak')?.click()}
+});
+window.addEventListener('pagehide',stop);
+load(url.searchParams.get('word'),location.hash==='#family');
+</script></body></html>
