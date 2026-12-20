@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; media-src data:; base-uri 'none'; form-action 'none'">
   <title>英语词根学习 · 课程目录</title>
   <style>:root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#22352c;background:#f4f7f2;--ink:#22352c;--quiet:#6c7b72;--line:#dfe7df;--wash:#f4f7f2;--green:#28734f;--active:#e6f0e6}
 *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,dl,dd{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a.action{min-height:44px}button{border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer}button:hover{background:#edf3ec}button:disabled{cursor:default}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8ebaa0;outline-offset:3px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -71,8 +71,129 @@
 .episode-link span:first-child{color:#156b5d;font-size:13px;font-weight:600;min-width:60px;white-space:pre}
 .episode-link span:last-child{overflow-wrap:anywhere}
 .study-categories{flex-wrap:wrap}@media(max-width:450px){.study-categories a{font-size:12px;padding:8px 4px}}</style>
-</head>
-<body>
+<style>/* Shared lesson controls. Scope to avoid changing the original course themes. */
+:root{--study-ink:#203d33;--study-green:#226547;--study-line:#d8e4db;--study-soft:#eef5ed}
+body.study-active{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html:has(.study-active){scroll-padding-bottom:106px}
+.study-ui{font:15px/1.5 system-ui,"PingFang SC",sans-serif;color:var(--study-ink);text-align:left;letter-spacing:normal}
+.study-ui [hidden],.study-ui[hidden]{display:none!important}
+.study-ui button,.study-ui select,.study-ui a,.study-ui input[type=search]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:7px 12px;
+ border-radius:11px;border:1px solid var(--study-line);background:#fff;color:var(--study-ink);
+ font:600 14px/1.35 system-ui,sans-serif;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.study-ui button:disabled{opacity:.42;cursor:default}
+.study-ui :is(button,a):hover{background:#f0f6ef;border-color:#9dbca7}
+.study-ui button[aria-pressed=true],.study-ui .s-primary,.study-ui .s-primary:hover{color:white;background:var(--study-green);border-color:var(--study-green)}
+.study-ui :focus-visible{outline:3px solid #e8a559;outline-offset:2px}
+.study-ui kbd{font:500 12px system-ui;border:1px solid #77958970;border-radius:5px;padding:1px 5px;opacity:.88}
+.study-ui .s-primary kbd{border-color:#ffffff80}
+.study-ui .s-row,.study-ui.s-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.study-ui .s-spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#s-dock{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:10px;width:min(100% - 22px,940px);
+ background:#fff;border-radius:20px;padding:5px 14px 10px;box-shadow:0 4px 24px #1b41211a;border:1px solid var(--study-line)}
+#s-dock .s-row{flex-wrap:nowrap;gap:6px}
+#s-dock button{white-space:nowrap;min-height:42px;padding:6px 10px}
+#s-dock #s-toggle{min-width:104px}
+#s-dock .s-icon{width:44px;font-size:20px}
+#s-info{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:#436552;font-variant-numeric:tabular-nums}
+#s-seek{display:block;width:100%;height:17px;cursor:pointer;accent-color:var(--study-green);margin:0 0 3px;padding:0;background:none;border:0}
+dialog.study-ui{width:min(520px,94vw);max-height:min(86dvh,850px);overflow:auto;margin:auto;padding:0;border:0;border-radius:21px;box-shadow:0 22px 65px #15352540;overscroll-behavior:contain}
+dialog.study-ui::backdrop{background:#172e2866;backdrop-filter:blur(3px)}
+.study-ui .s-heading{position:sticky;top:0;z-index:1;padding:14px 20px 12px;background:white;border-bottom:1px solid var(--study-line)}
+.study-ui .s-heading b{font-size:20px}
+.study-ui .s-content{display:grid;gap:12px;padding:18px 20px 24px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.study-ui .s-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.study-ui input[type=checkbox]{accent-color:var(--study-green);width:20px;height:20px}
+.study-ui .s-section{font-size:13px;font-weight:650;color:#48705c;border-top:1px solid var(--study-line);padding-top:13px}
+.study-ui .s-muted{font-size:13px;color:#5d7167;overflow-wrap:anywhere}
+.study-ui input[type=search]{width:100%;padding:12px;font-weight:400;font-size:16px;background:#f7faf5;cursor:text}
+.study-ui .s-result{padding:10px 0;border-bottom:1px solid var(--study-line);overflow-wrap:anywhere}
+.study-ui .s-result b{font-size:18px}
+.study-ui .s-result .s-row{margin-top:8px}
+.study-ui .s-result a{background:var(--study-soft);color:var(--study-green);font-size:13px}
+.study-ui .s-result>a{width:100%;justify-content:space-between}
+#s-toast{position:fixed;z-index:15;bottom:calc(110px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:95vw;width:max-content;border-radius:14px;padding:9px 15px;background:#193f31;color:white;box-shadow:0 4px 16px #17281b26}
+#s-toast button{margin-left:12px;min-height:32px}
+#s-reveal{position:fixed;z-index:11;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));box-shadow:0 4px 15px #1b412126;border-radius:12px}
+#s-reveal button{background:#fff6df;color:#754613;border-color:#edd3a3}
+#s-recent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#s-recent a{justify-content:space-between;flex:1;background:#e5f0e6;min-width:min(270px,100%);font-size:15px;color:#20533b}
+#s-recent a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-recent a b{flex:none}
+.s-audio{padding:4px 10px;min-height:36px;margin-left:7px;font-size:13px}
+.s-audio[aria-pressed=true]{background:#20664e;color:#fff}
+.s-number{font:600 12px system-ui;color:#547565;flex:none}
+[data-study-term],.study-hold,.cover{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#card,#deck,#detail,#s-listen-card,#local-root-course :is(.panel-top,.scene-wrap,.transcript){touch-action:pan-y pinch-zoom}
+body.study-focus :is(.sidebar,.header,#stage-nav,.footer-note,.top,.backline,.layout aside,.board aside,main>nav,main>.hero,main>.controls:not(#picture-controls),.save-note,.reviewrow){display:none!important}
+body.study-focus :is(.layout,.board){grid-template-columns:minmax(0,1fr)!important;max-width:840px;margin:auto}
+body.study-focus #picture-controls select{display:none}
+body.study-focus #local-root-course{padding-top:10px}
+body.study-focus #deck .picture:not(.here),body.study-focus #deck h3,body.study-focus #deck section:not(:has(.here)){display:none}
+body.study-focus #deck .grid{display:block}
+body.study-focus .picture.here{width:100%;min-height:260px;justify-content:center;flex-wrap:wrap}
+body.study-focus .picture.here strong{font-size:26px}
+body.study-focus .picture.here .drawing{width:130px;height:130px}
+body.study-hide-zh :is(#stage-subtitle,.part-meaning,.morph-note,.callout,.family-suffix,.family-title+p,.review td:not(:first-child),#detail .sub,#detail .part span,#detail>p,#family>p,#detail .eyebrow,.chinese,#scene-caption,.root-button span){visibility:hidden}
+body.study-hide-en :is(#local-scene,#stage-title,#wordList,#word-list,#word-select,#groupTitle,.wordtitle h2,.wordtitle small,.wordtitle button,.phrase span[lang],.form b,.family strong,.sense em,.family em,#words,#detail h2,.part b,.part-text,.example,.story-word,.story-english,.anchor-english,.family-title,.family-example,.review td:first-child,.decomp,.spoken p:not(.chinese),#live-caption p:not(.chinese),.english,#chapters,#deck strong,#deck small:not(.cn),#stage-content .morph-note,#stage-content .callout,.word-name,#family>p,.hint p,#detail>p:not(.s-meaning),#detail .eyebrow){visibility:hidden}
+body.study-hide-en .phrase{background:#f0f5ed;border-radius:12px}
+body.study-hide-en .phrase .s-number,body.study-hide-en .wordtitle button,body.study-hide-en .wordtitle button svg{visibility:visible}
+body.study-hide-en .wordtitle button{font-size:0}
+body.study-hide-en .wordtitle button small{display:none}
+body.study-hide-en .wordtitle button:after{content:"听发音";font-size:14px}
+body.study-hide-en .wordtitle,body.study-hide-en #stage-title,body.study-hide-en #detail h2{background:var(--study-soft);border-radius:12px}
+body.study-hide-en #scene-wrap canvas{display:none}
+body.study-hide-en .family button[data-say]{max-width:46px;overflow:hidden}
+body.study-hide-en .family button[data-say] svg{flex:none}
+body.study-hide-en .entry .phrase{min-width:56px}
+body.study-hide-en .entry .phrase span[lang]{display:none}
+body.study-hide-en #detail button.example{visibility:visible;font-size:0;min-height:42px}
+body.study-hide-en #detail button.example:after{content:"▶ 听例句";font-size:14px}
+body.study-hide-en .transcript .spoken p:not(.chinese){display:none}
+body.study-hide-en #detail button.example .s-number{font-size:14px}
+body.study-hide-en .transcript button{min-height:44px}
+body.study-hide-en #wordList,body.study-hide-en #words{max-height:0;padding:0}
+body.study-hide-en #detail .s-meaning{font-size:20px}
+body.study-listen{overflow:hidden}
+body.study-listen #s-reveal{display:none}
+body.study-listen>main,body.study-listen>#local-root-course{visibility:hidden}
+#s-listen-card{position:fixed;z-index:10;inset:0;background:#f6f7f0;display:grid;place-items:center;padding:18px 18px 102px}
+.s-listen-body{width:min(430px,100%);background:#fff;border-radius:26px;border:1px solid var(--study-line);display:grid;justify-items:center;gap:12px;padding:clamp(10px,5vh,44px) 14px}
+.s-listen-body b{font-size:20px}
+.s-wave{display:flex;align-items:center;gap:5px;margin:12px 0}
+.s-wave i{width:5px;border-radius:9px;background:#2c7154}
+.s-listen-body .s-row{margin-top:10px}
+@media(max-height:450px){.s-wave,.s-listen-body .s-muted{display:none}}
+body.study-listen :is(#local-scene,#deck .drawing,.zh,.here .cn,#eyebrow,.part-role,.parts,.hint,.review,.form,.family em,.s-number+small,#root-buttons,#project-root-select,#course-subtitle){visibility:hidden}
+body.study-listen #deck .picture:not(.here){opacity:.4}
+body.study-active #word-list{max-height:max(150px,calc(100dvh - 370px));overflow-y:auto}
+body.study-active #status[role=alert]{bottom:125px}
+body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{background:#e6f3e9;border-radius:10px}
+#detail button.example,.family button[data-say]{text-align:left;justify-content:flex-start;border:0;padding:6px;background:transparent;width:100%;color:#255e44}
+#detail button.example{font-size:18px;line-height:1.45}
+@media(max-width:850px){
+ #s-dock kbd,#s-star,#s-done{display:none}
+ #s-dock #s-toggle{min-width:76px}
+ #s-dock{width:min(100% - 20px,670px)}
+}
+@media(max-width:600px){
+ #s-dock{bottom:0;width:100%;padding:2px 10px max(7px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+ #s-dock .s-row{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr 44px;gap:4px}
+ #s-dock #s-toggle{min-width:0}
+ #s-dock button{padding:5px 3px;font-size:14px}
+ #s-dock #s-info{grid-row:1;grid-column:1/-1;line-height:17px;text-align:center;font-size:12px}
+ #s-dock #s-seek{height:15px;margin:0}
+ #s-dock #s-help,#s-dock #s-zh,#s-dock #s-lookup{display:none}
+ #s-dock .s-prev-label,#s-dock .s-next-label{font-size:0}
+ #s-dock .s-prev-label:after{content:"上一项";font-size:14px}
+ #s-dock .s-next-label:after{content:"下一项";font-size:14px}
+ #s-recent a{flex-basis:100%}
+ #s-recent button{flex:1;padding:7px}
+ .study-ui .s-content{padding:14px}
+}
+@media(prefers-reduced-motion:no-preference){dialog.study-ui[open]{animation:study-in .13s ease-out}@keyframes study-in{from{opacity:.5;transform:translateY(6px)}}}
+.study-categories{flex-wrap:wrap}@media(max-width:450px){.study-categories a{font-size:12px;padding:8px 4px}}</style></head>
+<body data-study-root="./">
   <div class="catalog-shell">
     <nav class="study-categories" aria-label="学习类目">
       <a href="index.html">学习总览</a><a href="roots.html" aria-current="page">词根词缀</a><a href="picture-dictionary/index.html">图解词典</a><a href="word-chains/index.html">串词速记</a>
@@ -179,10 +300,735 @@
   $('course-search').addEventListener('input',render);
   $('clear-search').addEventListener('click',()=>{$('course-search').value='';render();$('course-search').focus();});
   document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();}));
+  // Preserve local filtering when returning from a lesson, including a restored page.
+  const previous=history.state?.catalog;
+  if(previous){
+    $('course-search').value=previous.q;
+    document.querySelector('[data-filter="'+previous.filter+'"]')?.click();
+    requestAnimationFrame(()=>scrollTo(0,previous.y));
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('a'))history.replaceState({...history.state,catalog:{q:$('course-search').value,filter,y:scrollY}},'');
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(window.Study||e.key!=='/'||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
+    e.preventDefault();$('course-search').focus();
+  });
   render();
 })();
 </script>
-</body>
+<script>// Shared by the standalone readers and the public library. Keep all user data local.
+window.Study = (() => {
+  'use strict';
+  const $ = id => document.getElementById('s-'+id);
+  const node = (tag, text, cls='') => Object.assign(document.createElement(tag), {textContent:text,className:cls});
+  const btn = (text, click, cls='') => Object.assign(node('button',text,cls),{type:'button',onclick:click});
+  const group = (cls,...children) => {
+    const row=node('div','',cls);
+    row.append(...children);
+    return row;
+  };
+  const root = document.body.dataset.studyRoot;
+  const base = root ? new URL(root,location.href) : null;
+  const prefix='english:practice:v1:';
+  const fallback=new Map();
+  function read(key,def={},temp=false){
+    try{return JSON.parse((temp?sessionStorage:localStorage).getItem(prefix+key))??def}
+    catch{return fallback.get(key)??def}
+  }
+  function write(key,data,temp=false){
+    fallback.set(key,data);
+    try{(temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data))}
+    catch{toast('浏览器未允许保存，本次仍可练习')}
+  }
+  function safeLink(path){
+    if(!base||!path)return '';
+    try{
+      const link=new URL(path,base);
+      return link.origin===base.origin && link.pathname.startsWith(base.pathname) ? link.href : '';
+    }catch{return ''}
+  }
+  function shuffle(list){
+    for(let i=list.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [list[i],list[j]]=[list[j],list[i]];
+    }
+    return list;
+  }
+  const prefs={speed:1,repeat:1,gap:0,auto:true,awake:false,...read('prefs')};
+  let cfg, dialog, content, dock, toastTimer, undo, peek, holding=false, holdTimer;
+  let mode='both', reveal=false, focus=false, order=null, round=null, wakeLock, roundName='';
+  const active=()=>cfg?.item?.();
+  const studying=()=>Boolean(cfg?.audio && active());
+  const markOf=item=>read('marks')[item.id]||{};
+  function toast(text,action){
+    let box=$('toast');
+    if(!box){
+      box=node('div','','study-ui');box.id='s-toast';box.setAttribute('role','status');document.body.append(box);
+    }
+    clearTimeout(toastTimer);
+    box.hidden=false;box.textContent=text;
+    if(action)box.append(btn('撤销',()=>{box.hidden=true;action()}));
+    toastTimer=setTimeout(()=>box.hidden=true,action?4800:2300);
+  }
+  function record(item,key,value){
+    const all=read('marks'), mark={...all[item.id],...item,[key]:value};
+    if(!mark.star&&!mark.done&&!mark.level)delete all[item.id];
+    else all[item.id]=mark;
+    write('marks',all);
+    if(!cfg.sync&&item.id.startsWith('chain:')){
+      try{
+        const storageKey='word-chains:review:v2';
+        const old=JSON.parse(localStorage.getItem(storageKey))||{};
+        const stars=new Set(old.stars||[]);
+        if(mark.star)stars.add(item.id.slice(6));else stars.delete(item.id.slice(6));
+        localStorage.setItem(storageKey,JSON.stringify({...old,stars:[...stars]}));
+      }catch{ /* the shared in-memory mark still works */ }
+    }
+    cfg?.sync?.(item,mark);
+    update();home();
+  }
+  function mark(key,item=active()){
+    if(!item)return;
+    const prev=markOf(item);
+    const field=['easy','hard','later'].includes(key)?'level':key;
+    const value=field==='level'?(prev.level===key?'':key):!prev[field];
+    record(item,field,value);
+    undo=()=>{
+      record(item,field,prev[field]??(field==='level'?'':false));
+      undo=null;toast('已撤销');
+    };
+    if(dialog?.open)dialog.close();
+    toast((value?{star:'已收藏',done:'已复习',easy:'已标记熟悉',hard:'已标记不熟悉',later:'已加入待复习'}[key]:'已取消标记'),undo);
+  }
+  function remember(){
+    const item=active();
+    if(!item)return;
+    write('recent',item);
+    write('last:'+item.source,item);
+    if(item.course)try{localStorage.setItem('english-root-project:last-course:v1',item.course)}catch{}
+  }
+  function reset(){
+    reveal=false;
+    if(mode!=='both'&&active())setZh(mode==='english',true);
+    if(order&&order.list[order.at]!==cfg.pool().index)order=null;
+    remember();
+    refreshMode();update();
+  }
+  function setZh(enabled,temporary=false){
+    cfg.setZh?.(enabled,temporary);
+    document.body.classList.toggle('study-hide-zh',!enabled);
+    update();
+  }
+  function refreshMode(){
+    const listening=!reveal&&mode==='listen', english=!reveal&&mode!=='both';
+    document.body.classList.toggle('study-listen',listening);
+    document.body.classList.toggle('study-hide-en',english);
+    document.body.classList.toggle('study-hide-zh',listening||!cfg.zh?.());
+    if($('listen-card')){
+      $('listen-card').hidden=!studying()||!listening;
+      if(listening&&studying())$('listen-index').textContent=active().position;
+    }
+    if($('reveal')){
+      $('reveal').hidden=!studying()||mode==='both';
+      $('reveal').firstChild.textContent=reveal?'再次遮住':'揭晓答案';
+    }
+  }
+  function toggleReveal(){
+    reveal=!reveal;
+    setZh(reveal||mode!=='listen',true);
+    refreshMode();
+  }
+  function toggleZh(){
+    if(mode==='listen'){toggleReveal();return}
+    setZh(!cfg.zh());
+  }
+  function startPeek(){
+    if(holding)return;
+    holding=true;
+    holdTimer=setTimeout(()=>{
+      peek={zh:cfg.zh(),reveal};
+      if(mode==='listen')reveal=true;
+      setZh(true,true);refreshMode();
+    },260);
+  }
+  function endPeek(toggle=false){
+    clearTimeout(holdTimer);
+    if(!holding)return;
+    holding=false;
+    if(peek){
+      reveal=peek.reveal;setZh(peek.zh,true);peek=null;refreshMode();
+    }else if(toggle)toggleZh();
+  }
+  async function wake(){
+    if(!prefs.awake||!studying()||document.hidden){
+      wakeLock?.release().catch(()=>{});wakeLock=null;return;
+    }
+    if(!navigator.wakeLock||wakeLock)return;
+    try{
+      const lock=await navigator.wakeLock.request('screen');
+      if(!prefs.awake||document.hidden||!studying()){lock.release();return}
+      wakeLock=lock;
+      lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null});
+    }catch{toast('系统未允许屏幕常亮')}
+  }
+  function setFocus(on){
+    focus=on;
+    document.body.classList.toggle('study-focus',focus);
+    cfg.focus?.(focus);
+    if(on)cfg.area?.scrollIntoView({block:'start'});
+    update();
+  }
+  function update(){
+    if(!dock)return;
+    const item=active();
+    const visible=Boolean(item);
+    if(visible===dock.hidden){
+      dock.hidden=!visible;document.body.classList.toggle('study-active',visible);
+      wake();
+    }
+    if(!visible){
+      $('listen-card').hidden=true;
+      if(focus)setFocus(false);
+      $('reveal').hidden=true;
+      document.body.classList.remove('study-hide-en','study-hide-zh','study-listen');
+      return;
+    }
+    const m=markOf(item);
+    $('star').textContent=m.star?'★':'☆';
+    $('star').setAttribute('aria-pressed',!!m.star);
+    $('done').setAttribute('aria-pressed',!!m.done);
+    $('zh').textContent=cfg.zh()?'遮中文':'看中文';
+    const busy=cfg.busy?.()||!cfg.audio.paused;
+    $('toggle').firstChild.textContent=busy?'暂停':'播放';
+    $('toggle').setAttribute('aria-pressed',busy);
+    const disabled=cfg.silent?.()||false;
+    for(const id of ['toggle','replay','seek'])$(id).disabled=disabled;
+    let info=item.position||'';
+    if(round)info=roundName+' '+(round.index+1)+' / '+round.items.length;
+    else if(order)info='随机 '+(order.at+1)+' / '+order.list.length;
+    if(prefs.speed!==1)info+=' · '+prefs.speed+'×';
+    if(cfg.detail?.())info+=' · '+cfg.detail();
+    if(m.star||m.done)info+=' '+(m.star?'★':'')+(m.done?' ✓':'');
+    $('info').textContent=info;
+    for(const [id,delta] of [['prev',-1],['next',1]]){
+      $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
+    }
+  }
+  function goRound(next){
+    if(!next.items[next.index])return;
+    const target=safeLink(next.items[next.index].url);
+    if(!target)return;
+    if(cfg.openPath&&new URL(target).pathname===location.pathname){
+      round=next;roundName=round.name;cfg.openPath(new URL(target));return;
+    }
+    write('round',next,true);
+    location.assign(target);
+  }
+  function move(delta){
+    if(round)return goRound({...round,index:round.index+delta});
+    if(order){
+      const dest=order.list[order.at+delta];
+      if(dest===undefined)return;
+      order.at+=delta;cfg.jump(dest);return;
+    }
+    cfg.move(delta);
+  }
+  function random(){
+    if(order){order=null;update();return}
+    const {index,size}=cfg.pool();
+    order={list:[index,...shuffle(Array.from({length:size},(_,i)=>i).filter(i=>i!==index))],at:0};
+    update();
+  }
+  function show(title){
+    cfg.pause?.();
+    cancelPreview();
+    if(!dialog.open)dialog.showModal();
+    $('title').textContent=title;
+    content.replaceChildren();dialog.scrollTop=0;
+    return content;
+  }
+  function section(title){content.append(node('div',title,'s-section'))}
+  function choice(label,key,items,changed){
+    const control=node('select','');
+    control.id='s-'+key;
+    for(const [v,name] of items)control.add(new Option(name,v));
+    control.value=prefs[key];
+    control.onchange=()=>{
+      prefs[key]=Number(control.value);write('prefs',prefs);changed?.();update();
+    };
+    const row=node('label',label,'s-option');row.append(control);content.append(row);
+  }
+  function check(label,key,disabled=false){
+    const control=node('input','');control.type='checkbox';control.id='s-'+key;
+    control.disabled=disabled;control.checked=!!prefs[key]&&!disabled;
+    control.onchange=()=>{prefs[key]=control.checked;write('prefs',prefs);wake()};
+    const row=node('label',label,'s-option');row.append(control);content.append(row);
+  }
+  const action=(text,fn,on)=>{
+    const b=btn(text,()=>{dialog.close();fn()});
+    if(on!==undefined)b.setAttribute('aria-pressed',!!on);
+    return b;
+  };
+  function settings(){
+    const item=active(), m=markOf(item);
+    show('练习设置');
+    content.append(group('s-row',
+      action(m.star?'★ 已收藏':'☆ 收藏',()=>mark('star'),!!m.star),
+      action(m.done?'✓ 已复习':'标记已复习',()=>mark('done'),!!m.done),
+      action(cfg.zh()?'遮住中文':'显示中文',toggleZh)));
+    content.append(group('s-row',...['熟悉','不熟悉','待复习'].map((name,i)=>{
+      const key=['easy','hard','later'][i];return action(name,()=>mark(key),m.level===key);
+    })));
+    const tools=group('s-row',btn('查词 / 跨课',()=>lookup(item.word)),btn('快捷键 ?',help),
+      action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus));
+    if(round)tools.append(action('结束'+roundName,()=>{round=null;update()}));
+    else if(cfg.pool)tools.append(action(order?'恢复顺序':'随机顺序',random,!!order));
+    if(base)tools.append(link('学习总览',base.href));
+    content.append(tools);
+    section('自测 · 换词后自动遮住');
+    content.append(group('s-row',...['正常','隐藏英文','只听发音'].map((label,i)=>{
+      const value=['both','english','listen'][i];
+      return action(label,()=>{
+        if(mode==='both')cfg.restoreZh=cfg.zh();
+        mode=value;reveal=false;
+        setZh(mode==='both'?cfg.restoreZh:mode==='english',true);refreshMode();
+        if(mode==='listen')cfg.replay();
+      },mode===value);
+    })));
+    section('播放 · 保存在当前浏览器');
+    choice('播放速度','speed',[[1,'原速 1×'],[.9,'0.9×'],[.75,'0.75×']],()=>speed(cfg.audio));
+    choice('点读次数','repeat',[[1,'1 次'],[2,'2 次'],[3,'3 次'],[-1,'循环']]);
+    choice('每遍跟读留白','gap',[[0,'关闭'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[5,'5 秒']]);
+    check('切换时自动发音','auto');
+    check(navigator.wakeLock?'练习时保持屏幕常亮':'此浏览器不支持屏幕常亮','awake',!navigator.wakeLock);
+    content.append(group('s-row',action('从头播放 ⇧R',cfg.stage),action('重听当前 R',cfg.replay)));
+  }
+  function help(){
+    const rootPage=cfg.root;
+    show('快捷键与手势');
+    const keys=studying()?[
+      ['Space','播放 / 暂停'],['R · ⇧R','重听当前内容 / 从头播放'],
+      ...(rootPage?[['← → · A D','切换阶段'],['⌘← → · ⌘A D','切换单词']]:[['← →','切换单词或图卡']]),
+      ['↑ ↓ · 1–9',cfg.lineHelp],['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
+      ['J · K · L','熟悉 / 不熟悉 / 待复习'],['Z','撤销上次标记'],['V','自测揭晓 / 再次遮住'],
+      ['G · M','专注模式 / 练习设置'],['/ · ?','跨课查词 / 快捷键'],['Esc','关闭弹窗或停止播放']
+    ]:[['/','查词'],['?','快捷键'],['Esc','关闭弹窗']];
+    for(const [key,text] of keys)content.append(group('s-spread',node('kbd',key),node('span',text)));
+    if(studying())content.append(node('p','左右滑动切词，双击英文重听，长按词头可收藏、复制或查词。长按中文开关可临时查看。','s-muted'));
+  }
+  function link(text,href){
+    const a=node('a',text);a.href=href;
+    a.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      dialog.close();
+      if(cfg.openPath&&a.pathname===location.pathname){
+        e.preventDefault();route();cfg.openPath(new URL(a.href));
+      }
+    };
+    return a;
+  }
+  let indexPromise, previewId=0;
+  const preview=new Audio();preview.id='s-preview';
+  function cancelPreview(){
+    previewId++;preview.pause();
+    document.querySelectorAll('.s-audio[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
+  function getIndex(){
+    if(!base)return Promise.resolve({items:cfg.local?.()||[],clips:{}});
+    if(!indexPromise)indexPromise=fetch(safeLink('lookup.json')).then(r=>{
+      if(!r.ok)throw Error();
+      return r.json();
+    }).catch(err=>{indexPromise=null;throw err});
+    return indexPromise;
+  }
+  function sound(term,ref){
+    const button=btn('▶ 听',async()=>{
+      const was=button.getAttribute('aria-pressed')==='true';
+      cancelPreview();if(was)return;
+      const id=previewId;
+      button.setAttribute('aria-pressed','true');
+      try{
+        const [file,key,row,end]=ref;
+        const embedded=file.endsWith('.html');
+        const headers=embedded?{Range:'bytes='+key+'-'+(row-1)}:{};
+        const response=await fetch(safeLink(file),{headers});
+        if(!response.ok)throw Error();
+        let clip;
+        if(embedded){
+          // Some static hosts ignore Range and return the entire lesson.
+          const bytes=await response.arrayBuffer();
+          clip=new TextDecoder().decode(response.status===206?bytes:bytes.slice(key,row));
+          if(!/^[A-Za-z0-9+/]+=*$/.test(clip))throw Error('Invalid recording');
+        }else clip=(await response.json())[key][row];
+        if(id!==previewId)return;
+        preview.src='data:audio/mp4;base64,'+clip;
+        speed(preview);
+        preview.onended=cancelPreview;
+        if(end){
+          const tick=()=>{
+            if(id!==previewId)return;
+            if(preview.currentTime>=end)cancelPreview();
+            else requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+        await preview.play();
+      }catch{if(id===previewId){cancelPreview();button.textContent='重试'}}
+    },'s-audio');
+    button.setAttribute('aria-label','朗读 '+term);button.title='朗读 '+term;
+    return button;
+  }
+  async function lookup(term=''){
+    const input=node('input','');input.type='search';input.placeholder='输入英文、中文或词根';input.value=term;
+    input.setAttribute('aria-label','跨课查词');
+    const results=group('');
+    show(base?'跨课查词':'课内查词').append(input,results);input.focus();input.select();
+    results.textContent='正在加载…';
+    try{
+      const {items,clips,plurals={}}=await getIndex();
+      const render=()=>{
+        cancelPreview();results.replaceChildren();
+        const q=input.value.toLowerCase().trim().replaceAll('’',"'");
+        if(!q){results.textContent='查词后按 Esc 回到原来的位置。';return}
+        const key=Object.hasOwn(plurals,q)?plurals[q]:q;
+        const rank=t=>t===key?0:t.startsWith(key)?1:t.includes(key)?2:3;
+        const hits=items.filter(([,name,desc,links])=>links.length&&(name.includes(key)||desc.toLowerCase().includes(key)))
+          .sort((a,b)=>rank(a[1])-rank(b[1]));
+        if(!hits.length)results.textContent='没有可打开的词条，试试更短的关键词。';
+        for(const [kind,name,desc,links] of hits.slice(0,24)){
+          const label=node('b',name), title=group('s-row',label,node('small',kind,'s-muted'));
+          if(Object.hasOwn(clips,name))title.append(sound(name,clips[name]));
+          const row=group('s-result',title,node('div',desc,'s-muted'));
+          const paths=group('s-row');
+          for(const [src,caption,path] of links.slice(0,10)){
+            if(typeof path==='function')paths.append(action(caption,path));
+            else if(safeLink(path))paths.append(link(['词根','图解','串词'][src]+' · '+caption,safeLink(path)));
+          }
+          row.append(paths);results.append(row);
+        }
+        if(hits.length>24&&base)results.append(link('查看全部结果',safeLink('?q='+encodeURIComponent(q))));
+      };
+      input.oninput=render;
+      input.onkeydown=e=>{
+        if(e.isComposing)return;
+        if(e.key==='Escape'){e.preventDefault();dialog.close()}
+        if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();results.querySelector('a,button')?.focus()}
+      };
+      render();
+    }catch{results.replaceChildren(btn('加载失败，点此重试',()=>lookup(input.value)))}
+  }
+  function review(kind){
+    const stars=kind==='收藏';
+    const items = Object.values(read('marks')).filter(x=>safeLink(x.url)&&(stars?x.star:x.level==='later'||x.level==='hard'));
+    show('我的'+kind+' · '+items.length);
+    const tools=group('s-row');
+    for(const [name,mix] of [['顺序练习',false],['随机练习',true]]){
+      const b=btn(name,()=>goRound({name:kind,items:mix?shuffle(items.slice()):items,index:0}));
+      b.disabled=!items.length;tools.append(b);
+    }
+    content.append(tools);
+    if(!items.length)content.append(node('p',stars?'在词卡按 F 或点星标，即可加入收藏。':'把不熟悉的词标记为「不熟悉」或「待复习」。'));
+    for(const item of items){
+      const a=link(item.word,safeLink(item.url));
+      a.append(node('span',item.source+(item.done?' · 已复习':''),'s-muted'));
+      content.append(group('s-result',a));
+    }
+  }
+  function bookmark(term,links,courses){
+    const first=links[0];
+    if(!first)return;
+    const [src,label,url]=first;
+    const page=new URL(url,base);
+    let item;
+    if(src===2&&label.startsWith('第 '))item={id:'chain:'+page.hash.slice(1),source:'串词速记'};
+    else if(src===1&&page.hash)item={id:'picture:'+page.searchParams.get('scene')+':'+page.hash.slice(6),source:'图解日常'};
+    else if(label==='讲解')item={id:'supplement:'+page.searchParams.get('word'),source:'增补词课'};
+    else if(label==='情景')item={id:'root:'+courses[url.split('?')[0]]+':'+page.searchParams.get('word'),source:'词根 · 情景例句'};
+    if(!item)return;
+    Object.assign(item,{word:term,url});
+    const b=btn('☆',()=>{mark('star',item);paint()},'s-audio');
+    function paint(){
+      const on=!!markOf(item).star;
+      b.setAttribute('aria-pressed',on);
+      b.setAttribute('aria-label',(on?'取消收藏 ':'收藏 ')+term);
+      b.textContent=on?'★':'☆';
+    }
+    b.dataset.bookmark=item.id;
+    b.refresh=paint;paint();return b;
+  }
+  function home(){
+    const box=$('recent');
+    if(!box)return;
+    box.replaceChildren();
+    document.querySelectorAll('[data-bookmark]').forEach(b=>b.refresh());
+    const recent=read('recent'),marks=Object.values(read('marks'));
+    if(safeLink(recent.url)){
+      const a=link('',safeLink(recent.url));
+      a.append(node('span',recent.source+' · '+recent.word),node('b','继续学习 →'));box.append(a);
+    }
+    box.append(btn('☆ 收藏 '+marks.filter(x=>x.star).length,()=>review('收藏')),
+      btn('待复习 '+marks.filter(x=>['hard','later'].includes(x.level)).length,()=>review('待复习')),
+      btn('快捷键 ?',help));
+  }
+  function commands(e){
+    if(e.isComposing||e.defaultPrevented||e.altKey||e.ctrlKey)return;
+    const key=e.key.toLowerCase(), target=e.target;
+    if(document.querySelector('dialog[open]'))return;
+    if(target.isContentEditable||target.closest('input,textarea,select,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]'))return;
+    let fn;
+    if(key==='/'&&!e.metaKey)fn=()=>cfg.search?cfg.search():lookup();
+    else if(key==='?'&&!e.metaKey)fn=help;
+    else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
+    else if(studying()){
+      const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
+      if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
+      else if(e.metaKey)return;
+      else if(e.shiftKey&&key==='r')fn=cfg.stage;
+      else if(!e.shiftKey){
+        if(dir&&key.startsWith('arrow'))fn=()=>move(dir);
+        else if(key==='arrowup'||key==='arrowdown')fn=()=>cfg.line(key==='arrowup'?-1:1);
+        else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
+        else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
+        else fn=({c:startPeek,r:cfg.replay,f:()=>mark('star'),e:()=>mark('done'),j:()=>mark('easy'),
+          k:()=>mark('hard'),l:()=>mark('later'),z:()=>undo?.(),g:()=>setFocus(!focus),
+          m:settings,v:()=>{if(mode!=='both')toggleReveal()}})[key];
+      }
+    }
+    if(typeof fn!=='function')return;
+    e.preventDefault();if(!e.repeat)fn();
+  }
+  let keyboardFocus=false;
+  function interactions(){
+    document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboardFocus=true;commands(e)});
+    document.addEventListener('keyup',e=>{if(e.key.toLowerCase()==='c')endPeek(true)});
+    window.addEventListener('blur',()=>endPeek());
+    document.addEventListener('visibilitychange',()=>{wake();if(document.hidden){endPeek();cancelPreview();cfg.pause?.()}});
+    window.addEventListener('pagehide',()=>{cancelPreview();cfg.stop?.();wakeLock?.release().catch(()=>{})});
+    let down, longPress, suppressUntil=0, pointerPeeking=false;
+    const clear=()=>{clearTimeout(longPress);if(pointerPeeking)endPeek();pointerPeeking=false;down=null};
+    document.addEventListener('pointerdown',e=>{
+      keyboardFocus=false;suppressUntil=0;
+      if(!e.isPrimary){clear();return}
+      if(!studying()||document.querySelector('dialog[open]')||e.button!==0)return;
+      const target=e.target;
+      if(target.closest('.study-hold,.cover')){
+        pointerPeeking=true;startPeek();return;
+      }
+      if((!cfg.area?.contains(target)&&!target.closest('#s-listen-card'))||target.closest('select,input,a,#wordList,#words,#chapters,.table-wrap'))return;
+      const term=target.closest('[data-study-term]');
+      if(term){
+        longPress=setTimeout(()=>{
+          const value=term.dataset.studyTerm;
+          cfg.selectTerm?.(term);
+          suppressUntil=performance.now()+700;
+          show(value).append(group('s-row',action(markOf(active()).star?'取消收藏':'收藏',()=>mark('star')),
+            btn('复制',async()=>{
+              try{await navigator.clipboard.writeText(value);dialog.close();toast('已复制')}
+              catch{const field=node('input','');field.value=value;content.append(field);field.select()}
+            }),btn('查词',()=>lookup(value))));
+          down=null;
+        },550);
+      }
+      if(e.pointerType==='touch'&&e.clientX>26&&e.clientX<innerWidth-26)down=[e.clientX,e.clientY];
+    });
+    document.addEventListener('pointermove',e=>{
+      if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>10)clearTimeout(longPress);
+    });
+    document.addEventListener('pointercancel',clear);
+    document.addEventListener('pointerup',e=>{
+      if(peek&&pointerPeeking)suppressUntil=performance.now()+250;
+      if(down){
+        const dx=e.clientX-down[0],dy=e.clientY-down[1];
+        if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)){
+          suppressUntil=performance.now()+350;move(dx<0?1:-1);
+        }
+      }
+      clear();
+    });
+    document.addEventListener('click',e=>{
+      if(performance.now()<suppressUntil&&!dialog.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}
+    },true);
+    document.addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse'&&e.target.closest('[data-study-term],.study-hold,.cover'))e.preventDefault()});
+    document.addEventListener('dblclick',e=>{
+      if(!studying()||e.target.closest('button,a,input,select'))return;
+      if(cfg.area?.contains(e.target)&&e.target.closest('[lang=en],[data-study-term],.spoken,.story-english,.family-example,.anchor-english')){
+        e.preventDefault();if(cfg.double)cfg.double(e.target);else cfg.replay();
+      }
+    });
+  }
+  function init(options){
+    cfg=options;
+    dialog=node('dialog','','study-ui');dialog.id='s-panel';dialog.setAttribute('aria-labelledby','s-title');
+    const title=node('b','');title.id='s-title';
+    const close=btn('×',()=>dialog.close());close.setAttribute('aria-label','关闭');
+    content=group('s-content');dialog.append(group('s-heading s-spread',title,close),content);
+    dialog.onclose=cancelPreview;
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+    document.body.append(dialog,preview);
+    interactions();home();
+    window.addEventListener('pageshow',()=>{home();wake();if(studying()){remember();update()}});
+    window.addEventListener('storage',()=>{home();update()});
+    if(!cfg.audio)return;
+    dock=group('study-ui');dock.id='s-dock';dock.hidden=true;
+    dock.setAttribute('role','group');dock.setAttribute('aria-label','播放和练习');
+    const seek=node('input','');seek.type='range';seek.min=0;seek.max=1000;seek.value=0;seek.id='s-seek';
+    seek.setAttribute('aria-label','播放进度');
+    seek.oninput=()=>{if(cfg.audio.duration)cfg.seek(cfg.audio.duration*seek.value/1000)};
+    const row=group('s-row');
+    function add(id,text,key,click,label,cls=''){
+      const b=btn('',click,cls);b.id='s-'+id;
+      b.append(node('span',text,'s-'+id+'-label'));
+      if(key&&['toggle','replay'].includes(id))b.append(node('kbd',key));
+      b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
+      row.append(b);
+    }
+    add('prev','上一个',cfg.root?'⌘←':'←',()=>move(-1),'上一个');
+    add('toggle','播放','Space',cfg.toggle,'播放或暂停','s-primary');
+    add('replay','重听','R',cfg.replay,'重听当前内容');
+    add('next','下一个',cfg.root?'⌘→':'→',()=>move(1),'下一个');
+    const info=node('span','');info.id='s-info';row.append(info);
+    add('zh','中文','C',toggleZh,'切换中文，按住临时查看','study-hold');
+    add('star','☆','F',()=>mark('star'),'收藏','s-icon');
+    add('done','✓','E',()=>mark('done'),'标记已复习','s-icon');
+    add('lookup','查词','/',()=>lookup(active().word),'跨课查词');
+    add('help','?','?',help,'快捷键说明','s-icon');
+    add('menu','更多','M',settings,'更多练习设置');
+    dock.append(seek,row);
+    const revealBox=group('study-ui',btn('揭晓答案',toggleReveal));revealBox.id='s-reveal';revealBox.hidden=true;
+    const listenCard=group('study-ui');
+    listenCard.id='s-listen-card';listenCard.hidden=true;
+    const position=node('span','','s-muted');position.id='s-listen-index';
+    const bars=group('s-wave',...Array.from({length:15},(_,i)=>{
+      const bar=node('i','');bar.style.height=[10,17,32,22,41,29,54,35,20,39,27,15,21,14,8][i]+'px';
+      return bar;
+    }));
+    listenCard.append(group('s-listen-body',position,bars,node('b','听一听，能想起这个词吗？'),
+      node('span','先跟读，再揭晓答案。','s-muted'),
+      group('s-row',btn('↻ 再听一次',cfg.replay),btn('揭晓答案',toggleReveal,'s-primary'))));
+    document.body.append(dock,revealBox,listenCard);
+    const audio=cfg.audio;
+    for(const event of ['play','pause','ended','loadedmetadata','timeupdate','emptied']){
+      audio.addEventListener(event,()=>{
+        seek.value=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;
+        if(event!=='timeupdate')update();
+      });
+    }
+    const pending=read('round',null,true);
+    if(pending&&safeLink(pending.items?.[pending.index]?.url)===(cfg.initialURL||location.href)){
+      round=pending;roundName=pending.name;write('round',null,true);
+    }
+    speed(audio);
+    update();
+  }
+  function speed(audio){
+    audio.defaultPlaybackRate=prefs.speed;audio.playbackRate=prefs.speed;
+  }
+  // A repeat cycle belongs to one selection. A new click, pause or navigation cancels its delay.
+  function cycle(){
+    let timer, count=0;
+    function clear(){clearTimeout(timer);timer=null;count=0}
+    function finish(again,done){
+      count++;
+      const next=()=>{
+        timer=null;
+        if(prefs.repeat===-1||count<prefs.repeat)again();
+        else{clear();done()}
+        update();
+      };
+      if(prefs.gap){timer=setTimeout(next,prefs.gap*1000);update()}
+      else next();
+    }
+    return {clear,finish,waiting:()=>!!timer};
+  }
+  // A selection is either a whole English clip or a time range within one.
+  function player(audio,{load,paint,ended,error}){
+    const repeat=cycle();
+    let token=0, frame, selected=0, from=0, to=Infinity, pending=false, resumable=false;
+    const busy=()=>pending||repeat.waiting()||!audio.paused;
+    function stop(){
+      token++;pending=false;resumable=false;audio.onended=null;
+      cancelAnimationFrame(frame);repeat.clear();audio.pause();paint(selected,false);update();
+    }
+    function pause(){
+      if(!busy())return;
+      const canResume=!audio.paused&&!audio.ended;
+      stop();resumable=canResume;
+    }
+    function fail(id){
+      if(id!==token)return;
+      stop();error?.();toast('未能播放，请再点一次');
+    }
+    async function run(id){
+      if(id!==token)return;
+      pending=true;paint(selected,true);speed(audio);update();
+      const end=()=>{
+        if(id!==token||!audio.onended)return;
+        cancelAnimationFrame(frame);audio.onended=null;audio.pause();pending=false;
+        paint(selected,false);
+        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>ended?.(selected));
+      };
+      const tick=()=>{
+        if(id!==token)return;
+        if(audio.currentTime>=to){end();return}
+        paint(selected,true,audio.currentTime);
+        frame=requestAnimationFrame(tick);
+      };
+      try{
+        audio.onended=end;await audio.play();
+        if(id!==token)return;
+        pending=false;frame=requestAnimationFrame(tick);
+      }catch{fail(id)}
+    }
+    async function play(index=selected){
+      stop();selected=index;pending=true;
+      const id=token;
+      paint(selected,true);update();
+      try{
+        const clip=await load(index);
+        if(id!==token)return;
+        if(!clip?.data)throw Error('No English recording');
+        audio.src='data:audio/mp4;base64,'+clip.data;
+        from=clip.start||0;to=clip.end??Infinity;
+        audio.currentTime=from;run(id);
+      }catch{fail(id)}
+    }
+    function toggle(){
+      if(busy())pause();
+      else if(resumable){resumable=false;run(token)}
+      else play();
+    }
+    function select(index){
+      stop();selected=index;audio.removeAttribute('src');audio.load();update();
+    }
+    function seek(t){
+      if(!audio.duration||pending)return;
+      const resume=!audio.paused;
+      stop();from=0;to=Infinity;audio.currentTime=t;
+      paint(selected,false,t);
+      if(resume)run(token);else resumable=true;
+    }
+    return {stop,pause,play,toggle,select,seek,busy,current:()=>selected,
+      detail:()=>repeat.waiting()?'跟读中':''};
+  }
+  function visible(el,margin=12){
+    if(!el||!el.isConnected||document.body.classList.contains('study-listen'))return;
+    const rect=el.getBoundingClientRect();
+    if(rect.top<margin||rect.bottom>innerHeight-105)el.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  function migrate(list){
+    const marks=read('marks');
+    for(const item of list)if(!marks[item.id])marks[item.id]=item;
+    write('marks',marks);
+  }
+  function route(){
+    order=null;round=null;
+  }
+  return {init,player,cycle,move,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+    base,refreshMode,testing:()=>mode!=='both'};
+})();
+
+Study.init({});</script></body>
 <!-- US pronunciation data adapted from https://github.com/open-dict-data/ipa-dict (en_US), cmudict-ipa and CMUdict.
 The MIT License (MIT)
 
