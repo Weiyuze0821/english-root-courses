@@ -208,7 +208,7 @@ html:has(.study-active){scroll-padding-bottom:106px}
 .study-ui .s-primary kbd{border-color:#ffffff80}
 .study-ui .s-row,.study-ui.s-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .study-ui .s-spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#s-dock{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:10px;width:min(100% - 22px,940px);
+#s-dock{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:10px;width:min(100% - 22px,1080px);
  background:#fff;border-radius:20px;padding:5px 14px 10px;box-shadow:0 4px 24px #1b41211a;border:1px solid var(--study-line)}
 #s-dock .s-row{flex-wrap:nowrap;gap:6px}
 #s-dock button{white-space:nowrap;min-height:42px;padding:6px 10px}
@@ -290,10 +290,46 @@ body.study-active #status[role=alert]{bottom:125px}
 body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{background:#e6f3e9;border-radius:10px}
 #detail button.example,.family button[data-say]{text-align:left;justify-content:flex-start;border:0;padding:6px;background:transparent;width:100%;color:#255e44}
 #detail button.example{font-size:18px;line-height:1.45}
+/* Keep the hint on the same control, even when its label changes during playback. */
+.s-line-keys{display:none}
+@media(min-width:851px) and (hover:hover){
+ [data-keycap]::after{content:attr(data-keycap);margin-inline-start:6px;vertical-align:middle}
+ .study-ui [data-keycap]::after,.study-hold::after,#favorite::after{margin-inline-start:1px}
+ [data-keycap]::after,#s-dock kbd,.s-number,.transcript .line-no{
+  display:inline-block;flex:none;box-sizing:border-box;min-width:21px;text-align:center;
+  padding:1px 5px;font:550 12px/17px system-ui,sans-serif;letter-spacing:0;
+  color:#40624e;background:#f4f8f3;border:1px solid #cbdcd0;border-radius:5px;box-shadow:0 1px 0 #cbdcd0;opacity:1;white-space:nowrap
+ }
+ :is(.primary,.s-primary,[aria-pressed=true])[data-keycap]::after,#s-dock :is(.s-primary,[aria-pressed=true]) kbd{
+  color:inherit;background:#ffffff18;border-color:currentColor;box-shadow:none
+ }
+ #s-dock button{flex:none}
+ #s-dock .s-icon:not(#s-help){width:auto;font-size:18px}
+ #s-dock #s-info{padding-inline:5px;text-align:center}
+ .s-line-keys{display:inline;margin-left:10px;color:#5d7167;font-size:13px;font-weight:450;letter-spacing:0}
+ .transcript::before{content:"↑ ↓ 切换 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
+ .picture[data-keycap]{position:relative}
+ .picture[data-keycap]::after{position:absolute;top:7px;right:7px}
+ .picture[data-keycap]{padding-right:32px}
+ #favorite[data-keycap]{width:auto;padding-inline:9px}
+}
+@media(min-width:851px) and (max-width:1030px) and (hover:hover){
+ #s-dock .s-row{gap:4px}
+ #s-dock button{padding:5px 7px;gap:4px}
+ #s-dock #s-toggle{min-width:0}
+ #s-dock #s-info{font-size:12px;padding-inline:0}
+}
+@media(hover:none){#s-dock kbd{display:none}}
 @media(max-width:850px){
  #s-dock kbd,#s-star,#s-done{display:none}
  #s-dock #s-toggle{min-width:76px}
  #s-dock{width:min(100% - 20px,670px)}
+}
+@media(min-width:601px) and (max-width:1000px){
+ #s-dock{bottom:4px;width:min(100% - 16px,950px);padding:2px 8px 7px}
+ #s-dock .s-row{flex-wrap:wrap;justify-content:space-between;gap:3px}
+ #s-dock #s-info{order:-1;flex:0 0 100%;text-align:center;font-size:12px;line-height:16px}
+ #s-dock #s-seek{margin-bottom:0}
 }
 @media(max-width:600px){
  #s-dock{bottom:0;width:100%;padding:2px 10px max(7px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
@@ -1063,11 +1099,11 @@ window.rootSceneRenderer.getAudio=id=>audioData[id]||'';
       <main class="main">
         <nav class="stage-nav" id="stage-nav" aria-label="学习阶段"></nav>
         <article class="panel">
-          <header class="panel-top"><div><p class="eyebrow" id="eyebrow"></p><h1 id="stage-title"></h1><p class="word-meaning" id="stage-subtitle"></p></div><div class="word-arrows"><button id="previous-word" type="button" aria-label="上一个单词" aria-keyshortcuts="Meta+ArrowLeft Meta+A" title="上一个单词（⌘← / ⌘A）">上一词</button><button id="next-word" type="button" aria-label="下一个单词" aria-keyshortcuts="Meta+ArrowRight Meta+D" title="下一个单词（⌘→ / ⌘D）">下一词</button></div></header>
+          <header class="panel-top"><div><p class="eyebrow" id="eyebrow"></p><h1 id="stage-title"></h1><p class="word-meaning" id="stage-subtitle"></p></div><div class="word-arrows"><button id="previous-word" data-keycap="⌘←" type="button" aria-label="上一个单词" aria-keyshortcuts="Meta+ArrowLeft Meta+A" title="上一个单词（⌘← / ⌘A）">上一词</button><button id="next-word" data-keycap="⌘→" type="button" aria-label="下一个单词" aria-keyshortcuts="Meta+ArrowRight Meta+D" title="下一个单词（⌘→ / ⌘D）">下一词</button></div></header>
           <div class="controls">
             <button id="sound" type="button" class="primary" hidden>开启声音并重播</button>
             <button id="watch" type="button" class="primary" hidden>播放完整动画</button>
-            <button class="primary play" type="button" id="play" aria-pressed="false">播放原速朗读</button><button type="button" id="replay" title="从头重播（Shift + R）" aria-keyshortcuts="Shift+R">从头重播</button><span class="badge" id="origin"></span><label class="translation-control study-hold"><input type="checkbox" id="chinese" checked>中文提示</label>
+            <button class="primary play" type="button" id="play" data-keycap="Space" aria-pressed="false">播放原速朗读</button><button type="button" id="replay" data-keycap="⇧R" title="从头重播（Shift + R）" aria-keyshortcuts="Shift+R">从头重播</button><span class="badge" id="origin"></span><label class="translation-control study-hold" data-keycap="C"><input type="checkbox" id="chinese" checked>中文提示</label>
             <div id="movie-tools" hidden>
               <select id="movie-subtitles" aria-label="动画字幕">
                 <option value="both">双语字幕</option><option value="en">英文字幕</option><option value="off">关闭字幕</option>
@@ -1088,7 +1124,7 @@ window.rootSceneRenderer.getAudio=id=>audioData[id]||'';
           <nav id="chapters" aria-label="按单词跳转动画" hidden></nav>
           <p id="status" class="status" role="status" aria-live="polite"></p>
         </article>
-        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" aria-keyshortcuts="ArrowLeft A" title="上一阶段（← / A）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" aria-keyshortcuts="ArrowRight D" title="下一阶段（→ / D）">下一阶段 →</button></nav>
+        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" data-keycap="A" aria-keyshortcuts="ArrowLeft A" title="上一阶段（← / A）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" data-keycap="D" aria-keyshortcuts="ArrowRight D" title="下一阶段（→ / D）">下一阶段 →</button></nav>
         <p class="footer-note">快捷键：← / → 或 A / D 切换阶段 · ⌘← / ⌘→ 或 ⌘A / ⌘D 切换单词 · 空格 播放或暂停 · R 重听 · Shift + R 从头重播</p>
       </main>
     </div>
@@ -1272,10 +1308,10 @@ window.Study = (() => {
       return;
     }
     const m=markOf(item);
-    $('star').textContent=m.star?'★':'☆';
+    $('star').firstChild.textContent=m.star?'★':'☆';
     $('star').setAttribute('aria-pressed',!!m.star);
     $('done').setAttribute('aria-pressed',!!m.done);
-    $('zh').textContent=cfg.zh()?'遮中文':'看中文';
+    $('zh').firstChild.textContent=cfg.zh()?'遮中文':'看中文';
     const busy=cfg.busy?.()||!cfg.audio.paused;
     $('toggle').firstChild.textContent=busy?'暂停':'播放';
     $('toggle').setAttribute('aria-pressed',busy);
@@ -1342,23 +1378,24 @@ window.Study = (() => {
     control.onchange=()=>{prefs[key]=control.checked;write('prefs',prefs);wake()};
     const row=node('label',label,'s-option');row.append(control);content.append(row);
   }
-  const action=(text,fn,on)=>{
+  const action=(text,fn,on,hint)=>{
     const b=btn(text,()=>{dialog.close();fn()});
     if(on!==undefined)b.setAttribute('aria-pressed',!!on);
+    if(hint)b.dataset.keycap=hint;
     return b;
   };
   function settings(){
     const item=active(), m=markOf(item);
     show('练习设置');
     content.append(group('s-row',
-      action(m.star?'★ 已收藏':'☆ 收藏',()=>mark('star'),!!m.star),
-      action(m.done?'✓ 已复习':'标记已复习',()=>mark('done'),!!m.done),
-      action(cfg.zh()?'遮住中文':'显示中文',toggleZh)));
+      action(m.star?'★ 已收藏':'☆ 收藏',()=>mark('star'),!!m.star,'F'),
+      action(m.done?'✓ 已复习':'标记已复习',()=>mark('done'),!!m.done,'E'),
+      action(cfg.zh()?'遮住中文':'显示中文',toggleZh,undefined,'C')));
     content.append(group('s-row',...['熟悉','不熟悉','待复习'].map((name,i)=>{
-      const key=['easy','hard','later'][i];return action(name,()=>mark(key),m.level===key);
+      const key=['easy','hard','later'][i];return action(name,()=>mark(key),m.level===key,'JKL'[i]);
     })));
     const tools=group('s-row',btn('查词 / 跨课',()=>lookup(item.word)),btn('快捷键 ?',help),
-      action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus));
+      action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus,'G'));
     if(round)tools.append(action('结束'+roundName,()=>{round=null;update()}));
     else if(cfg.pool)tools.append(action(order?'恢复顺序':'随机顺序',random,!!order));
     if(base)tools.append(link('学习总览',base.href));
@@ -1379,7 +1416,7 @@ window.Study = (() => {
     choice('每遍跟读留白','gap',[[0,'关闭'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[5,'5 秒']]);
     check('切换时自动发音','auto');
     check(navigator.wakeLock?'练习时保持屏幕常亮':'此浏览器不支持屏幕常亮','awake',!navigator.wakeLock);
-    content.append(group('s-row',action('从头播放 ⇧R',cfg.stage),action('重听当前 R',cfg.replay)));
+    content.append(group('s-row',action('从头播放',cfg.stage,undefined,'⇧R'),action('重听当前',cfg.replay,undefined,'R')));
   }
   function help(){
     const rootPage=cfg.root;
@@ -1656,7 +1693,13 @@ window.Study = (() => {
     function add(id,text,key,click,label,cls=''){
       const b=btn('',click,cls);b.id='s-'+id;
       b.append(node('span',text,'s-'+id+'-label'));
-      if(key&&['toggle','replay'].includes(id))b.append(node('kbd',key));
+      if(key&&text!==key){
+        const cap=node('kbd',key);
+        cap.setAttribute('aria-hidden','true');
+        b.append(cap);
+      }
+      const shortcut={'←':'ArrowLeft','→':'ArrowRight','⌘←':'Meta+ArrowLeft','⌘→':'Meta+ArrowRight'};
+      b.setAttribute('aria-keyshortcuts',shortcut[key]||key);
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
@@ -1683,6 +1726,8 @@ window.Study = (() => {
     listenCard.append(group('s-listen-body',position,bars,node('b','听一听，能想起这个词吗？'),
       node('span','先跟读，再揭晓答案。','s-muted'),
       group('s-row',btn('↻ 再听一次',cfg.replay),btn('揭晓答案',toggleReveal,'s-primary'))));
+    revealBox.firstChild.dataset.keycap='V';
+    listenCard.querySelector('.s-primary').dataset.keycap='V';
     document.body.append(dock,revealBox,listenCard);
     const audio=cfg.audio;
     for(const event of ['play','pause','ended','loadedmetadata','timeupdate','emptied']){
@@ -1965,7 +2010,7 @@ window.Study = (() => {
       button.title='只听这一句（'+(i+1)+'）';
       spoken.append(markedSentence(text,w));
       chinese(w.zh[i],spoken);
-      button.append(node('span',String(i+1).padStart(2,'0'),'line-no'),spoken);
+      button.append(node('span',String(i+1),'line-no'),spoken);
       button.addEventListener('click',()=>playLine(i));
       transcript.append(button);
       return button;

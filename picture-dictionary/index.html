@@ -3,7 +3,7 @@
 <body data-study-root="../"><main>
 <nav><a class="brand" href="../">学习总览</a><a href="../word-chains/">串词速记 →</a></nav>
 <header class="hero"><div><div class="eyebrow">Picture dictionary</div><h1>图解日常</h1><p>点一张图卡听发音，也可以连续听完整个场景。</p></div></header>
-<div class="bar controls" id="picture-controls"><select id="scene" aria-label="生活场景"></select><div class="line"><button id="hide" class="study-hold" title="切换中文（C），按住临时查看" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
+<div class="bar controls" id="picture-controls"><select id="scene" aria-label="生活场景"></select><div class="line"><button id="hide" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
 <div class="bar"><h2 id="topic"></h2><span id="status" role="status" class="sub"></span></div>
 <div id="deck"></div>
 <div class="bar" style="margin-top:22px"><button id="prev">← 上一场景</button><button id="next">下一场景 →</button></div>
@@ -187,10 +187,10 @@ window.Study = (() => {
       return;
     }
     const m=markOf(item);
-    $('star').textContent=m.star?'★':'☆';
+    $('star').firstChild.textContent=m.star?'★':'☆';
     $('star').setAttribute('aria-pressed',!!m.star);
     $('done').setAttribute('aria-pressed',!!m.done);
-    $('zh').textContent=cfg.zh()?'遮中文':'看中文';
+    $('zh').firstChild.textContent=cfg.zh()?'遮中文':'看中文';
     const busy=cfg.busy?.()||!cfg.audio.paused;
     $('toggle').firstChild.textContent=busy?'暂停':'播放';
     $('toggle').setAttribute('aria-pressed',busy);
@@ -257,23 +257,24 @@ window.Study = (() => {
     control.onchange=()=>{prefs[key]=control.checked;write('prefs',prefs);wake()};
     const row=node('label',label,'s-option');row.append(control);content.append(row);
   }
-  const action=(text,fn,on)=>{
+  const action=(text,fn,on,hint)=>{
     const b=btn(text,()=>{dialog.close();fn()});
     if(on!==undefined)b.setAttribute('aria-pressed',!!on);
+    if(hint)b.dataset.keycap=hint;
     return b;
   };
   function settings(){
     const item=active(), m=markOf(item);
     show('练习设置');
     content.append(group('s-row',
-      action(m.star?'★ 已收藏':'☆ 收藏',()=>mark('star'),!!m.star),
-      action(m.done?'✓ 已复习':'标记已复习',()=>mark('done'),!!m.done),
-      action(cfg.zh()?'遮住中文':'显示中文',toggleZh)));
+      action(m.star?'★ 已收藏':'☆ 收藏',()=>mark('star'),!!m.star,'F'),
+      action(m.done?'✓ 已复习':'标记已复习',()=>mark('done'),!!m.done,'E'),
+      action(cfg.zh()?'遮住中文':'显示中文',toggleZh,undefined,'C')));
     content.append(group('s-row',...['熟悉','不熟悉','待复习'].map((name,i)=>{
-      const key=['easy','hard','later'][i];return action(name,()=>mark(key),m.level===key);
+      const key=['easy','hard','later'][i];return action(name,()=>mark(key),m.level===key,'JKL'[i]);
     })));
     const tools=group('s-row',btn('查词 / 跨课',()=>lookup(item.word)),btn('快捷键 ?',help),
-      action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus));
+      action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus,'G'));
     if(round)tools.append(action('结束'+roundName,()=>{round=null;update()}));
     else if(cfg.pool)tools.append(action(order?'恢复顺序':'随机顺序',random,!!order));
     if(base)tools.append(link('学习总览',base.href));
@@ -294,7 +295,7 @@ window.Study = (() => {
     choice('每遍跟读留白','gap',[[0,'关闭'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[5,'5 秒']]);
     check('切换时自动发音','auto');
     check(navigator.wakeLock?'练习时保持屏幕常亮':'此浏览器不支持屏幕常亮','awake',!navigator.wakeLock);
-    content.append(group('s-row',action('从头播放 ⇧R',cfg.stage),action('重听当前 R',cfg.replay)));
+    content.append(group('s-row',action('从头播放',cfg.stage,undefined,'⇧R'),action('重听当前',cfg.replay,undefined,'R')));
   }
   function help(){
     const rootPage=cfg.root;
@@ -571,7 +572,13 @@ window.Study = (() => {
     function add(id,text,key,click,label,cls=''){
       const b=btn('',click,cls);b.id='s-'+id;
       b.append(node('span',text,'s-'+id+'-label'));
-      if(key&&['toggle','replay'].includes(id))b.append(node('kbd',key));
+      if(key&&text!==key){
+        const cap=node('kbd',key);
+        cap.setAttribute('aria-hidden','true');
+        b.append(cap);
+      }
+      const shortcut={'←':'ArrowLeft','→':'ArrowRight','⌘←':'Meta+ArrowLeft','⌘→':'Meta+ArrowRight'};
+      b.setAttribute('aria-keyshortcuts',shortcut[key]||key);
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
@@ -598,6 +605,8 @@ window.Study = (() => {
     listenCard.append(group('s-listen-body',position,bars,node('b','听一听，能想起这个词吗？'),
       node('span','先跟读，再揭晓答案。','s-muted'),
       group('s-row',btn('↻ 再听一次',cfg.replay),btn('揭晓答案',toggleReveal,'s-primary'))));
+    revealBox.firstChild.dataset.keycap='V';
+    listenCard.querySelector('.s-primary').dataset.keycap='V';
     document.body.append(dock,revealBox,listenCard);
     const audio=cfg.audio;
     for(const event of ['play','pause','ended','loadedmetadata','timeupdate','emptied']){
@@ -786,7 +795,8 @@ async function load(first=false){
      block.append(el('h3',section),grid);$('deck').append(block);last=section;
    }
    const b=el('button','','picture'),pic=el('span','','drawing'),copy=el('span','');
-   b.id='card-'+i;b.dataset.studyTerm=focus||en;pic.setAttribute('aria-hidden','true');
+   b.id='card-'+i;b.dataset.studyTerm=focus||en;
+   if(i<9)b.dataset.keycap=String(i+1);pic.setAttribute('aria-hidden','true');
    if(art.startsWith('<svg '))pic.innerHTML=art;
    else{pic.textContent=art;if(art.length>2)pic.classList.add('narrow')}
    copy.append(el('strong',focus||en));

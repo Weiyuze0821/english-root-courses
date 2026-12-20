@@ -45,7 +45,7 @@ html:has(.study-active){scroll-padding-bottom:106px}
 .study-ui .s-primary kbd{border-color:#ffffff80}
 .study-ui .s-row,.study-ui.s-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .study-ui .s-spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#s-dock{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:10px;width:min(100% - 22px,940px);
+#s-dock{position:fixed;z-index:12;left:50%;transform:translateX(-50%);bottom:10px;width:min(100% - 22px,1080px);
  background:#fff;border-radius:20px;padding:5px 14px 10px;box-shadow:0 4px 24px #1b41211a;border:1px solid var(--study-line)}
 #s-dock .s-row{flex-wrap:nowrap;gap:6px}
 #s-dock button{white-space:nowrap;min-height:42px;padding:6px 10px}
@@ -127,10 +127,46 @@ body.study-active #status[role=alert]{bottom:125px}
 body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{background:#e6f3e9;border-radius:10px}
 #detail button.example,.family button[data-say]{text-align:left;justify-content:flex-start;border:0;padding:6px;background:transparent;width:100%;color:#255e44}
 #detail button.example{font-size:18px;line-height:1.45}
+/* Keep the hint on the same control, even when its label changes during playback. */
+.s-line-keys{display:none}
+@media(min-width:851px) and (hover:hover){
+ [data-keycap]::after{content:attr(data-keycap);margin-inline-start:6px;vertical-align:middle}
+ .study-ui [data-keycap]::after,.study-hold::after,#favorite::after{margin-inline-start:1px}
+ [data-keycap]::after,#s-dock kbd,.s-number,.transcript .line-no{
+  display:inline-block;flex:none;box-sizing:border-box;min-width:21px;text-align:center;
+  padding:1px 5px;font:550 12px/17px system-ui,sans-serif;letter-spacing:0;
+  color:#40624e;background:#f4f8f3;border:1px solid #cbdcd0;border-radius:5px;box-shadow:0 1px 0 #cbdcd0;opacity:1;white-space:nowrap
+ }
+ :is(.primary,.s-primary,[aria-pressed=true])[data-keycap]::after,#s-dock :is(.s-primary,[aria-pressed=true]) kbd{
+  color:inherit;background:#ffffff18;border-color:currentColor;box-shadow:none
+ }
+ #s-dock button{flex:none}
+ #s-dock .s-icon:not(#s-help){width:auto;font-size:18px}
+ #s-dock #s-info{padding-inline:5px;text-align:center}
+ .s-line-keys{display:inline;margin-left:10px;color:#5d7167;font-size:13px;font-weight:450;letter-spacing:0}
+ .transcript::before{content:"↑ ↓ 切换 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
+ .picture[data-keycap]{position:relative}
+ .picture[data-keycap]::after{position:absolute;top:7px;right:7px}
+ .picture[data-keycap]{padding-right:32px}
+ #favorite[data-keycap]{width:auto;padding-inline:9px}
+}
+@media(min-width:851px) and (max-width:1030px) and (hover:hover){
+ #s-dock .s-row{gap:4px}
+ #s-dock button{padding:5px 7px;gap:4px}
+ #s-dock #s-toggle{min-width:0}
+ #s-dock #s-info{font-size:12px;padding-inline:0}
+}
+@media(hover:none){#s-dock kbd{display:none}}
 @media(max-width:850px){
  #s-dock kbd,#s-star,#s-done{display:none}
  #s-dock #s-toggle{min-width:76px}
  #s-dock{width:min(100% - 20px,670px)}
+}
+@media(min-width:601px) and (max-width:1000px){
+ #s-dock{bottom:4px;width:min(100% - 16px,950px);padding:2px 8px 7px}
+ #s-dock .s-row{flex-wrap:wrap;justify-content:space-between;gap:3px}
+ #s-dock #s-info{order:-1;flex:0 0 100%;text-align:center;font-size:12px;line-height:16px}
+ #s-dock #s-seek{margin-bottom:0}
 }
 @media(max-width:600px){
  #s-dock{bottom:0;width:100%;padding:2px 10px max(7px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
