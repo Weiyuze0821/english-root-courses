@@ -15,7 +15,7 @@ select{padding:6px 9px;max-width:100%}button:disabled{opacity:.38;cursor:default
 :focus-visible{outline:3px solid #76a984;outline-offset:2px}[hidden]{display:none!important}
 svg{width:19px;height:19px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 main{max-width:1160px;margin:auto;padding:26px 36px 48px}
-.top,nav,.spread,.intro,.line,.wordtitle,.phrase,.form,.backline,.groupjump,.tools,.eyebrow,.search,.entry,.family,.sample,.sense{display:flex;align-items:center}
+.top,nav,.spread,.intro,.line,.wordtitle,.phrase,.form,.backline,.groupjump,.tools,.eyebrow,.search,.entry,.sample,.sense{display:flex;align-items:center}
 .spread,.top,.intro,.backline,.tools,.entry{justify-content:space-between;gap:12px}
 .line,.groupjump,.eyebrow{gap:8px}
 nav{gap:4px}nav a{padding:10px 16px;border-radius:12px;white-space:nowrap}
@@ -71,7 +71,7 @@ article{padding:20px 28px 15px;box-shadow:0 5px 14px #20382e04}
 .wordtitle{gap:14px;margin:1px 0 9px;flex-wrap:wrap}
 .wordtitle h2{font:700 clamp(34px,3.7vw,46px)/1.2 system-ui;letter-spacing:-.035em;overflow-wrap:anywhere}
 .player{font:16px system-ui;color:#316343;background:#f1f6ef;border:0}.player small{font-size:12px}
-.sense,.family{gap:6px 18px;flex-wrap:wrap;align-items:baseline}.sense{font-size:17px}
+.sense{gap:6px 18px;flex-wrap:wrap;align-items:baseline}.sense{font-size:17px}
 em{font:italic 15px Georgia;color:var(--quiet);margin-right:6px}
 .hint{background:#fff6ed;padding:13px 17px;margin:17px 0;border-radius:12px;color:#684627;font-size:15px;line-height:1.65}
 .form{flex-wrap:wrap;gap:3px 12px;font-size:14px;color:#76533d;margin-bottom:3px}
@@ -81,9 +81,8 @@ h3{font-size:16px}.entry{min-height:48px;border-bottom:1px solid #e9ede7;gap:9px
 .phrase b{color:var(--pine)}
 .phrase svg{width:28px;height:28px;padding:5px;background:#eff5ef;border-radius:50%;color:var(--pine)}
 .playing svg,.player.playing{background:var(--green);color:white}
-.entry .zh{text-align:right;font-size:15px;flex-shrink:0;max-width:43%}.entry.active{background:#f6f9f2}
-.family{gap:5px 15px;padding:14px 0 0;font-size:15px}
-.family strong{margin-right:7px;font-weight:600}
+.entry .zh{text-align:right;font-size:15px;flex-shrink:0;max-width:43%}
+.family{padding:14px 0 0;font-size:15px}
 .reviewrow{margin-top:17px}.reviewrow button{color:var(--pine);border-color:#9fbba7}
 #done[aria-pressed=true]{background:var(--soft);border-color:transparent}
 .cover{font-size:14px;color:#4b6253;background:#eaf0e7;border-radius:7px;padding:3px 10px;min-height:32px;border:none}
@@ -92,7 +91,7 @@ h3{font-size:16px}.entry{min-height:48px;border-bottom:1px solid #e9ede7;gap:9px
 #status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#713e20;color:#fff;padding:10px 15px;border-radius:10px;z-index:5;pointer-events:none;min-width:min(330px,90vw)}
 dialog{border:none;border-radius:20px;color:var(--ink);padding:0;width:min(520px,94vw);max-height:92dvh;box-shadow:0 18px 80px #102b2538}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#122c2370}
-.dialoghead,.dialoghead{border-bottom:1px solid var(--line)}
+.dialoghead{border-bottom:1px solid var(--line)}
 dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;line-height:1}
 .range{gap:4px;flex-wrap:wrap;margin:12px 0}
 .range button{padding:7px 10px;background:#f7f8f5}
@@ -130,14 +129,13 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
  .layout{gap:6px}article{padding:12px 15px;border-radius:15px}.wordtitle{gap:7px;margin:4px 0 9px}
  .wordtitle h2{font-size:34px}.wordhead .line{gap:6px}#mask{padding:7px 10px}
  .sense{font-size:16px}.hint{padding:10px 12px;margin:14px 0;font-size:14px}.form{gap:5px 9px}.form b{font-size:17px}
- .phrase{font-size:16px;gap:7px;overflow-wrap:anywhere}.entry .zh{font-size:14px;max-width:38%}.player{font-size:14px;padding:6px 9px}
+ .phrase{font-size:16px;gap:7px;overflow-wrap:anywhere}.player{font-size:14px;padding:6px 9px}
  .reviewrow .muted{font-size:12px}.reviewrow{margin-top:12px}
 
 }
 @media(max-width:375px){
  main{padding-left:10px;padding-right:10px}
  nav a{font-size:14px;padding:10px 6px}.tile{padding:9px 9px 12px}
- .entry{flex-wrap:wrap;gap:0}.entry .zh{max-width:100%;margin-left:auto}
  .wordtitle h2{font-size:31px}.reviewrow .muted{font-size:11px}.sample{font-size:12px}
 }
 
@@ -160,12 +158,10 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
  #card{flex:1}
 }
 @media(max-width:680px){
- .entry .zh{max-width:42%;text-wrap:balance}
  .groupjump select{max-width:62vw}
  .resume .eyebrow{text-wrap:balance}
 }
 @media(max-width:375px){
- .entry .zh{max-width:100%}
  .intro p{font-size:12px}#totals{margin-left:4px}
  .resume .eyebrow{font-size:12px}
 }
@@ -205,6 +201,113 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
  #back{gap:2px}#chooseWord{padding:5px 6px}
  .groupjump select{font-size:13px;max-width:44vw}
  .choicesGrid strong{font-size:14px}
+}
+
+/* Use one surface for the whole recording, including the translation. */
+.phone,#s-dock .phone{display:none}
+#card .entry{position:relative;isolation:isolate;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#card .phrase{background:transparent;color:var(--ink);padding:6px 0;width:auto;max-width:none;overflow:visible}
+#card .entry .cover{position:relative;z-index:1}
+#card .entry:has(.phrase:focus-visible){outline:2px solid var(--pine);outline-offset:-2px;border-radius:10px}
+#card .phrase:focus-visible{outline:none}
+#card [data-playback=playing]{background:#e2f3e8;border-radius:11px}
+#card .entry[data-playback]:before{content:"";position:absolute;left:0;top:23%;bottom:23%;width:3px;border-radius:4px;background:#76aa8b}
+#card .entry[data-playback=playing]:before{background:var(--pine)}
+#card .entry:has(.phrase:focus-visible):before{display:none}
+#card .entry{padding:0 10px;margin:0 -10px}
+#card .phrase.playing svg,#card .player.playing{background:#196244;color:white}
+#card .meaning{flex-shrink:0;max-width:42%;text-align:right}
+#card .meaning .zh{max-width:none}
+#pickerScroll{position:relative}
+.dialoghead{padding:12px 18px}
+#pickerScroll,#pickStyle{margin-top:10px}
+@media(max-width:680px){
+ .phone{display:inline-flex}
+ .wide,body.study-active .top,#reader aside,.reviewrow,#number,.groupjump{display:none}
+ body.study-active:has(#reader){background:#fff;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+ body.study-active main{padding:0}
+ #reader{position:relative;color:#183b30;--pine:#176342;--quiet:#557062;--gutter:clamp(16px,5.3vw,25px)}
+ #reader button{-webkit-tap-highlight-color:transparent;min-height:44px}
+ #reader .backline{margin:0;padding:5px 10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr) 56px}
+ #back{gap:3px;font-size:14px}
+ #chooseWord{margin:auto;min-width:0;background:transparent;border:0;padding:6px 0;gap:4px;color:inherit;font-size:15px}
+ #groupLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #chooseWord svg{width:16px}
+ #favorite{position:absolute;right:14px;top:5px;border:none;width:44px;background:transparent;color:var(--pine)}
+ #favorite svg{width:22px;height:22px}
+ .study-focus #favorite{position:static}
+ .chooseLine{min-width:0}
+ article{border:0;box-shadow:none;padding:6px var(--gutter) 16px;border-radius:0}
+ .wordhead{font-size:13px;min-height:44px}
+ #mask{padding:4px 8px;margin-right:-8px;border:none;color:var(--pine);font-weight:500}
+ .wordtitle{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;margin:3px 0 13px}
+ .wordtitle h2{font:700 clamp(32px,9.8vw,41px)/1.14 system-ui;letter-spacing:-.045em;grid-column:1;overflow-wrap:anywhere}
+ #card .wordtitle .player{grid-column:1/-1;justify-self:start;min-height:0;padding:0;background:none}
+ #card .wordtitle .player svg{position:absolute;top:0;right:0;width:46px;height:46px;padding:11px;background:#e5f2e8;color:var(--pine);border-radius:50%}
+ #card .wordtitle .player:focus-visible svg{outline:2px solid var(--pine);outline-offset:2px}
+ #card .wordtitle .player.playing svg{background:var(--pine);color:white}
+ .ipa{grid-column:1/-1;text-align:left;font:16px/1.4 system-ui;color:var(--quiet);overflow-wrap:anywhere}
+ .ipa small{font-size:14px}
+ .study-hide-en #card .ipa{visibility:hidden}
+ body.study-hide-en #card .wordtitle .player:after{display:block;position:absolute;left:10px;bottom:0;font-size:14px;color:var(--pine);content:"听发音"}
+ .sense{gap:4px 16px;line-height:1.6}
+ .hint{margin:16px 0 20px;padding:13px 15px;background:#fcf2e6;color:#7d4929;text-wrap:pretty}
+ .form{gap:3px 10px}
+ #card h3{font-size:15px;margin-bottom:6px}
+ #card .family{padding:17px 0 0}
+ #card .entry{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:3px 6px;padding:10px 11px;min-height:72px;align-content:center;border:0;border-radius:12px}
+ #card .entry+.entry{margin-top:3px}
+ #card .entry:not([data-playback=playing])+.entry:not([data-playback=playing]):after{content:"";position:absolute;top:-2px;left:11px;right:11px;height:1px;background:var(--line)}
+ #card .phrase{grid-area:1/1;padding:0;font:clamp(17px,4.65vw,18px)/1.36 system-ui;letter-spacing:-.015em}
+ #reader #card button.phrase{min-height:0}
+ #card .phrase [lang]{overflow-wrap:anywhere}
+ #card .phrase .s-number{display:none}
+ #card .phrase svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:7px;background:transparent}
+ #card [data-playback=paused] svg{background:#e3f2e8}
+ #card .entry>.zh,#card .meaning{grid-area:2/1;max-width:none;text-align:left;margin:0;font-size:14px;line-height:1.45;color:var(--quiet);overflow-wrap:anywhere}
+ #card [data-say]:hover{filter:none}
+ #card .entry:active{background:#eaf4ed}
+ #card .entry:not([data-playback]):has(.cover:active){background:transparent}
+ #reader .cover{min-height:36px}
+ body.study-hide-en #card .entry .phrase{min-height:20px}
+ body.study-hide-en #card .entry .phrase:before{content:"听发音";font-size:14px;color:var(--pine)}
+ #picker .dialoghead{padding:9px 14px}
+ .pickGroup{align-items:center;justify-content:space-between;padding:12px 12px 2px;gap:8px}
+ #pickGroup{min-width:0;flex:1;min-height:44px;font-size:16px}
+ #pickCount{font-size:13px;white-space:nowrap;color:var(--quiet)}
+ #choices button{min-height:54px}
+ #pickerScroll{overscroll-behavior:contain}
+ /* The first row controls clips. The second row moves between words. */
+ body #s-dock{bottom:0;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 12px max(9px,env(safe-area-inset-bottom));box-shadow:0 -5px 16px #163c2606;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:23px 21px 51px;column-gap:4px;align-items:center}
+ body #s-dock .s-row{display:contents}
+ body #s-dock button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:44px;padding:5px 0;color:var(--pine);font-size:14px;border:0;background:transparent}
+ body #s-dock :is(#s-zh,#s-star,#s-lookup,#s-help),body #s-dock kbd{display:none}
+ body #s-dock #s-toggle{grid-area:1/1/3/3;font-size:14px;min-width:0;border-radius:24px;background:#edf5ef}
+ body #s-dock #s-info{display:none}
+ body #s-dock #clipStatus{grid-area:1/3/2/7;justify-content:center;font-size:12px;color:var(--quiet);white-space:nowrap}
+ body #s-dock #s-toggle[aria-pressed=true]{background:var(--pine);color:white}
+ body #s-dock :is(#clipPrev,#clipNext) svg{width:22px;height:22px}
+ body #s-dock :is(#clipPrev,#clipNext):active:not(:disabled){background:#e3f2e8}
+ body #s-dock #s-seek{grid-area:2/3/3/7;margin:0;height:20px}
+ body #s-dock .phone{display:flex}
+ body #s-dock #clipPrev{grid-area:1/7/3/9}
+ #clipPrev svg{transform:rotate(180deg)}
+ body #s-dock #clipNext{grid-area:1/9/3/11}
+ body #s-dock #s-menu{grid-area:1/11/3/13}
+ body #s-dock #s-prev{grid-area:3/1/4/4}
+ body #s-dock #s-replay{grid-area:3/4/4/6;background:#edf5ef}
+ body #s-dock #s-done{grid-area:3/6/4/10;width:auto;min-width:0;font-size:0;background:var(--pine);color:white;gap:0}
+ body #s-dock #s-done:after{content:'标记已复习';font-size:14px}
+ body #s-dock #s-done[aria-pressed=true]{background:#e1efe4;color:var(--pine)}
+ body #s-dock #s-done[aria-pressed=true]:after{content:'✓ 已复习'}
+ body #s-dock #s-next{grid-area:3/10/4/13}
+ body #s-dock :is(.s-prev-label,.s-next-label){font-size:14px}
+ body #s-dock :is(.s-prev-label,.s-next-label):after{display:none}
+ body #s-dock :is(#s-prev,#s-next){border:1px solid var(--line)}
+ body #s-dock button:active:not(:disabled){filter:brightness(.93)}
+ body #s-toast{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+ body #s-reveal{bottom:calc(120px + env(safe-area-inset-bottom))}
+ body.study-active:has(#s-reveal:not([hidden])){padding-bottom:calc(174px + env(safe-area-inset-bottom))}
 }
 /* Shared lesson controls. Scope to avoid changing the original course themes. */
 :root{--study-ink:#203d33;--study-green:#226547;--study-line:#d8e4db;--study-soft:#eef5ed}
@@ -373,6 +476,9 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 <symbol id="listicon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
 <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
 <symbol id="forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="pauseClip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.5 6v12m7-12v12"/></symbol>
+<symbol id="playClip" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 <main>
 <div class="top">
@@ -400,8 +506,8 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 </section>
 <section id="reader" hidden>
 <div class="backline">
-<button id="back" class="link"><svg><use href="#listicon"/></svg>返回目录</button>
-<div class="line chooseLine"><button id="chooseWord">组内选词</button><label class="groupjump">跳转分组<select id="jump" aria-label="跳转分组"></select></label></div>
+<button id="back" class="link"><svg><use href="#listicon"/></svg><span class="wide">返回目录</span><span class="phone">目录</span></button>
+<div class="line chooseLine"><button id="chooseWord" aria-haspopup="dialog"><span class="wide">组内选词</span><span class="phone" id="groupLabel"></span><svg class="phone"><use href="#down"/></svg></button><label class="groupjump">跳转分组<select id="jump" aria-label="跳转分组"></select></label></div>
 </div>
 <div class="layout">
 <aside>
@@ -412,7 +518,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 <div class="detail">
 <article>
 <div class="spread wordhead">
-<div class="line"><span id="number"></span></div>
+<div class="line"><span class="phone" id="phonePosition"></span><span id="number"></span></div>
 <div class="line"><button id="mask" data-keycap="C" aria-pressed="false">遮住中文</button><button id="favorite" data-keycap="F" title="收藏（F）" aria-label="加入重点词" aria-pressed="false"><svg><use href="#star"/></svg></button></div>
 </div>
 <div id="card"></div>
@@ -425,6 +531,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 </main>
 <dialog id="picker" aria-labelledby="pickerTitle">
 <div class="spread dialoghead"><h2 id="pickerTitle"></h2><button id="closePicker" aria-label="关闭词表">×</button></div>
+<div class="phone pickGroup"><select id="pickGroup" aria-label="选择分组"></select><span id="pickCount"></span></div>
 
 <div id="pickerScroll"><div id="choices"></div></div>
 </dialog>
@@ -1188,7 +1295,8 @@ function save(){
 // for the last card must never start speaking over a newer selection.
 const audio=$('#audio');
 const pending=new Map();
-let lastHighlight=-1;
+const phone=matchMedia('(max-width:680px)');
+let selectedRow=null;
 function groupClips(group){
   if(recordings[group])return recordings[group];
   if(!pending.has(group)){
@@ -1200,8 +1308,47 @@ function groupClips(group){
   }
   return pending.get(group);
 }
-function unmark(){
-  document.querySelectorAll('.playing,.entry.active').forEach(el=>el.classList.remove('playing','active'));
+function followRow(el){
+  if(document.body.classList.contains('study-listen'))return;
+  const rect=el.getBoundingClientRect();
+  const bottom=$('#s-dock').getBoundingClientRect().top;
+  const limit=($('#s-reveal').hidden?bottom:$('#s-reveal').getBoundingClientRect().top)-12;
+  if(rect.top<12)window.scrollBy(0,rect.top-12);
+  else if(rect.bottom>limit)window.scrollBy(0,rect.bottom-limit);
+}
+function clipName(row){
+  if(!row)return '单词';
+  if(row<=current.phrases.length)return '搭配 '+row;
+  return current.family.length>1?'派生词 '+(row-current.phrases.length):'派生词';
+}
+function paintRow(row,mode){
+  const button=$('[data-say="'+row+'"]');
+  if(!button)return;
+  const el=button.closest('.entry')||button;
+  if(mode){
+    el.dataset.playback=mode;
+    const label={playing:'播放中',paused:'已暂停',ended:'已播完',gap:'跟读中'};
+    $('#clipStatus').textContent=clipName(row)+' · '+label[mode];
+    button.setAttribute('aria-current','true');
+  }else{
+    delete el.dataset.playback;
+    button.removeAttribute('aria-current');
+  }
+  const playing=mode==='playing'||mode==='gap',paused=mode==='paused';
+  button.classList.toggle('playing',playing);
+  button.querySelector('use').setAttribute('href',playing?'#pauseClip':paused?'#playClip':'#sound');
+  button.setAttribute('aria-label',(playing?'暂停 ':paused?'继续播放 ':'朗读 ')+button.dataset.term);
+}
+function selectRow(row){
+  if(selectedRow!==row){
+    if(selectedRow!==null)paintRow(selectedRow,null);
+    selectedRow=row;
+  }
+  const b=$('[data-say="'+row+'"]');
+  if(document.activeElement.matches('#card [data-say]')&&document.activeElement!==b)b.focus({preventScroll:true});
+  followRow(b.closest('.entry,.wordtitle'));
+  $('#clipPrev').disabled=row===0;
+  $('#clipNext').disabled=row===current.phrases.length+current.family.length;
 }
 const player=Study.player(audio,{
   async load(row){
@@ -1211,17 +1358,22 @@ const player=Study.player(audio,{
   },
   paint(row,on,time){
     if(time!==undefined)return;
-    unmark();
-    const button=$('[data-say="'+row+'"]');
-    if(!button||!on)return;
-    button.classList.add('playing');
-    button.closest('.entry')?.classList.add('active');
-    if(lastHighlight!==row){
-      document.querySelectorAll('#card .s-selected').forEach(el=>el.classList.remove('s-selected'));
-      (button.closest('.entry')||button).classList.add('s-selected');
-      lastHighlight=row;
-      Study.visible(button);
+    if(on){
+      selectRow(row);
+      paintRow(row,'playing');
+    }else if(row===selectedRow){
+      paintRow(row,'paused');
+      // The shared player schedules its repeat delay just after painting the end.
+      if(audio.ended&&Study.prefs.gap)queueMicrotask(()=>{
+        if(row===selectedRow&&player.detail())paintRow(row,'gap');
+      });
     }
+  },
+  ended:row=>paintRow(row,'ended'),
+  error(){
+    if(selectedRow!==null)paintRow(selectedRow,null);
+    selectedRow=null;
+    $('#clipStatus').textContent='点播放重试';
   }
 });
 function stop(){player.stop()}
@@ -1334,11 +1486,14 @@ function openReader(w,say=true){
   if(fromLibrary)pageY=window.scrollY;
   $('#library').hidden=true;$('#reader').hidden=false;
   if(!queue.includes(w))queue=words;
-  player.select(0);lastHighlight=-1;current=w;
+  player.select(0);selectedRow=null;current=w;
+  $('#clipStatus').textContent='单词 · 待播放';
+  $('#clipPrev').disabled=true;
+  $('#clipNext').disabled=!w.phrases.length&&!w.family.length;
   route(w.id,fromLibrary&&say);
   state.current=w.id;
   render();save();Study.reset();
-  if(fromLibrary)window.scrollTo(0,0);
+  if(fromLibrary||phone.matches)window.scrollTo(0,0);
   if(say&&Study.prefs.auto)pronounce();
   else if(!recordings[w.group])groupClips(w.group).catch(()=>{});
 }
@@ -1358,6 +1513,10 @@ function cover(){
   $('#mask').setAttribute('aria-pressed',masked);
   $('#mask').textContent=masked?'显示中文':'遮住中文';
   document.querySelectorAll('.zh.open').forEach(x=>x.classList.remove('open'));
+  if(selectedRow!==null&&phone.matches&&player.busy()){
+    const active=$('#card [aria-current]');
+    if(active)followRow(active.closest('.entry,.wordtitle'));
+  }
 }
 function markers(){
   const g=inGroup(), n=totalOf(g.words);
@@ -1374,10 +1533,17 @@ function markers(){
     b.querySelector('i').classList.toggle('marked',stars.has(id));
   }
 }
+// The reveal control is a sibling of the audio button so it can be used independently.
+function audioEntry(row,term,english,translation){
+  return '<div class="entry"><button class="phrase" data-say="'+row+'" data-term="'+esc(term)+'" aria-label="朗读 '+esc(term)+'">'+
+    '<span class="s-number">'+row+'</span>'+icon('sound')+'<span lang="en">'+english+'</span></button>'+translation+'</div>';
+}
 function render(){
   const w=current, g=inGroup();
   document.title=w.word+' · 第 '+g.group+' 组 · 串词速记';
   $('#jump').value=g.group;
+  $('#groupLabel').textContent='第 '+g.group+' 组 · '+g.title;
+  $('#phonePosition').textContent='本组 '+(w.index+1)+' / '+g.words.length;
   $('#groupTitle').textContent=g.title;
   $('#groupNumber').textContent='第 '+g.group+' 组';
   const list=$('#wordList');
@@ -1395,12 +1561,12 @@ function render(){
     const stem=w.word.endsWith('y') && en.toLowerCase().includes(w.word.slice(0,-1)+'ies')?w.word.slice(0,-1)+'ies':w.word;
     const i=en.toLowerCase().search(new RegExp('\\b'+stem.toLowerCase()));
     const marked=i===-1?esc(en):esc(en.slice(0,i))+'<b>'+esc(en.slice(i,i+stem.length))+'</b>'+esc(en.slice(i+stem.length));
-    return '<div class="entry"><button class="phrase" data-say="'+(j+1)+'" aria-label="朗读 '+esc(en)+'">'+
-      '<span class="s-number">'+(j+1)+'</span>'+icon('sound')+'<span lang="en">'+marked+'</span></button>'+zh(cn)+'</div>';
+    return audioEntry(j+1,en,marked,zh(cn));
   }).join('');
-  const family=w.family.map(([term,pos,v],i)=>'<span><button data-say="'+(w.phrases.length+i+1)+'" aria-label="朗读 '+esc(term)+'">'+icon('sound')+'<strong lang="en">'+esc(term)+'</strong></button><em>'+esc(pos)+'</em>'+zh(v)+'</span>').join('');
-  $('#card').innerHTML='<div class="wordtitle"><h2 lang="en">'+esc(w.word)+'</h2><button class="player" id="repeatWord" data-say="0" aria-label="朗读 '+esc(w.word)+'">'+
-    icon('sound')+'<small>美</small> /'+esc(w.ipa)+'/</button></div>'+
+  const family=w.family.map(([term,pos,v],i)=>audioEntry(w.phrases.length+i+1,term,esc(term),
+    '<span class="meaning"><em>'+esc(pos)+'</em>'+zh(v)+'</span>')).join('');
+  $('#card').innerHTML='<div class="wordtitle"><h2 lang="en">'+esc(w.word)+'</h2><button class="player" id="repeatWord" data-say="0" data-term="'+esc(w.word)+'" aria-label="朗读 '+esc(w.word)+'">'+
+    icon('sound')+'<span class="ipa"><small>美</small> /'+esc(w.ipa)+'/</span></button></div>'+
     '<div class="sense">'+senses+'</div><div class="hint">'+(parts?'<div class="form">'+parts+'</div>':'')+'<p>'+zh(w.cue,'看记忆提示')+'</p></div>'+
     '<h3>常用搭配<span class="s-line-keys">↑ ↓ 切换 · 数字键点读</span></h3>'+phrases+(family?'<div class="family"><h3>派生词</h3>'+family+'</div>':'');
   cover();markers();
@@ -1425,18 +1591,31 @@ $('#favorite').onclick=()=>{flip(stars,current.id);markers();};
 $('#mask').classList.add('study-hold');
 $('#mask').title='切换中文（C），按住临时查看';
 $('#mask').onclick=()=>{masked=!masked;state.masked=masked;cover();save();Study.refreshMode();Study.update()};
+// Releasing a long press above the dialog can otherwise tap its backdrop.
+$('#card').addEventListener('touchend',e=>{
+  if(e.cancelable&&e.target.closest('[data-study-term]')&&$('#s-panel').open)e.preventDefault();
+},{passive:false});
 $('#card').onclick=e=>{
-  if(e.target.matches('.cover')) e.target.parentNode.classList.add('open');
-  const b=e.target.closest('[data-say]');
-  if(b)pronounce(Number(b.dataset.say));
+  if(e.target.matches('.cover')){
+    e.target.parentNode.classList.add('open');
+    const row=e.target.closest('.entry');
+    if(row)followRow(row);
+    return;
+  }
+  const b=e.target.closest('[data-say]')||e.target.closest('.entry')?.querySelector('[data-say]');
+  if(!b)return;
+  const row=Number(b.dataset.say);
+  if(row===player.current())player.toggle();
+  else pronounce(row);
 };
 
 // The book order and the paths on the companion map can differ.
 const picker=$('#picker');
 
 function showChoices(){
-  const g=inGroup();
-  $('#pickerTitle').textContent='第 '+g.group+' 组 · '+g.title;
+  const g=groups[Number($('#pickGroup').value)-1];
+  $('#pickerTitle').textContent=phone.matches?'选择单词':'第 '+g.group+' 组 · '+g.title;
+  $('#pickCount').textContent='已复习 '+totalOf(g.words)+' / '+g.words.length;
 
   const row=w=>{
     const flag=(stars.has(w.id)?'★':'')+(done.has(w.id)?'✓':'');
@@ -1447,12 +1626,15 @@ function showChoices(){
   const grid=list=>'<div class="choicesGrid">'+list.map(row).join('')+'</div>';
   $('#choices').innerHTML=grid(g.words);
   const list=$('#pickerScroll'), selected=list.querySelector('[aria-current]');
-  list.scrollTop+=selected.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3;
+  if(selected)list.scrollTop+=selected.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3;
+  else list.scrollTop=0;
 }
 $('#chooseWord').onclick=()=>{
-  stop();
+  player.pause();
+  $('#pickGroup').value=current.group;
   picker.showModal();showChoices();
 };
+$('#pickGroup').onchange=showChoices;
 
 $('#choices').onclick=e=>{
   const b=e.target.closest('button[data-id]');
@@ -1460,7 +1642,7 @@ $('#choices').onclick=e=>{
   picker.close();
   Study.route();
   const target=lookup.get(b.dataset.id);
-  if(!queue.includes(target))queue=inGroup().words;
+  if(!queue.includes(target))queue=target.group===current.group?inGroup().words:words;
   openReader(target);
 };
 $('#closePicker').onclick=()=>picker.close();
@@ -1487,7 +1669,7 @@ Study.init({
   zh:()=>!masked,setZh:(show,temp)=>{masked=!show;cover();if(!temp){state.masked=masked;save()}},
   toggle:player.toggle,stop,pause:player.pause,seek:player.seek,busy:player.busy,
   replay:()=>pronounce(player.current()),stage:()=>pronounce(),double:()=>pronounce(),
-  detail:()=>player.detail()||(player.current()===0?'单词':player.current()<=current.phrases.length?'搭配 '+player.current():'派生词'),
+  detail:()=>player.detail()||clipName(player.current()),
   lineHelp:'切换点读项 / 按编号读搭配',line:delta=>pronounce(player.current()+delta),pick:n=>pronounce(n+1),
   move,canMove:d=>!!queue[queue.indexOf(current)+d],
   pool:()=>({index:queue.indexOf(current),size:queue.length}),jump:i=>openReader(queue[i]),
@@ -1496,6 +1678,24 @@ Study.init({
   search:()=>$('#library').hidden?Study.lookup():$('#query').focus()
 });
 $('#jump').innerHTML=groups.map(g=>'<option value="'+g.group+'">'+pad(g.group)+'　'+esc(g.title)+'</option>').join('');
+$('#pickGroup').innerHTML=$('#jump').innerHTML;
+
+// Keep word navigation separate from moving between recordings on the card.
+const clipStatus=document.createElement('output');
+clipStatus.id='clipStatus';clipStatus.className='phone';
+$('#s-dock .s-row').append(clipStatus);
+for(const [id,step,label] of [['clipPrev',-1,'上一条点读'],['clipNext',1,'下一条点读']]){
+  const button=document.createElement('button');
+  button.id=id;button.className='phone';button.innerHTML=icon('down');
+  button.setAttribute('aria-label',label);button.title=label;
+  button.onclick=()=>pronounce(player.current()+step);
+  $('#s-dock .s-row').append(button);
+}
+for(const [id,label] of [['prev','上一词'],['next','下一词']]){
+  $('#s-'+id+' .s-'+id+'-label').textContent=label;
+  $('#s-'+id).setAttribute('aria-label',label);
+  $('#s-'+id).title=label+' ('+(id==='prev'?'←':'→')+')';
+}
 onRoute();
 
 </script>
