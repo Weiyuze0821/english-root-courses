@@ -466,6 +466,61 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  .study-ui .s-content{padding:14px}
 }
 @media(prefers-reduced-motion:no-preference){dialog.study-ui[open]{animation:study-in .13s ease-out}@keyframes study-in{from{opacity:.5;transform:translateY(6px)}}}
+
+/* Mobile playback for roots, examples and illustrated cards. */
+#s-up,#s-down,.s-phone{display:none}
+.s-pick{display:grid;gap:6px}
+.s-pick button{min-height:46px;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+.s-pick button[aria-current]{background:#e4f3e9;border-color:#40825d;color:#165639}
+.s-handset [data-audio-state]{position:relative}
+.s-handset [data-audio-state=playing]{background:#e2f3e8;border-radius:12px}
+.s-handset [data-audio-state]:not([data-audio-state=idle]):before{content:"";position:absolute;top:20%;bottom:20%;left:0;width:3px;border-radius:4px;background:#77aa8c}
+.s-handset [data-audio-state=playing]:before{background:#196244}
+.s-handset [data-audio-state]:focus-visible{outline:2px solid #24704c;outline-offset:-2px}
+.s-handset [data-audio-state]:focus-visible:before{display:none}
+@media(max-width:680px){
+ .s-phone{display:inline-flex}
+ body.s-handset{--dock-space:calc(132px + env(safe-area-inset-bottom));--action:#196244;color:#183b30}
+ body.s-handset.study-active{padding-bottom:var(--dock-space)}
+ body.s-handset:has(#s-reveal:not([hidden])){padding-bottom:calc(var(--dock-space) + 54px)}
+ .s-handset button,.s-handset select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .s-handset #s-dock{bottom:0;width:100%;padding:0 12px max(9px,env(safe-area-inset-bottom));border:0;border-top:1px solid var(--study-line);border-radius:0;box-shadow:0 -5px 16px #163c2606}
+ .s-handset #s-dock #s-seek{height:19px;margin:0}
+ .s-handset #s-dock .s-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px 5px}
+ .s-handset #s-dock button{display:flex;min-height:44px;min-width:0;width:auto;padding:4px 0;font-size:14px;border:1px solid var(--study-line);color:var(--action);background:white}
+ .s-handset #s-dock :is(#s-zh,#s-help,#s-lookup,#s-up,#s-down),.s-handset #s-dock kbd{display:none}
+ .s-handset #s-dock #s-info{grid-area:1/1/2/6;padding-left:3px;line-height:17px;text-align:left;font-size:13px;white-space:normal}
+ .s-handset #s-dock.s-has-lines .s-row{column-gap:0}
+ .s-handset #s-dock.s-has-lines :is(#s-prev,#s-toggle,#s-replay,#s-next){margin-inline:2px}
+ .s-handset #s-dock.s-has-lines #s-info{grid-column:1/3;font-size:12px;text-align:center;white-space:pre-line;padding:0}
+ .s-handset #s-dock :is(#s-toggle,#s-replay,#s-prev,#s-next){font-size:15px}
+ .s-handset #s-dock.s-has-lines :is(#s-up,#s-down){display:flex;grid-row:1;border:0}
+ .s-handset #s-up{grid-column:3/5}
+ .s-handset #s-down{grid-column:5/7}
+ .s-handset :is(#s-up,#s-down):after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ .s-handset #s-up:after{transform:rotate(225deg) translate(-1px,-1px)}
+ .s-handset #s-dock #s-menu{grid-area:1/11/2/13;border:0}
+ .s-handset #s-dock #s-star{grid-area:1/6/2/8;font-size:23px;border:0}
+ .s-handset #s-dock #s-star[aria-pressed=true]{color:#af6210}
+ .s-handset #s-dock #s-done{grid-area:1/8/2/11;border:0;font-size:13px}
+ .s-handset #s-dock.s-has-lines #s-star{grid-column:7/9}
+ .s-handset #s-dock.s-has-lines #s-done{grid-column:9/11;font-size:clamp(12px,3.5vw,14px)}
+ .s-handset #s-dock #s-done[aria-pressed=true]{background:#edf6ee}
+ .s-handset #s-dock #s-prev{grid-area:2/1/3/4}
+ .s-handset #s-dock #s-toggle{grid-area:2/4/3/8;background:var(--action);color:#fff;border:0}
+ .s-handset #s-dock #s-replay{grid-area:2/8/3/10;background:#edf5ef;border:0}
+ .s-handset #s-dock #s-next{grid-area:2/10/3/13}
+ .s-handset #s-dock :is(.s-prev-label,.s-next-label){font-size:14px}
+ .s-handset #s-dock :is(.s-prev-label,.s-next-label):after{display:none}
+ .s-handset #s-dock.s-no-audio :is(#s-seek,#s-toggle,#s-replay){display:none}
+ .s-handset #s-dock.s-no-audio #s-prev{grid-column:1/7}
+ .s-handset #s-dock.s-no-audio #s-next{grid-column:7/13}
+ .s-handset #s-dock button:active:not(:disabled){filter:brightness(.92)}
+ .s-handset #s-reveal{bottom:var(--dock-space)}
+ .s-handset #s-toast{bottom:auto;top:calc(7px + env(safe-area-inset-top));pointer-events:none}
+ .s-handset #s-toast button{pointer-events:auto}
+ .s-handset #s-listen-card{padding-bottom:var(--dock-space)}
+}
 </style>
 </head>
 <body data-study-root="../">
@@ -701,6 +756,69 @@ window.Study = (() => {
     if(on)cfg.area?.scrollIntoView({block:'start'});
     update();
   }
+  const compact=matchMedia('(max-width:680px)');
+  const phaseText={idle:'待播放',playing:'播放中',paused:'已暂停',ended:'已播完',gap:'跟读中',muted:'静音动画'};
+  // Keep the keyboard outline on the same item as the reading indicator.
+  function highlight(el,phase){
+    if(!el)return;
+    const old=cfg.area.querySelector('[data-audio-state]');
+    if(old&&old!==el){
+      if(old===document.activeElement){
+        const target=el.matches('button')?el:el.parentElement.querySelector('button');
+        target?.focus({preventScroll:true});
+      }
+      delete old.dataset.audioState;
+    }
+    el.dataset.audioState=phase;
+  }
+  function pickList(title,labels,index,choose){
+    const list=group('s-pick');
+    const panel=show(title);
+    labels.forEach((label,i)=>{
+      const b=action(label,()=>choose(i));
+      if(i===index)b.setAttribute('aria-current','true');
+      list.append(b);
+    });
+    panel.append(list);
+    const selected=list.children[index];
+    if(selected){
+      selected.focus({preventScroll:true});
+      dialog.scrollTop+=selected.getBoundingClientRect().top-dialog.getBoundingClientRect().top-dialog.clientHeight/2;
+    }
+  }
+  function updateHandset(disabled,m){
+    const {unit,phase,lines,position}=cfg.handset();
+    const small=compact.matches;
+    dock.classList.toggle('s-no-audio',disabled);
+    dock.classList.toggle('s-has-lines',!!lines);
+    if(lines){
+      $('up').disabled=!lines[0];$('down').disabled=!lines[1];
+    }
+    for(const [id,d] of [['prev',-1],['next',1]]){
+      const label=(d<0?'上一':'下一')+(small?unit:'个');
+      $(id).firstChild.textContent=label;
+      $(id).setAttribute('aria-label',label);
+      if(small&&cfg.inMovie?.())$(id).disabled=!cfg.canStep(d);
+      $(id).title=small?label:label+' ('+$(id).querySelector('kbd').textContent+')';
+    }
+    $('done').firstChild.textContent=small?(m.done?'已复习':'标记复习'):'✓';
+    $('done').setAttribute('aria-label',m.done?'撤销已复习':'标记已复习');
+    $('star').setAttribute('aria-label',m.star?'取消收藏':'收藏');
+    if(!small)return;
+    let pos=position;
+    if(!lines&&!cfg.inMovie?.()){
+      if(round)pos=roundName+' '+(round.index+1)+'/'+round.items.length;
+      else if(order)pos='随机 '+(order.at+1)+'/'+order.list.length;
+    }
+    const status=disabled?'':phaseText[phase];
+    $('info').textContent=[pos,status].filter(Boolean).join(lines?'\n':' · ');
+    if(phase==='paused')$('toggle').firstChild.textContent='继续';
+    else if(phase==='muted')$('toggle').firstChild.textContent='暂停动画';
+  }
+  function navigateDock(d){
+    if(compact.matches&&cfg.inMovie?.())cfg.movieStep(d);
+    else move(d);
+  }
   function update(){
     if(!dock)return;
     const item=active();
@@ -736,6 +854,7 @@ window.Study = (() => {
     for(const [id,delta] of [['prev',-1],['next',1]]){
       $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
     }
+    if(cfg.handset)updateHandset(disabled,m);
   }
   function goRound(next){
     if(!next.items[next.index])return;
@@ -1064,7 +1183,7 @@ window.Study = (() => {
       if(down){
         const dx=e.clientX-down[0],dy=e.clientY-down[1];
         if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)){
-          suppressUntil=performance.now()+350;move(dx<0?1:-1);
+          suppressUntil=performance.now()+350;navigateDock(dx<0?1:-1);
         }
       }
       clear();
@@ -1112,10 +1231,10 @@ window.Study = (() => {
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
-    add('prev','上一个',cfg.root?'⌘←':'←',()=>move(-1),'上一个');
+    add('prev','上一个',cfg.root?'⌘←':'←',()=>navigateDock(-1),'上一个');
     add('toggle','播放','Space',cfg.toggle,'播放或暂停','s-primary');
     add('replay','重听','R',cfg.replay,'重听当前内容');
-    add('next','下一个',cfg.root?'⌘→':'→',()=>move(1),'下一个');
+    add('next','下一个',cfg.root?'⌘→':'→',()=>navigateDock(1),'下一个');
     const info=node('span','');info.id='s-info';row.append(info);
     add('zh','中文','C',toggleZh,'切换中文，按住临时查看','study-hold');
     add('star','☆','F',()=>mark('star'),'收藏','s-icon');
@@ -1123,6 +1242,18 @@ window.Study = (() => {
     add('lookup','查词','/',()=>lookup(active().word),'跨课查词');
     add('help','?','?',help,'快捷键说明','s-icon');
     add('menu','更多','M',settings,'更多练习设置');
+    if(cfg.handset){
+      document.body.classList.add('s-handset');
+      compact.addEventListener('change',update);
+      for(const [id,d,title] of [['up',-1,'上一句'],['down',1,'下一句']]){
+        const b=btn('',()=>cfg.line(d));b.id='s-'+id;
+        b.setAttribute('aria-label',title);b.title=title;row.append(b);
+      }
+      // Releasing a long press must not tap the backdrop that just opened.
+      cfg.area.addEventListener('touchend',e=>{
+        if(e.cancelable&&dialog.open&&e.target.closest('[data-study-term]'))e.preventDefault();
+      },{passive:false});
+    }
     dock.append(seek,row);
     const revealBox=group('study-ui',btn('揭晓答案',toggleReveal));revealBox.id='s-reveal';revealBox.hidden=true;
     const listenCard=group('study-ui');
@@ -1175,16 +1306,17 @@ window.Study = (() => {
   // A selection is either a whole English clip or a time range within one.
   function player(audio,{load,paint,ended,error}){
     const repeat=cycle();
+    let phase='idle';
     let token=0, frame, selected=0, from=0, to=Infinity, pending=false, resumable=false;
     const busy=()=>pending||repeat.waiting()||!audio.paused;
     function stop(){
-      token++;pending=false;resumable=false;audio.onended=null;
+      phase='idle';token++;pending=false;resumable=false;audio.onended=null;
       cancelAnimationFrame(frame);repeat.clear();audio.pause();paint(selected,false);update();
     }
     function pause(){
       if(!busy())return;
       const canResume=!audio.paused&&!audio.ended;
-      stop();resumable=canResume;
+      stop();resumable=canResume;phase='paused';update();
     }
     function fail(id){
       if(id!==token)return;
@@ -1192,12 +1324,13 @@ window.Study = (() => {
     }
     async function run(id){
       if(id!==token)return;
-      pending=true;paint(selected,true);speed(audio);update();
+      phase='playing';pending=true;paint(selected,true);speed(audio);update();
       const end=()=>{
         if(id!==token||!audio.onended)return;
         cancelAnimationFrame(frame);audio.onended=null;audio.pause();pending=false;
         paint(selected,false);
-        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>ended?.(selected));
+        phase='gap';
+        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>{phase='ended';ended?.(selected)});
       };
       const tick=()=>{
         if(id!==token)return;
@@ -1212,7 +1345,7 @@ window.Study = (() => {
       }catch{fail(id)}
     }
     async function play(index=selected){
-      stop();selected=index;pending=true;
+      stop();selected=index;phase='playing';pending=true;
       const id=token;
       paint(selected,true);update();
       try{
@@ -1237,14 +1370,20 @@ window.Study = (() => {
       const resume=!audio.paused;
       stop();from=0;to=Infinity;audio.currentTime=t;
       paint(selected,false,t);
-      if(resume)run(token);else resumable=true;
+      if(resume)run(token);else{resumable=true;phase='paused';update()}
     }
-    return {stop,pause,play,toggle,select,seek,busy,current:()=>selected,
+    return {stop,pause,play,toggle,select,seek,busy,phase:()=>phase,current:()=>selected,
       detail:()=>repeat.waiting()?'跟读中':''};
   }
   function visible(el,margin=12){
     if(!el||!el.isConnected||document.body.classList.contains('study-listen'))return;
     const rect=el.getBoundingClientRect();
+    if(cfg.handset&&compact.matches){
+      const bottom=($('reveal').hidden?dock:$('reveal')).getBoundingClientRect().top-10;
+      if(rect.top<margin)window.scrollBy(0,rect.top-margin);
+      else if(rect.bottom>bottom)window.scrollBy(0,Math.min(rect.top-margin,rect.bottom-bottom));
+      return;
+    }
     if(rect.top<margin||rect.bottom>innerHeight-105)el.scrollIntoView({block:'center',behavior:'instant'});
   }
   function migrate(list){
@@ -1255,7 +1394,7 @@ window.Study = (() => {
   function route(){
     order=null;round=null;
   }
-  return {init,player,cycle,move,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
     base,refreshMode,testing:()=>mode!=='both'};
 })();
 

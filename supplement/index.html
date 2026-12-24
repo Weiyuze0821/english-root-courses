@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>增补词课 · 词根词缀</title><link rel="stylesheet" href="../style.css"></head>
-<body data-study-root="../"><main>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>增补词课 · 词根词缀</title><link rel="stylesheet" href="../style.css"></head>
+<body data-study-root="../"><main id="supplement">
 <nav><a class="brand" href="../">学习总览</a><a href="../roots.html">情景动画 →</a></nav>
 <header class="hero"><div><div class="eyebrow">Word families</div><h1>增补词课</h1><p>256 个主词条，按主题看拆解、听例句，再练一个词族变化。</p></div></header>
-<div class="bar controls"><select id="root" aria-label="选主题"></select><div class="line"><button id="s-mask" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看">遮住中文</button><button id="prev" data-keycap="←">上一个</button><button id="next" data-keycap="→">下一个</button></div></div>
+<div class="bar controls"><a class="s-phone" href="../roots.html">‹ 词根</a><select id="root" aria-label="选主题"></select><button class="s-phone" id="pick-word" aria-haspopup="dialog">选词</button><div class="line"><button id="s-mask" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看">遮住中文</button><button id="prev" data-keycap="←">上一个</button><button id="next" data-keycap="→">下一个</button></div></div>
 <div class="board">
 <aside class="panel"><div class="bar" style="margin-bottom:12px"><b>本组单词</b><small id="position"></small></div><div class="chips" id="words"></div></aside>
 <article class="panel" id="detail"><p class="sub" role="status">正在载入…</p></article>
@@ -171,6 +171,69 @@ window.Study = (() => {
     if(on)cfg.area?.scrollIntoView({block:'start'});
     update();
   }
+  const compact=matchMedia('(max-width:680px)');
+  const phaseText={idle:'待播放',playing:'播放中',paused:'已暂停',ended:'已播完',gap:'跟读中',muted:'静音动画'};
+  // Keep the keyboard outline on the same item as the reading indicator.
+  function highlight(el,phase){
+    if(!el)return;
+    const old=cfg.area.querySelector('[data-audio-state]');
+    if(old&&old!==el){
+      if(old===document.activeElement){
+        const target=el.matches('button')?el:el.parentElement.querySelector('button');
+        target?.focus({preventScroll:true});
+      }
+      delete old.dataset.audioState;
+    }
+    el.dataset.audioState=phase;
+  }
+  function pickList(title,labels,index,choose){
+    const list=group('s-pick');
+    const panel=show(title);
+    labels.forEach((label,i)=>{
+      const b=action(label,()=>choose(i));
+      if(i===index)b.setAttribute('aria-current','true');
+      list.append(b);
+    });
+    panel.append(list);
+    const selected=list.children[index];
+    if(selected){
+      selected.focus({preventScroll:true});
+      dialog.scrollTop+=selected.getBoundingClientRect().top-dialog.getBoundingClientRect().top-dialog.clientHeight/2;
+    }
+  }
+  function updateHandset(disabled,m){
+    const {unit,phase,lines,position}=cfg.handset();
+    const small=compact.matches;
+    dock.classList.toggle('s-no-audio',disabled);
+    dock.classList.toggle('s-has-lines',!!lines);
+    if(lines){
+      $('up').disabled=!lines[0];$('down').disabled=!lines[1];
+    }
+    for(const [id,d] of [['prev',-1],['next',1]]){
+      const label=(d<0?'上一':'下一')+(small?unit:'个');
+      $(id).firstChild.textContent=label;
+      $(id).setAttribute('aria-label',label);
+      if(small&&cfg.inMovie?.())$(id).disabled=!cfg.canStep(d);
+      $(id).title=small?label:label+' ('+$(id).querySelector('kbd').textContent+')';
+    }
+    $('done').firstChild.textContent=small?(m.done?'已复习':'标记复习'):'✓';
+    $('done').setAttribute('aria-label',m.done?'撤销已复习':'标记已复习');
+    $('star').setAttribute('aria-label',m.star?'取消收藏':'收藏');
+    if(!small)return;
+    let pos=position;
+    if(!lines&&!cfg.inMovie?.()){
+      if(round)pos=roundName+' '+(round.index+1)+'/'+round.items.length;
+      else if(order)pos='随机 '+(order.at+1)+'/'+order.list.length;
+    }
+    const status=disabled?'':phaseText[phase];
+    $('info').textContent=[pos,status].filter(Boolean).join(lines?'\n':' · ');
+    if(phase==='paused')$('toggle').firstChild.textContent='继续';
+    else if(phase==='muted')$('toggle').firstChild.textContent='暂停动画';
+  }
+  function navigateDock(d){
+    if(compact.matches&&cfg.inMovie?.())cfg.movieStep(d);
+    else move(d);
+  }
   function update(){
     if(!dock)return;
     const item=active();
@@ -206,6 +269,7 @@ window.Study = (() => {
     for(const [id,delta] of [['prev',-1],['next',1]]){
       $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
     }
+    if(cfg.handset)updateHandset(disabled,m);
   }
   function goRound(next){
     if(!next.items[next.index])return;
@@ -534,7 +598,7 @@ window.Study = (() => {
       if(down){
         const dx=e.clientX-down[0],dy=e.clientY-down[1];
         if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)){
-          suppressUntil=performance.now()+350;move(dx<0?1:-1);
+          suppressUntil=performance.now()+350;navigateDock(dx<0?1:-1);
         }
       }
       clear();
@@ -582,10 +646,10 @@ window.Study = (() => {
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
-    add('prev','上一个',cfg.root?'⌘←':'←',()=>move(-1),'上一个');
+    add('prev','上一个',cfg.root?'⌘←':'←',()=>navigateDock(-1),'上一个');
     add('toggle','播放','Space',cfg.toggle,'播放或暂停','s-primary');
     add('replay','重听','R',cfg.replay,'重听当前内容');
-    add('next','下一个',cfg.root?'⌘→':'→',()=>move(1),'下一个');
+    add('next','下一个',cfg.root?'⌘→':'→',()=>navigateDock(1),'下一个');
     const info=node('span','');info.id='s-info';row.append(info);
     add('zh','中文','C',toggleZh,'切换中文，按住临时查看','study-hold');
     add('star','☆','F',()=>mark('star'),'收藏','s-icon');
@@ -593,6 +657,18 @@ window.Study = (() => {
     add('lookup','查词','/',()=>lookup(active().word),'跨课查词');
     add('help','?','?',help,'快捷键说明','s-icon');
     add('menu','更多','M',settings,'更多练习设置');
+    if(cfg.handset){
+      document.body.classList.add('s-handset');
+      compact.addEventListener('change',update);
+      for(const [id,d,title] of [['up',-1,'上一句'],['down',1,'下一句']]){
+        const b=btn('',()=>cfg.line(d));b.id='s-'+id;
+        b.setAttribute('aria-label',title);b.title=title;row.append(b);
+      }
+      // Releasing a long press must not tap the backdrop that just opened.
+      cfg.area.addEventListener('touchend',e=>{
+        if(e.cancelable&&dialog.open&&e.target.closest('[data-study-term]'))e.preventDefault();
+      },{passive:false});
+    }
     dock.append(seek,row);
     const revealBox=group('study-ui',btn('揭晓答案',toggleReveal));revealBox.id='s-reveal';revealBox.hidden=true;
     const listenCard=group('study-ui');
@@ -645,16 +721,17 @@ window.Study = (() => {
   // A selection is either a whole English clip or a time range within one.
   function player(audio,{load,paint,ended,error}){
     const repeat=cycle();
+    let phase='idle';
     let token=0, frame, selected=0, from=0, to=Infinity, pending=false, resumable=false;
     const busy=()=>pending||repeat.waiting()||!audio.paused;
     function stop(){
-      token++;pending=false;resumable=false;audio.onended=null;
+      phase='idle';token++;pending=false;resumable=false;audio.onended=null;
       cancelAnimationFrame(frame);repeat.clear();audio.pause();paint(selected,false);update();
     }
     function pause(){
       if(!busy())return;
       const canResume=!audio.paused&&!audio.ended;
-      stop();resumable=canResume;
+      stop();resumable=canResume;phase='paused';update();
     }
     function fail(id){
       if(id!==token)return;
@@ -662,12 +739,13 @@ window.Study = (() => {
     }
     async function run(id){
       if(id!==token)return;
-      pending=true;paint(selected,true);speed(audio);update();
+      phase='playing';pending=true;paint(selected,true);speed(audio);update();
       const end=()=>{
         if(id!==token||!audio.onended)return;
         cancelAnimationFrame(frame);audio.onended=null;audio.pause();pending=false;
         paint(selected,false);
-        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>ended?.(selected));
+        phase='gap';
+        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>{phase='ended';ended?.(selected)});
       };
       const tick=()=>{
         if(id!==token)return;
@@ -682,7 +760,7 @@ window.Study = (() => {
       }catch{fail(id)}
     }
     async function play(index=selected){
-      stop();selected=index;pending=true;
+      stop();selected=index;phase='playing';pending=true;
       const id=token;
       paint(selected,true);update();
       try{
@@ -707,14 +785,20 @@ window.Study = (() => {
       const resume=!audio.paused;
       stop();from=0;to=Infinity;audio.currentTime=t;
       paint(selected,false,t);
-      if(resume)run(token);else resumable=true;
+      if(resume)run(token);else{resumable=true;phase='paused';update()}
     }
-    return {stop,pause,play,toggle,select,seek,busy,current:()=>selected,
+    return {stop,pause,play,toggle,select,seek,busy,phase:()=>phase,current:()=>selected,
       detail:()=>repeat.waiting()?'跟读中':''};
   }
   function visible(el,margin=12){
     if(!el||!el.isConnected||document.body.classList.contains('study-listen'))return;
     const rect=el.getBoundingClientRect();
+    if(cfg.handset&&compact.matches){
+      const bottom=($('reveal').hidden?dock:$('reveal')).getBoundingClientRect().top-10;
+      if(rect.top<margin)window.scrollBy(0,rect.top-margin);
+      else if(rect.bottom>bottom)window.scrollBy(0,Math.min(rect.top-margin,rect.bottom-bottom));
+      return;
+    }
     if(rect.top<margin||rect.bottom>innerHeight-105)el.scrollIntoView({block:'center',behavior:'instant'});
   }
   function migrate(list){
@@ -725,7 +809,7 @@ window.Study = (() => {
   function route(){
     order=null;round=null;
   }
-  return {init,player,cycle,move,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
     base,refreshMode,testing:()=>mode!=='both'};
 })();
 
@@ -741,6 +825,9 @@ if(!url.search&&last.url){
 }
 const first=url.searchParams.get('root');
 root.value=menu.some(x=>x[0]===first)?first:'dict';
+$('pick-word').onclick=()=>{
+ if(words.length)Study.pickList('本组单词',words.map(w=>w.word),i,n=>{Study.route();show(n,false,true)});
+};
 let words=[],i=0,ticket=0,segments=[],selected=0,reading=0;
 function item(){
  const w=words[i];
@@ -752,7 +839,7 @@ function highlight(index,follow=false){
  reading=index;
  const target=segments[index]?.button;
  document.querySelectorAll('#detail .s-selected').forEach(b=>b.classList.remove('s-selected'));
- if(target){target.classList.add('s-selected');if(follow)Study.visible(target)}
+ if(target){target.classList.add('s-selected');if(follow)Study.visible(target,12)}
 }
 const reader=Study.player(player,{
  load:n=>segments[n],
@@ -774,7 +861,10 @@ const reader=Study.player(player,{
 });
 function start(index,full=false){
  if(!segments[index])return;
- if(full&&reader.busy()&&segments[selected].family===segments[index].family){reader.stop();return}
+ if(full&&reader.busy()&&segments[selected].family===segments[index].family){
+   if(Study.compact.matches)reader.pause();else reader.stop();
+   return;
+ }
  selected=index;reading=index;
  history.replaceState(null,'','../'+item().url);Study.remember();
  reader.play(index);
@@ -786,7 +876,7 @@ function section(w,family,container){
  const label=family?'▶ 听词族':'▶ 听例句';
  const b=el('button',label,'primary speak');b.dataset.label=label;
  const index=segments.length;
- b.onclick=()=>start(index,true);
+ b.onclick=()=>{if(segments[selected].family===family&&reader.phase()==='paused')reader.toggle();else start(index,true)};
  line.append(name,b);container.append(line);
  segments.push({data,family,button:name,heading:b,start:0,full:true});
  return {name,b,index,data};
@@ -802,7 +892,7 @@ function examples(w,family,part,parent){
    const button=el('button','','example');button.lang='en';
    const n=segments.filter(x=>!x.full).length+1;
    button.append(el('span',String(n),'s-number'),el('span',line));
-   button.title='只听这一句（'+n+'）';button.onclick=()=>start(index);
+   button.title='只听这一句（'+n+'）';button.onclick=()=>{if(selected===index)reader.toggle();else start(index)};
    story.append(button);
    segments.push({family,data:part.data,button,heading:part.b,start:times?.[j]||0,end:aligned?times[j+1]:undefined});
  });
@@ -837,7 +927,8 @@ function show(n,family=false,autoplay=false){
  selected=reading=family?other.index:0;reader.select(selected);
  history.replaceState(null,'','../'+item().url);
  Study.reset();
- if(family)second.scrollIntoView({block:'center'});
+ if(!family&&Study.compact.matches)scrollTo(0,0);
+ else if(family)second.scrollIntoView({block:'center'});
  else if(a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start'});
  if(autoplay&&Study.prefs.auto)start(selected);
 }
@@ -868,6 +959,15 @@ setZh(zh,true);
 $('s-mask').onclick=()=>{setZh(!zh);Study.refreshMode();Study.update()};
 Study.init({
  audio:player,area:$('detail'),item,move,
+ handset(){
+   const part=segments[reading],phase=reader.phase();
+   if(part){
+     Study.highlight(part.button,phase);
+     if(phase==='paused')part.heading.textContent='继续';
+     if(phase==='playing')part.heading.textContent=Study.compact.matches?'暂停':'■ 停止';
+   }
+   return {unit:'词',phase,position:i+1+'/'+words.length,lines:[reading>0,reading+1<segments.length]};
+ },
  pool:()=>({index:i,size:words.length}),jump:n=>show(n,false,true),
  zh:()=>zh,setZh,toggle:reader.toggle,stop:reader.stop,pause:reader.pause,busy:reader.busy,seek:reader.seek,
  replay:()=>start(reading),stage:()=>start(0),

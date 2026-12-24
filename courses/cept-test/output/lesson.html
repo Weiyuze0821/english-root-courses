@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light">
   <title>词根情景学习 · cept / test</title>
@@ -348,6 +348,125 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 }
 @media(prefers-reduced-motion:no-preference){dialog.study-ui[open]{animation:study-in .13s ease-out}@keyframes study-in{from{opacity:.5;transform:translateY(6px)}}}
 
+/* Mobile playback for roots, examples and illustrated cards. */
+#s-up,#s-down,.s-phone{display:none}
+.s-pick{display:grid;gap:6px}
+.s-pick button{min-height:46px;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+.s-pick button[aria-current]{background:#e4f3e9;border-color:#40825d;color:#165639}
+.s-handset [data-audio-state]{position:relative}
+.s-handset [data-audio-state=playing]{background:#e2f3e8;border-radius:12px}
+.s-handset [data-audio-state]:not([data-audio-state=idle]):before{content:"";position:absolute;top:20%;bottom:20%;left:0;width:3px;border-radius:4px;background:#77aa8c}
+.s-handset [data-audio-state=playing]:before{background:#196244}
+.s-handset [data-audio-state]:focus-visible{outline:2px solid #24704c;outline-offset:-2px}
+.s-handset [data-audio-state]:focus-visible:before{display:none}
+@media(max-width:680px){
+ .s-phone{display:inline-flex}
+ body.s-handset{--dock-space:calc(132px + env(safe-area-inset-bottom));--action:#196244;color:#183b30}
+ body.s-handset.study-active{padding-bottom:var(--dock-space)}
+ body.s-handset:has(#s-reveal:not([hidden])){padding-bottom:calc(var(--dock-space) + 54px)}
+ .s-handset button,.s-handset select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .s-handset #s-dock{bottom:0;width:100%;padding:0 12px max(9px,env(safe-area-inset-bottom));border:0;border-top:1px solid var(--study-line);border-radius:0;box-shadow:0 -5px 16px #163c2606}
+ .s-handset #s-dock #s-seek{height:19px;margin:0}
+ .s-handset #s-dock .s-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px 5px}
+ .s-handset #s-dock button{display:flex;min-height:44px;min-width:0;width:auto;padding:4px 0;font-size:14px;border:1px solid var(--study-line);color:var(--action);background:white}
+ .s-handset #s-dock :is(#s-zh,#s-help,#s-lookup,#s-up,#s-down),.s-handset #s-dock kbd{display:none}
+ .s-handset #s-dock #s-info{grid-area:1/1/2/6;padding-left:3px;line-height:17px;text-align:left;font-size:13px;white-space:normal}
+ .s-handset #s-dock.s-has-lines .s-row{column-gap:0}
+ .s-handset #s-dock.s-has-lines :is(#s-prev,#s-toggle,#s-replay,#s-next){margin-inline:2px}
+ .s-handset #s-dock.s-has-lines #s-info{grid-column:1/3;font-size:12px;text-align:center;white-space:pre-line;padding:0}
+ .s-handset #s-dock :is(#s-toggle,#s-replay,#s-prev,#s-next){font-size:15px}
+ .s-handset #s-dock.s-has-lines :is(#s-up,#s-down){display:flex;grid-row:1;border:0}
+ .s-handset #s-up{grid-column:3/5}
+ .s-handset #s-down{grid-column:5/7}
+ .s-handset :is(#s-up,#s-down):after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ .s-handset #s-up:after{transform:rotate(225deg) translate(-1px,-1px)}
+ .s-handset #s-dock #s-menu{grid-area:1/11/2/13;border:0}
+ .s-handset #s-dock #s-star{grid-area:1/6/2/8;font-size:23px;border:0}
+ .s-handset #s-dock #s-star[aria-pressed=true]{color:#af6210}
+ .s-handset #s-dock #s-done{grid-area:1/8/2/11;border:0;font-size:13px}
+ .s-handset #s-dock.s-has-lines #s-star{grid-column:7/9}
+ .s-handset #s-dock.s-has-lines #s-done{grid-column:9/11;font-size:clamp(12px,3.5vw,14px)}
+ .s-handset #s-dock #s-done[aria-pressed=true]{background:#edf6ee}
+ .s-handset #s-dock #s-prev{grid-area:2/1/3/4}
+ .s-handset #s-dock #s-toggle{grid-area:2/4/3/8;background:var(--action);color:#fff;border:0}
+ .s-handset #s-dock #s-replay{grid-area:2/8/3/10;background:#edf5ef;border:0}
+ .s-handset #s-dock #s-next{grid-area:2/10/3/13}
+ .s-handset #s-dock :is(.s-prev-label,.s-next-label){font-size:14px}
+ .s-handset #s-dock :is(.s-prev-label,.s-next-label):after{display:none}
+ .s-handset #s-dock.s-no-audio :is(#s-seek,#s-toggle,#s-replay){display:none}
+ .s-handset #s-dock.s-no-audio #s-prev{grid-column:1/7}
+ .s-handset #s-dock.s-no-audio #s-next{grid-column:7/13}
+ .s-handset #s-dock button:active:not(:disabled){filter:brightness(.92)}
+ .s-handset #s-reveal{bottom:var(--dock-space)}
+ .s-handset #s-toast{bottom:auto;top:calc(7px + env(safe-area-inset-top));pointer-events:none}
+ .s-handset #s-toast button{pointer-events:auto}
+ .s-handset #s-listen-card{padding-bottom:var(--dock-space)}
+}
+
+    .transcript button[aria-current=true]:not([data-audio-state=playing]){background:transparent;border-color:transparent}
+    .transcript button[data-audio-state=playing]{background:#e2f3e8;border-color:transparent}
+    @media(max-width:680px){
+      body.s-handset{background:white}
+      #local-root-course{padding:0 16px 16px;max-width:100%;margin:0}
+      #local-root-course :is(.header,.sidebar,.footer-note,.word-arrows,.progress,#stage-nav,#play,#replay,#film-seek){display:none}
+      #local-root-course .layout{display:block}
+      #local-root-course .main{display:block;min-width:0}
+      #phone-nav{display:flex;align-items:center;gap:6px;margin:0 -16px;padding:5px 12px;border-bottom:1px solid var(--line);background:#fff}
+      #phone-nav a{font-size:14px;min-height:44px;display:flex;align-items:center;color:#196244;white-space:nowrap;text-decoration:none}
+      #phone-nav select{font-size:15px;background-color:white;border:0;min-height:44px;min-width:0;padding:6px 2px;color:#183b30;font-weight:600}
+      #phone-root{flex:1;width:0;text-align:center;text-align-last:center}
+      #phone-stage{width:98px}
+      #local-root-course .panel{padding:14px 0 4px;border:0;box-shadow:none;border-radius:0}
+      #local-root-course .panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+      #local-root-course .panel-top>div:first-child{display:block;min-width:0}
+      #local-root-course .eyebrow{font-size:12px;line-height:1.4;margin:0 0 5px}
+      #local-root-course #stage-title{font-size:clamp(27px,8.3vw,36px);line-height:1.15;overflow-wrap:anywhere}
+      #stage-title .us-ipa{display:block;margin:5px 0 0;font-size:16px;line-height:1.3}
+      #local-root-course #stage-subtitle{margin-top:6px;font-size:16px;line-height:1.45}
+      #phone-words{color:#196244;border-color:var(--line);min-height:44px;font-size:14px;flex-shrink:0;padding:4px 10px}
+      #local-root-course .controls{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0 0;align-items:center}
+      #local-root-course .controls :is(#watch,#sound){min-height:44px}
+      #local-root-course .controls #watch,#local-root-course.is-movie #sound{width:100%}
+      #local-root-course #sound{padding-inline:12px}
+      #local-root-course #sound:not([hidden])~.badge{display:none}
+      #local-root-course .translation-control{margin-left:auto;min-height:44px}
+      #local-root-course .content{margin-top:5px}
+      #local-root-course .scene-wrap canvas{width:100%;height:auto;max-height:clamp(96px,calc(100dvh - 450px),42dvh);object-fit:contain}
+      #local-root-course.is-movie .scene-wrap canvas{max-height:40dvh}
+      #local-root-course #live-caption{min-height:0;padding:10px 12px;font-size:17px;line-height:1.4;text-wrap:pretty}
+      #local-root-course #live-caption .chinese{font-size:14px;margin-top:3px}
+      #local-root-course .fold-lines{border:0;min-height:44px;padding:5px 0;font-size:14px;color:#196244}
+      #local-root-course .transcript.folded{display:none}
+      #local-root-course .transcript button{min-height:52px;padding:10px 11px;gap:8px;font-size:17px;border-radius:12px}
+      #local-root-course .transcript .spoken{overflow-wrap:anywhere}
+      #local-root-course .transcript .line-no{min-width:11px}
+      #local-root-course .transcript button[data-audio-state=playing] .line-no{font-size:0}
+      #local-root-course .transcript button[data-audio-state=playing] .line-no:after{content:"Ⅱ";font:700 14px system-ui;color:#196244}
+      #local-root-course .transcript button[data-audio-state=paused] .line-no{font-size:0}
+      #local-root-course .transcript button[data-audio-state=paused] .line-no:after{content:"▶";font:12px system-ui;color:#196244}
+      #local-root-course .step-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+      .step-hint{display:none}
+      #local-root-course .step-controls button,#local-root-course #chapters button{min-height:44px}
+      #local-root-course.is-movie #stage-title{font-size:23px}
+      #local-root-course.is-movie .panel-top{margin-bottom:8px}
+      #local-root-course.is-movie #movie-tools{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      #local-root-course.is-movie #movie-tools>*{min-height:44px;font-size:14px;min-width:0;width:100%}
+      #local-root-course.is-movie #film-bar{margin:4px 0 0;justify-content:center}
+      #local-root-course .parts{gap:6px;flex-wrap:wrap}
+      #local-root-course .part{min-width:min(135px,100%);padding:12px;overflow-wrap:anywhere}
+      #local-root-course .story-english,#local-root-course .family-example{font-size:19px}
+      #local-root-course .part-text,#local-root-course .family-title{overflow-wrap:anywhere}
+      #local-root-course .review button{min-height:36px}
+      .study-focus #phone-nav{display:none}
+    }
+    @media(max-width:680px) and (max-height:640px){
+      #local-root-course .panel{padding-top:8px}
+      #local-root-course .eyebrow{display:none}
+      #local-root-course #stage-title{font-size:25px}
+      #local-root-course.is-movie .panel{padding-top:5px}
+      #local-root-course.is-movie #stage-title{font-size:20px}
+      #local-root-course #live-caption{font-size:15px;padding:7px 10px}
+    }
   </style>
 </head>
 <body data-study-root="../../../">
@@ -1121,9 +1240,14 @@ window.rootSceneRenderer.getAudio=id=>audioData[id]||'';
         <p class="save-note">学习位置会自动保留。<br>点单词可直接进入情景。</p>
       </aside>
       <main class="main">
+        <nav class="s-phone" id="phone-nav" aria-label="课程导航">
+          <a id="phone-catalog">‹ 目录</a>
+          <select id="phone-root" aria-label="选择词根"></select>
+          <select id="phone-stage" aria-label="选择阶段"></select>
+        </nav>
         <nav class="stage-nav" id="stage-nav" aria-label="学习阶段"></nav>
         <article class="panel">
-          <header class="panel-top"><div><p class="eyebrow" id="eyebrow"></p><h1 id="stage-title"></h1><p class="word-meaning" id="stage-subtitle"></p></div><div class="word-arrows"><button id="previous-word" data-keycap="⌘←" type="button" aria-label="上一个单词" aria-keyshortcuts="Meta+ArrowLeft Meta+A" title="上一个单词（⌘← / ⌘A）">上一词</button><button id="next-word" data-keycap="⌘→" type="button" aria-label="下一个单词" aria-keyshortcuts="Meta+ArrowRight Meta+D" title="下一个单词（⌘→ / ⌘D）">下一词</button></div></header>
+          <header class="panel-top"><div><p class="eyebrow" id="eyebrow"></p><h1 id="stage-title"></h1><p class="word-meaning" id="stage-subtitle"></p></div><button class="s-phone" id="phone-words" type="button" aria-haspopup="dialog">选词</button><div class="word-arrows"><button id="previous-word" data-keycap="⌘←" type="button" aria-label="上一个单词" aria-keyshortcuts="Meta+ArrowLeft Meta+A" title="上一个单词（⌘← / ⌘A）">上一词</button><button id="next-word" data-keycap="⌘→" type="button" aria-label="下一个单词" aria-keyshortcuts="Meta+ArrowRight Meta+D" title="下一个单词（⌘→ / ⌘D）">下一词</button></div></header>
           <div class="controls">
             <button id="sound" type="button" class="primary" hidden>开启声音并重播</button>
             <button id="watch" type="button" class="primary" hidden>播放完整动画</button>
@@ -1316,6 +1440,69 @@ window.Study = (() => {
     if(on)cfg.area?.scrollIntoView({block:'start'});
     update();
   }
+  const compact=matchMedia('(max-width:680px)');
+  const phaseText={idle:'待播放',playing:'播放中',paused:'已暂停',ended:'已播完',gap:'跟读中',muted:'静音动画'};
+  // Keep the keyboard outline on the same item as the reading indicator.
+  function highlight(el,phase){
+    if(!el)return;
+    const old=cfg.area.querySelector('[data-audio-state]');
+    if(old&&old!==el){
+      if(old===document.activeElement){
+        const target=el.matches('button')?el:el.parentElement.querySelector('button');
+        target?.focus({preventScroll:true});
+      }
+      delete old.dataset.audioState;
+    }
+    el.dataset.audioState=phase;
+  }
+  function pickList(title,labels,index,choose){
+    const list=group('s-pick');
+    const panel=show(title);
+    labels.forEach((label,i)=>{
+      const b=action(label,()=>choose(i));
+      if(i===index)b.setAttribute('aria-current','true');
+      list.append(b);
+    });
+    panel.append(list);
+    const selected=list.children[index];
+    if(selected){
+      selected.focus({preventScroll:true});
+      dialog.scrollTop+=selected.getBoundingClientRect().top-dialog.getBoundingClientRect().top-dialog.clientHeight/2;
+    }
+  }
+  function updateHandset(disabled,m){
+    const {unit,phase,lines,position}=cfg.handset();
+    const small=compact.matches;
+    dock.classList.toggle('s-no-audio',disabled);
+    dock.classList.toggle('s-has-lines',!!lines);
+    if(lines){
+      $('up').disabled=!lines[0];$('down').disabled=!lines[1];
+    }
+    for(const [id,d] of [['prev',-1],['next',1]]){
+      const label=(d<0?'上一':'下一')+(small?unit:'个');
+      $(id).firstChild.textContent=label;
+      $(id).setAttribute('aria-label',label);
+      if(small&&cfg.inMovie?.())$(id).disabled=!cfg.canStep(d);
+      $(id).title=small?label:label+' ('+$(id).querySelector('kbd').textContent+')';
+    }
+    $('done').firstChild.textContent=small?(m.done?'已复习':'标记复习'):'✓';
+    $('done').setAttribute('aria-label',m.done?'撤销已复习':'标记已复习');
+    $('star').setAttribute('aria-label',m.star?'取消收藏':'收藏');
+    if(!small)return;
+    let pos=position;
+    if(!lines&&!cfg.inMovie?.()){
+      if(round)pos=roundName+' '+(round.index+1)+'/'+round.items.length;
+      else if(order)pos='随机 '+(order.at+1)+'/'+order.list.length;
+    }
+    const status=disabled?'':phaseText[phase];
+    $('info').textContent=[pos,status].filter(Boolean).join(lines?'\n':' · ');
+    if(phase==='paused')$('toggle').firstChild.textContent='继续';
+    else if(phase==='muted')$('toggle').firstChild.textContent='暂停动画';
+  }
+  function navigateDock(d){
+    if(compact.matches&&cfg.inMovie?.())cfg.movieStep(d);
+    else move(d);
+  }
   function update(){
     if(!dock)return;
     const item=active();
@@ -1351,6 +1538,7 @@ window.Study = (() => {
     for(const [id,delta] of [['prev',-1],['next',1]]){
       $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
     }
+    if(cfg.handset)updateHandset(disabled,m);
   }
   function goRound(next){
     if(!next.items[next.index])return;
@@ -1679,7 +1867,7 @@ window.Study = (() => {
       if(down){
         const dx=e.clientX-down[0],dy=e.clientY-down[1];
         if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)){
-          suppressUntil=performance.now()+350;move(dx<0?1:-1);
+          suppressUntil=performance.now()+350;navigateDock(dx<0?1:-1);
         }
       }
       clear();
@@ -1727,10 +1915,10 @@ window.Study = (() => {
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
-    add('prev','上一个',cfg.root?'⌘←':'←',()=>move(-1),'上一个');
+    add('prev','上一个',cfg.root?'⌘←':'←',()=>navigateDock(-1),'上一个');
     add('toggle','播放','Space',cfg.toggle,'播放或暂停','s-primary');
     add('replay','重听','R',cfg.replay,'重听当前内容');
-    add('next','下一个',cfg.root?'⌘→':'→',()=>move(1),'下一个');
+    add('next','下一个',cfg.root?'⌘→':'→',()=>navigateDock(1),'下一个');
     const info=node('span','');info.id='s-info';row.append(info);
     add('zh','中文','C',toggleZh,'切换中文，按住临时查看','study-hold');
     add('star','☆','F',()=>mark('star'),'收藏','s-icon');
@@ -1738,6 +1926,18 @@ window.Study = (() => {
     add('lookup','查词','/',()=>lookup(active().word),'跨课查词');
     add('help','?','?',help,'快捷键说明','s-icon');
     add('menu','更多','M',settings,'更多练习设置');
+    if(cfg.handset){
+      document.body.classList.add('s-handset');
+      compact.addEventListener('change',update);
+      for(const [id,d,title] of [['up',-1,'上一句'],['down',1,'下一句']]){
+        const b=btn('',()=>cfg.line(d));b.id='s-'+id;
+        b.setAttribute('aria-label',title);b.title=title;row.append(b);
+      }
+      // Releasing a long press must not tap the backdrop that just opened.
+      cfg.area.addEventListener('touchend',e=>{
+        if(e.cancelable&&dialog.open&&e.target.closest('[data-study-term]'))e.preventDefault();
+      },{passive:false});
+    }
     dock.append(seek,row);
     const revealBox=group('study-ui',btn('揭晓答案',toggleReveal));revealBox.id='s-reveal';revealBox.hidden=true;
     const listenCard=group('study-ui');
@@ -1790,16 +1990,17 @@ window.Study = (() => {
   // A selection is either a whole English clip or a time range within one.
   function player(audio,{load,paint,ended,error}){
     const repeat=cycle();
+    let phase='idle';
     let token=0, frame, selected=0, from=0, to=Infinity, pending=false, resumable=false;
     const busy=()=>pending||repeat.waiting()||!audio.paused;
     function stop(){
-      token++;pending=false;resumable=false;audio.onended=null;
+      phase='idle';token++;pending=false;resumable=false;audio.onended=null;
       cancelAnimationFrame(frame);repeat.clear();audio.pause();paint(selected,false);update();
     }
     function pause(){
       if(!busy())return;
       const canResume=!audio.paused&&!audio.ended;
-      stop();resumable=canResume;
+      stop();resumable=canResume;phase='paused';update();
     }
     function fail(id){
       if(id!==token)return;
@@ -1807,12 +2008,13 @@ window.Study = (() => {
     }
     async function run(id){
       if(id!==token)return;
-      pending=true;paint(selected,true);speed(audio);update();
+      phase='playing';pending=true;paint(selected,true);speed(audio);update();
       const end=()=>{
         if(id!==token||!audio.onended)return;
         cancelAnimationFrame(frame);audio.onended=null;audio.pause();pending=false;
         paint(selected,false);
-        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>ended?.(selected));
+        phase='gap';
+        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>{phase='ended';ended?.(selected)});
       };
       const tick=()=>{
         if(id!==token)return;
@@ -1827,7 +2029,7 @@ window.Study = (() => {
       }catch{fail(id)}
     }
     async function play(index=selected){
-      stop();selected=index;pending=true;
+      stop();selected=index;phase='playing';pending=true;
       const id=token;
       paint(selected,true);update();
       try{
@@ -1852,14 +2054,20 @@ window.Study = (() => {
       const resume=!audio.paused;
       stop();from=0;to=Infinity;audio.currentTime=t;
       paint(selected,false,t);
-      if(resume)run(token);else resumable=true;
+      if(resume)run(token);else{resumable=true;phase='paused';update()}
     }
-    return {stop,pause,play,toggle,select,seek,busy,current:()=>selected,
+    return {stop,pause,play,toggle,select,seek,busy,phase:()=>phase,current:()=>selected,
       detail:()=>repeat.waiting()?'跟读中':''};
   }
   function visible(el,margin=12){
     if(!el||!el.isConnected||document.body.classList.contains('study-listen'))return;
     const rect=el.getBoundingClientRect();
+    if(cfg.handset&&compact.matches){
+      const bottom=($('reveal').hidden?dock:$('reveal')).getBoundingClientRect().top-10;
+      if(rect.top<margin)window.scrollBy(0,rect.top-margin);
+      else if(rect.bottom>bottom)window.scrollBy(0,Math.min(rect.top-margin,rect.bottom-bottom));
+      return;
+    }
     if(rect.top<margin||rect.bottom>innerHeight-105)el.scrollIntoView({block:'center',behavior:'instant'});
   }
   function migrate(list){
@@ -1870,7 +2078,7 @@ window.Study = (() => {
   function route(){
     order=null;round=null;
   }
-  return {init,player,cycle,move,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
     base,refreshMode,testing:()=>mode!=='both'};
 })();
 
@@ -1902,7 +2110,8 @@ window.Study = (() => {
   const movieSubtitles=$('movie-subtitles');
   movieSubtitles.value=['both','en','off'].includes(saved.subtitles)?saved.subtitles:state.chinese?'both':'en';
   const rootFor=()=>course.roots.find(r=>r.id===course.words[state.index].root);
-  let wordReel=false;
+  let wordReel=false, muted=false, finished=false;
+  let showLines=true;
   const episode=()=>inMovie()&&!wordReel&&rootFor().episode;
   const rootWords=()=>course.words.map((w,index)=>({w,index})).filter(x=>x.w.root===rootFor().id);
   const stageName=()=>stages.find(x=>x[0]===state.stage)[1];
@@ -1932,7 +2141,7 @@ window.Study = (() => {
         const line=captions[i].querySelector('.spoken').cloneNode(true);
         line.querySelector('[data-chinese]').hidden=!state.chinese;
         $('live-caption').replaceChildren(line);
-        if(playing&&$('live-caption').getBoundingClientRect().bottom<0)Study.visible(captions[i]);
+        if(playing&&$('live-caption').getBoundingClientRect().bottom<0&&captions[i].getClientRects().length)Study.visible(captions[i]);
         Study.update();
       }
     }
@@ -1975,7 +2184,7 @@ window.Study = (() => {
     chapter=at;
     const {w,index}=chapters[at];
     state.index=index;
-    progress=0;
+    progress=0;finished=false;muted=false;
     wordTitle(w);appendIpa($('stage-title'),w);
     $('eyebrow').textContent=rootFor().id+'  /  完整动画  ·  '+(at+1)+' / '+chapters.length;
     $('stage-subtitle').textContent='';
@@ -2035,24 +2244,63 @@ window.Study = (() => {
       spoken.append(markedSentence(text,w));
       chinese(w.zh[i],spoken);
       button.append(node('span',String(i+1),'line-no'),spoken);
-      button.addEventListener('click',()=>playLine(i));
+      button.addEventListener('click',()=>{
+        if((segment?.i===i&&!segment.finished)||
+          (Study.compact.matches&&i===currentLine&&!finished&&!muted&&audio.currentTime>=w.lineStarts[i]))play();
+        else playLine(i);
+      });
       transcript.append(button);
       return button;
     });
-    content.append(transcript);
+    const fold=node('button','','s-phone fold-lines');
+    fold.type='button';transcript.id='sentence-list';
+    fold.setAttribute('aria-controls',transcript.id);
+    function foldLines(){
+      fold.textContent=(showLines?'收起例句':'展开例句')+' · '+captions.length;
+      fold.setAttribute('aria-expanded',showLines);
+      transcript.classList.toggle('folded',!showLines);
+    }
+    fold.onclick=()=>{showLines=!showLines;foldLines()};
+    foldLines();content.append(fold,transcript);
     if(w.cue)chinese('记忆线索 · '+w.cue,content);
   }
   function lineTimes(){
     return episode()?.starts||((state.stage==='scene'||inMovie())&&course.words[state.index].lineStarts)||[];
+  }
+  // Apply selection, picture and caption together even before the next audio frame.
+  function jumpToLine(times,i){
+    const duration=audio.duration||episode()?.duration||course.words[state.index].duration||5;
+    finished=false;
+    audio.currentTime=times[i];
+    progress=times[i]/duration;
+    if(episode())drawEpisode(times[i]);
+    else draw(syncScene(times,times[i],duration));
+    updateProgress();
+  }
+  function navigateMovie(d){
+    if(!inMovie())return;
+    const i=currentLine+d, times=lineTimes();
+    if(times[i]!==undefined){
+      // Seek within the story without switching to a single-sentence clip.
+      stop();segment=null;
+      jumpToLine(times,i);
+      play();
+    }else if(!episode()&&chapters[chapter+d])playChapter(chapter+d);
+  }
+  function canStep(d){
+    return lineTimes()[currentLine+d]!==undefined||(!episode()&&!!chapters[chapter+d]);
   }
   function playLine(i,again=false){
     const times=lineTimes();
     if(times[i]===undefined)return;
     stop(again);
     segment={i,start:times[i],end:times[i+1]??Infinity};
-    audio.currentTime=times[i];progress=times[i]/(audio.duration||episode()?.duration||course.words[state.index].duration||5);
+    jumpToLine(times,i);
     play(false,again);
-    if(captions[i])Study.visible(captions[i]);
+    if(captions[i]){
+      if(captions[i].getClientRects().length)Study.visible(captions[i]);
+      else Study.visible($('live-caption'));
+    }
   }
   function replay(){
     if(segment)playLine(segment.i);
@@ -2066,14 +2314,14 @@ window.Study = (() => {
   function seek(t){
     if(!currentClip())return;
     const resume=playing;
-    stop();segment=null;
+    stop();segment=null;finished=false;
     const duration=audio.duration||episode()?.duration||course.words[state.index].duration;
     if(!duration)return;
     audio.currentTime=t;progress=t/duration;
     if(episode())drawEpisode(t);
     else if(!$('scene-wrap').hidden)draw(lineTimes().length?syncScene(lineTimes(),t,duration):progress);
     updateProgress();$('status').textContent='';
-    if(resume&&progress<1)play();
+    if(resume&&progress<1)play();else Study.update();
   }
   function play(restart=false,again=false){
     pendingEntry=false;
@@ -2090,7 +2338,7 @@ window.Study = (() => {
     const starts=!film&&(state.stage==='scene'||inMovie())&&course.words[state.index].lineStarts;
     const visual=!$('scene-wrap').hidden;
     let silentStart=null;
-    playing=true;
+    muted=false;finished=false;playing=true;
     $('sound').hidden=true;
     $('play').textContent='暂停';
     $('play').setAttribute('aria-pressed','true');
@@ -2115,17 +2363,18 @@ window.Study = (() => {
         draw(done&&!segment?1:frame);
       }
       updateProgress();
+      if(silentStart!==null&&$('s-seek'))$('s-seek').value=progress*1000;
       if(!done){raf=requestAnimationFrame(tick);return;}
       if(segment){
         const {i}=segment;
-        segment.finished=true;
+        finished=true;segment.finished=true;
         stop(true);
         $('status').textContent=Study.prefs.gap?'跟读中…':'单句播放完成';
         repeat.finish(()=>playLine(i,true),()=>{$('status').textContent='单句播放完成'});
         Study.update();return;
       }
       if(inMovie()&&!film&&chapter+1<chapters.length){playChapter(chapter+1);return;}
-      playing=false;raf=null;Study.update();
+      finished=true;playing=false;raf=null;Study.update();
       $('play').setAttribute('aria-pressed','false');
       $('play').textContent='再播放一次';
       $('status').textContent=film?'故事已播完':inMovie()?'本组动画已播完':silentStart===null?'朗读完成':'动画已静音播完';
@@ -2138,6 +2387,7 @@ window.Study = (() => {
         $('sound').hidden=false;
         if(visual){
           // Keep the animation moving without attempting to bypass sound permissions.
+          muted=true;Study.update();
           silentStart=performance.now();
           raf=requestAnimationFrame(tick);
         }else stop();
@@ -2153,11 +2403,16 @@ window.Study = (() => {
     if(stage==='family'&&!course.words[index].family)state.stage='affixes';
     progress=0;render();save();Study.reset();
     if(autoplay&&(Study.prefs.auto||stage==='movie'))play(true);
-    if(scroll||$('stage-title').getBoundingClientRect().top<0)$('stage-nav').scrollIntoView({block:'start',behavior:'auto'});
+    if(Study.compact.matches)window.scrollTo(0,0);
+    else if(scroll||$('stage-title').getBoundingClientRect().top<0)$('stage-nav').scrollIntoView({block:'start',behavior:'auto'});
     frameLesson();
   }
   function frameLesson(){
     if($('scene-wrap').hidden||Study.testing())return;
+    if(Study.compact.matches){
+      Study.visible($('scene-wrap'),6);
+      return;
+    }
     const bottom=$('scene-wrap').getBoundingClientRect().bottom;
     const top=$('stage-title').getBoundingClientRect().top;
     const available=innerHeight-104;
@@ -2182,12 +2437,45 @@ window.Study = (() => {
     $('word-list').replaceChildren();$('word-select').replaceChildren();words.forEach(({w,index},position)=>{const b=node('button',undefined,'word-button');b.type='button';b.setAttribute('aria-current',String(index===state.index&&wordStages.has(state.stage)));b.append(node('span',String(position+1).padStart(2,'0'),'word-no'),node('span',w.word,'word-name'));appendIpa(b.querySelector('.word-name'),w);if(w.origin==='笔记补充词')b.append(node('span','补充','supplement'));b.addEventListener('click',()=>go(index,'scene'));$('word-list').append(b);const option=node('option',w.word+(w.usIpa?'  '+w.usIpa:'')+(w.origin==='笔记补充词'?' · 笔记补充':''));option.value=index;$('word-select').append(option);});$('word-select').value=String(state.index);
   }
   function projectNavigation(){const project=course.project,section=$('project-course-section');if(!project){section.hidden=true;return;}section.hidden=false;$('project-catalog-link').href=project.catalogHref;const select=$('project-root-select');select.replaceChildren();for(const entry of project.courses){const group=node('optgroup');group.label=entry.title;for(const r of entry.roots){const option=node('option',r.label+(entry.status==='ready'?'':' · 待制作'));option.value=entry.href?entry.href+'?root='+encodeURIComponent(r.id):'';option.dataset.course=entry.id;option.dataset.root=r.id;option.disabled=entry.status!=='ready'||!entry.href;option.selected=entry.id===course.id&&r.id===rootFor().id;group.append(option);}select.append(group);}}
+  function mobileNavigation(root,w){
+    const list=$('phone-root'),stage=$('phone-stage');
+    $('phone-catalog').hidden=!course.project;
+    if(course.project){
+      $('phone-catalog').href=course.project.catalogHref;
+      const source=$('project-root-select');
+      if(!list.length)list.replaceChildren(...Array.from(source.children,n=>n.cloneNode(true)));
+      list.selectedIndex=source.selectedIndex;
+    }else{
+      list.replaceChildren(...course.roots.map(r=>new Option(r.label,r.id)));
+      list.value=root.id;
+    }
+    stage.replaceChildren(...stages.map(([id,title])=>{
+      const option=new Option(title,id);
+      option.disabled=id==='family'&&!w.family;
+      return option;
+    }));
+    stage.value=state.stage;
+    $('phone-words').hidden=inMovie();
+  }
+  $('phone-stage').onchange=e=>e.target.value==='movie'?startMovie():go(state.index,e.target.value);
+  $('phone-root').onchange=e=>{
+    if(!course.project)return switchRoot(e.target.value);
+    const source=$('project-root-select');
+    source.selectedIndex=e.target.selectedIndex;
+    source.dispatchEvent(new Event('change'));
+  };
+  $('phone-words').onclick=()=>{
+    const list=rootWords();
+    Study.pickList('选择单词',list.map(x=>x.w.word),list.findIndex(x=>x.index===state.index),i=>go(list[i].index,'scene'));
+  };
   function stageNavigation(){const w=course.words[state.index];$('stage-nav').replaceChildren();stages.forEach(([key,label],i)=>{const b=node('button',undefined,'stage-button');b.type='button';b.dataset.stage=key;if(key===state.stage)b.setAttribute('aria-current','step');b.disabled=key==='family'&&!w.family;b.append(node('span',String(i+1).padStart(2,'0'),'stage-no'),node('span',label));b.addEventListener('click',()=>key==='movie'?startMovie():go(state.index,key));$('stage-nav').append(b);});}
   function storyContent(root,container){const p=node('p',undefined,'story-english');const words=rootWords().map(x=>x.w.word).sort((a,b)=>b.length-a.length);const re=new RegExp('\\b('+words.join('|')+')[a-z]*\\b','gi');let at=0;for(const match of root.story.matchAll(re)){p.append(document.createTextNode(root.story.slice(at,match.index)));const base=words.find(word=>match[0].toLowerCase().startsWith(word.toLowerCase()));const b=node('button',match[0],'story-word');b.type='button';b.setAttribute('aria-label','打开 '+base+' 的情景');b.addEventListener('click',()=>go(course.words.findIndex(w=>w.word===base),'scene',true,true));p.append(b);at=match.index+match[0].length;}p.append(document.createTextNode(root.story.slice(at)));container.append(p);chinese(root.storyZh,container);callout('小提示','点击短文中标出的单词，可以回到对应情景。',container);}
   function reviewContent(container){const wrap=node('div',undefined,'table-wrap'),table=node('table',undefined,'review'),head=node('thead'),tr=node('tr');for(const title of ['单词','词义','拆分线索']){const th=node('th',title);th.scope='col';tr.append(th);}head.append(tr);table.append(head);const body=node('tbody');for(const {w,index} of rootWords()){const row=node('tr'),name=node('td'),meaning=node('td',w.meaning),parts=node('td',w.morphemes.map(x=>x.text+'（'+x.meaning+'）').join('＋'),'decomp');const b=node('button',w.word);b.type='button';b.addEventListener('click',()=>go(index,'scene',true,true));name.append(b);appendIpa(name,w);if(w.origin==='笔记补充词')name.append(node('div','笔记补充','small'));row.append(name,meaning,parts);body.append(row);}table.append(body);wrap.append(table);container.append(wrap);}
   function render(){const w=course.words[state.index],root=rootFor(),words=rootWords(),position=words.findIndex(x=>x.index===state.index)+1;rootNavigation();projectNavigation();stageNavigation();$('course-subtitle').textContent=course.roots.map(r=>r.id).join(' / ');document.title=course.title+' · 本地学习';$('eyebrow').textContent=root.label+' / '+stageName()+(wordStages.has(state.stage)?' / '+position+' of '+words.length:'');$('chinese').checked=state.chinese;$('status').textContent='';$('progress-fill').style.width='0%';$('play').disabled=state.stage==='review';$('replay').disabled=state.stage==='review';$('play').textContent=state.stage==='review'?'点击单词回到情景':'播放朗读';$('origin').textContent=wordStages.has(state.stage)?w.origin:'本词根';
     const movie=inMovie(),review=state.stage==='review';
+    muted=false;finished=false;
     shell.classList.toggle('is-movie',movie);
+    mobileNavigation(root,w);
     $('sound').hidden=true;
     $('sound').textContent=movie?'开启声音并重播本词':'开启声音并重播';
     $('movie-tools').hidden=!movie;
@@ -2273,7 +2561,18 @@ window.Study = (() => {
       position:wordStages.has(state.stage)?at+' / '+all.length+' · 剩 '+(all.length-at):stageName()};
   }
   $('lesson-help').onclick=Study.help;
+  function handset(){
+    const phase=repeat.waiting()?'gap':finished?'ended':playing?(muted?'muted':'playing'):
+      progress>0?'paused':'idle';
+    const times=lineTimes(),movie=inMovie(),n=currentLine+1;
+    if(captions[currentLine])Study.highlight(captions[currentLine],phase);
+    const lines=!movie&&times.length?[currentLine>0,currentLine+1<times.length]:null;
+    let position=times.length?(n?'第'+n+'句':'单词'):stageName();
+    if(movie&&episode())position=n+'/'+times.length+' 句';
+    return {unit:movie?'句':'词',position,phase,lines};
+  }
   Study.init({
+    handset,inMovie,movieStep:navigateMovie,canStep,
     audio,root:true,initialURL,area:document.querySelector('#local-root-course article'),item,
     move:moveWord,step:d=>d===1?nextStep():previousStep(),
     pool:()=>({index:state.index,size:course.words.length}),jump:n=>go(n,'scene'),

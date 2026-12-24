@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图解日常 · 英语学习</title><link rel="stylesheet" href="../style.css"></head>
-<body data-study-root="../"><main>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>图解日常 · 英语学习</title><link rel="stylesheet" href="../style.css"></head>
+<body data-study-root="../"><main id="pictures">
 <nav><a class="brand" href="../">学习总览</a><a href="../word-chains/">串词速记 →</a></nav>
 <header class="hero"><div><div class="eyebrow">Picture dictionary</div><h1>图解日常</h1><p>点一张图卡听发音，也可以连续听完整个场景。</p></div></header>
-<div class="bar controls" id="picture-controls"><select id="scene" aria-label="生活场景"></select><div class="line"><button id="hide" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
+<div class="bar controls" id="picture-controls"><div class="scene-choice"><a href="../" class="s-phone" aria-label="学习总览">‹ 总览</a><select id="scene" aria-label="生活场景"></select><button id="jump-card" class="s-phone" aria-haspopup="dialog">选图</button></div><div class="line"><button id="prev" aria-label="上一场景">‹</button><button id="next" aria-label="下一场景">›</button><button id="hide" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
 <div class="bar"><h2 id="topic"></h2><span id="status" role="status" class="sub"></span></div>
 <div id="deck"></div>
-<div class="bar" style="margin-top:22px"><button id="prev">← 上一场景</button><button id="next">下一场景 →</button></div>
+
 <audio id="player" playsinline></audio>
 </main><script>
 // Shared by the standalone readers and the public library. Keep all user data local.
@@ -171,6 +171,69 @@ window.Study = (() => {
     if(on)cfg.area?.scrollIntoView({block:'start'});
     update();
   }
+  const compact=matchMedia('(max-width:680px)');
+  const phaseText={idle:'待播放',playing:'播放中',paused:'已暂停',ended:'已播完',gap:'跟读中',muted:'静音动画'};
+  // Keep the keyboard outline on the same item as the reading indicator.
+  function highlight(el,phase){
+    if(!el)return;
+    const old=cfg.area.querySelector('[data-audio-state]');
+    if(old&&old!==el){
+      if(old===document.activeElement){
+        const target=el.matches('button')?el:el.parentElement.querySelector('button');
+        target?.focus({preventScroll:true});
+      }
+      delete old.dataset.audioState;
+    }
+    el.dataset.audioState=phase;
+  }
+  function pickList(title,labels,index,choose){
+    const list=group('s-pick');
+    const panel=show(title);
+    labels.forEach((label,i)=>{
+      const b=action(label,()=>choose(i));
+      if(i===index)b.setAttribute('aria-current','true');
+      list.append(b);
+    });
+    panel.append(list);
+    const selected=list.children[index];
+    if(selected){
+      selected.focus({preventScroll:true});
+      dialog.scrollTop+=selected.getBoundingClientRect().top-dialog.getBoundingClientRect().top-dialog.clientHeight/2;
+    }
+  }
+  function updateHandset(disabled,m){
+    const {unit,phase,lines,position}=cfg.handset();
+    const small=compact.matches;
+    dock.classList.toggle('s-no-audio',disabled);
+    dock.classList.toggle('s-has-lines',!!lines);
+    if(lines){
+      $('up').disabled=!lines[0];$('down').disabled=!lines[1];
+    }
+    for(const [id,d] of [['prev',-1],['next',1]]){
+      const label=(d<0?'上一':'下一')+(small?unit:'个');
+      $(id).firstChild.textContent=label;
+      $(id).setAttribute('aria-label',label);
+      if(small&&cfg.inMovie?.())$(id).disabled=!cfg.canStep(d);
+      $(id).title=small?label:label+' ('+$(id).querySelector('kbd').textContent+')';
+    }
+    $('done').firstChild.textContent=small?(m.done?'已复习':'标记复习'):'✓';
+    $('done').setAttribute('aria-label',m.done?'撤销已复习':'标记已复习');
+    $('star').setAttribute('aria-label',m.star?'取消收藏':'收藏');
+    if(!small)return;
+    let pos=position;
+    if(!lines&&!cfg.inMovie?.()){
+      if(round)pos=roundName+' '+(round.index+1)+'/'+round.items.length;
+      else if(order)pos='随机 '+(order.at+1)+'/'+order.list.length;
+    }
+    const status=disabled?'':phaseText[phase];
+    $('info').textContent=[pos,status].filter(Boolean).join(lines?'\n':' · ');
+    if(phase==='paused')$('toggle').firstChild.textContent='继续';
+    else if(phase==='muted')$('toggle').firstChild.textContent='暂停动画';
+  }
+  function navigateDock(d){
+    if(compact.matches&&cfg.inMovie?.())cfg.movieStep(d);
+    else move(d);
+  }
   function update(){
     if(!dock)return;
     const item=active();
@@ -206,6 +269,7 @@ window.Study = (() => {
     for(const [id,delta] of [['prev',-1],['next',1]]){
       $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
     }
+    if(cfg.handset)updateHandset(disabled,m);
   }
   function goRound(next){
     if(!next.items[next.index])return;
@@ -534,7 +598,7 @@ window.Study = (() => {
       if(down){
         const dx=e.clientX-down[0],dy=e.clientY-down[1];
         if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)){
-          suppressUntil=performance.now()+350;move(dx<0?1:-1);
+          suppressUntil=performance.now()+350;navigateDock(dx<0?1:-1);
         }
       }
       clear();
@@ -582,10 +646,10 @@ window.Study = (() => {
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
-    add('prev','上一个',cfg.root?'⌘←':'←',()=>move(-1),'上一个');
+    add('prev','上一个',cfg.root?'⌘←':'←',()=>navigateDock(-1),'上一个');
     add('toggle','播放','Space',cfg.toggle,'播放或暂停','s-primary');
     add('replay','重听','R',cfg.replay,'重听当前内容');
-    add('next','下一个',cfg.root?'⌘→':'→',()=>move(1),'下一个');
+    add('next','下一个',cfg.root?'⌘→':'→',()=>navigateDock(1),'下一个');
     const info=node('span','');info.id='s-info';row.append(info);
     add('zh','中文','C',toggleZh,'切换中文，按住临时查看','study-hold');
     add('star','☆','F',()=>mark('star'),'收藏','s-icon');
@@ -593,6 +657,18 @@ window.Study = (() => {
     add('lookup','查词','/',()=>lookup(active().word),'跨课查词');
     add('help','?','?',help,'快捷键说明','s-icon');
     add('menu','更多','M',settings,'更多练习设置');
+    if(cfg.handset){
+      document.body.classList.add('s-handset');
+      compact.addEventListener('change',update);
+      for(const [id,d,title] of [['up',-1,'上一句'],['down',1,'下一句']]){
+        const b=btn('',()=>cfg.line(d));b.id='s-'+id;
+        b.setAttribute('aria-label',title);b.title=title;row.append(b);
+      }
+      // Releasing a long press must not tap the backdrop that just opened.
+      cfg.area.addEventListener('touchend',e=>{
+        if(e.cancelable&&dialog.open&&e.target.closest('[data-study-term]'))e.preventDefault();
+      },{passive:false});
+    }
     dock.append(seek,row);
     const revealBox=group('study-ui',btn('揭晓答案',toggleReveal));revealBox.id='s-reveal';revealBox.hidden=true;
     const listenCard=group('study-ui');
@@ -645,16 +721,17 @@ window.Study = (() => {
   // A selection is either a whole English clip or a time range within one.
   function player(audio,{load,paint,ended,error}){
     const repeat=cycle();
+    let phase='idle';
     let token=0, frame, selected=0, from=0, to=Infinity, pending=false, resumable=false;
     const busy=()=>pending||repeat.waiting()||!audio.paused;
     function stop(){
-      token++;pending=false;resumable=false;audio.onended=null;
+      phase='idle';token++;pending=false;resumable=false;audio.onended=null;
       cancelAnimationFrame(frame);repeat.clear();audio.pause();paint(selected,false);update();
     }
     function pause(){
       if(!busy())return;
       const canResume=!audio.paused&&!audio.ended;
-      stop();resumable=canResume;
+      stop();resumable=canResume;phase='paused';update();
     }
     function fail(id){
       if(id!==token)return;
@@ -662,12 +739,13 @@ window.Study = (() => {
     }
     async function run(id){
       if(id!==token)return;
-      pending=true;paint(selected,true);speed(audio);update();
+      phase='playing';pending=true;paint(selected,true);speed(audio);update();
       const end=()=>{
         if(id!==token||!audio.onended)return;
         cancelAnimationFrame(frame);audio.onended=null;audio.pause();pending=false;
         paint(selected,false);
-        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>ended?.(selected));
+        phase='gap';
+        repeat.finish(()=>{audio.currentTime=from;run(id)},()=>{phase='ended';ended?.(selected)});
       };
       const tick=()=>{
         if(id!==token)return;
@@ -682,7 +760,7 @@ window.Study = (() => {
       }catch{fail(id)}
     }
     async function play(index=selected){
-      stop();selected=index;pending=true;
+      stop();selected=index;phase='playing';pending=true;
       const id=token;
       paint(selected,true);update();
       try{
@@ -707,14 +785,20 @@ window.Study = (() => {
       const resume=!audio.paused;
       stop();from=0;to=Infinity;audio.currentTime=t;
       paint(selected,false,t);
-      if(resume)run(token);else resumable=true;
+      if(resume)run(token);else{resumable=true;phase='paused';update()}
     }
-    return {stop,pause,play,toggle,select,seek,busy,current:()=>selected,
+    return {stop,pause,play,toggle,select,seek,busy,phase:()=>phase,current:()=>selected,
       detail:()=>repeat.waiting()?'跟读中':''};
   }
   function visible(el,margin=12){
     if(!el||!el.isConnected||document.body.classList.contains('study-listen'))return;
     const rect=el.getBoundingClientRect();
+    if(cfg.handset&&compact.matches){
+      const bottom=($('reveal').hidden?dock:$('reveal')).getBoundingClientRect().top-10;
+      if(rect.top<margin)window.scrollBy(0,rect.top-margin);
+      else if(rect.bottom>bottom)window.scrollBy(0,Math.min(rect.top-margin,rect.bottom-bottom));
+      return;
+    }
     if(rect.top<margin||rect.bottom>innerHeight-105)el.scrollIntoView({block:'center',behavior:'instant'});
   }
   function migrate(list){
@@ -725,7 +809,7 @@ window.Study = (() => {
   function route(){
     order=null;round=null;
   }
-  return {init,player,cycle,move,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
     base,refreshMode,testing:()=>mode!=='both'};
 })();
 
@@ -755,23 +839,23 @@ const reader=Study.player(player,{
  paint(n,on,time){
    if(time!==undefined)return;
    $('card-'+n)?.classList.toggle('playing',on);
-   $('listen').textContent=on?'■ 停止':'▶ 连播';
    $('status').textContent=cards.length?(n+1)+' / '+cards.length+(on?(continuous?' · 场景连播':' · 单张点读'):''):'';
  },
  ended(n){
    if(continuous&&(n+1<cards.length||$('loop').ariaPressed==='true'))play((n+1)%cards.length,true);
-   else continuous=false;
+   else{continuous=false;Study.update()}
  }
 });
 function choose(n,scroll=true){
  if(!cards[n])return;
  reader.select(n);current=n;
- document.querySelector('.here')?.classList.remove('here');
- const b=$('card-'+n);b.classList.add('here');
+ const previous=document.querySelector('.here');
+ if(previous){previous.classList.remove('here');previous.title='点读';previous.removeAttribute('aria-current')}
+ const b=$('card-'+n);b.classList.add('here');b.setAttribute('aria-current','true');
  $('status').textContent=(n+1)+' / '+cards.length;
  history.replaceState(null,'','?scene='+picker.value+'#card-'+n);
  Study.reset();
- if(scroll)Study.visible(b,$('picture-controls').offsetHeight);
+ if(scroll)Study.visible(b,$('picture-controls').offsetHeight+8);
 }
 function play(n,all=false,say=true){
  if(!cards[n])return;
@@ -779,9 +863,21 @@ function play(n,all=false,say=true){
  if(say)reader.play(n);
 }
 function stop(){continuous=false;reader.stop()}
+function point(n){
+ if(!cards[n])return;
+ if(n===current){
+   reader.toggle();
+   Study.visible($('card-'+n),$('picture-controls').offsetHeight+8);
+ }else{Study.route();play(n,continuous)}
+}
+$('jump-card').onclick=()=>{
+ if(cards.length)Study.pickList('选择图卡',cards.map((c,i)=>(i+1)+'　'+(c.focus||c.en)),current,n=>{
+   Study.route();play(n,continuous,continuous||Study.prefs.auto);
+ });
+};
 async function load(first=false){
  stop();cards=[];Study.update(); const version=++seq,name=picker.value;
- $('deck').replaceChildren();$('listen').disabled=true;
+ $('deck').replaceChildren();$('listen').disabled=true;$('jump-card').disabled=true;
  $('topic').textContent=scenes[picker.selectedIndex][1];$('status').textContent='载入图卡…';
  if(!first)history.replaceState(null,'','?scene='+name);
  try{
@@ -802,9 +898,11 @@ async function load(first=false){
    copy.append(el('strong',focus||en));
    if(focus)copy.append(el('small',en));
    copy.append(el('small',usIpa),el('small',zh,'cn'));
-   b.append(pic,copy);b.onclick=()=>{Study.route();play(i,false)};grid.append(b);
+   const sound=el('span','','s-speaker');sound.setAttribute('aria-hidden','true');
+   sound.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>';
+   b.append(pic,copy,sound);b.onclick=()=>point(i);grid.append(b);
  });
- $('listen').disabled=false;$('status').textContent=cards.length+' 张图卡';
+ $('jump-card').disabled=false;$('listen').disabled=false;$('status').textContent=cards.length+' 张图卡';
  const found=/^#card-(\d+)$/.exec(first?url.hash:location.hash);
  current=found&&Number(found[1])<cards.length?Number(found[1]):0;
  choose(current,!!found);
@@ -817,21 +915,32 @@ function hide(show,temp=false){
 }
 hide(Study.read('picture-zh',true),true);
 $('hide').onclick=()=>{hide($('hide').ariaPressed==='true');Study.refreshMode();Study.update()};
-$('loop').onclick=()=>$('loop').ariaPressed=String($('loop').ariaPressed!=='true');
+$('loop').onclick=()=>{$('loop').ariaPressed=String($('loop').ariaPressed!=='true');Study.update()};
 $('listen').onclick=()=>{
- if(reader.busy()){stop();$('status').textContent='已停止'}
+ if(continuous){stop();$('status').textContent='已停止'}
  else{Study.route();play(current===cards.length-1?0:current,true)}
 };
 picker.onchange=()=>{Study.route();scrollTo(0,0);load()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
  picker.selectedIndex=(picker.selectedIndex+delta+scenes.length)%scenes.length;picker.onchange();
 };
-const navigate=n=>play(n,false,Study.prefs.auto);
+const navigate=n=>play(n,continuous,continuous||Study.prefs.auto);
+function handset(){
+ const card=$('card-'+current),phase=reader.phase();
+ if(card){
+   Study.highlight(card,phase);
+   card.title=phase==='playing'?'暂停':phase==='paused'?'继续':'点读';
+ }
+ $('listen').textContent=continuous?'停止连播':'▶ 连播';
+ $('listen').setAttribute('aria-pressed',continuous);
+ const mode=continuous?($('loop').ariaPressed==='true'?'循环':'连播'):'单张';
+ return {unit:'张',phase,position:(current+1)+'/'+cards.length+' '+mode};
+}
 Study.init({
- audio:player,area:$('deck'),item:activeCard,
+ audio:player,area:$('deck'),item:activeCard,handset,
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
- replay:()=>play(current),stage:()=>play(0,true),line:d=>play(current+d),pick:n=>play(n),
+ replay:()=>play(current,continuous),stage:()=>play(0,true),line:d=>play(current+d,continuous),pick:n=>play(n,continuous),
  lineHelp:'上 / 下一张点读，数字直达前九张',
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
@@ -840,7 +949,7 @@ Study.init({
    if(picker.value===target.searchParams.get('scene'))navigate(+target.hash.slice(6));
    else{picker.value=target.searchParams.get('scene');url.hash=target.hash;load(true)}
  },
- selectTerm:term=>choose(+term.id.slice(5))
+ selectTerm:term=>{continuous=false;choose(+term.id.slice(5))}
 });
 load(true);
 </script></body></html>
