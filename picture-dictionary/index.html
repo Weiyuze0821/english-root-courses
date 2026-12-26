@@ -11,12 +11,15 @@
 .k-modes button,#k-groups button,.k-options button,.k-row,#k-example,#k-word{
  min-height:44px;background:transparent;border:0;padding:0 15px;color:var(--ink);touch-action:manipulation}
 .k-modes button[aria-pressed=true]{box-shadow:0 1px 6px #15372c24;background:white;color:var(--green)}
-#k-groups{gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
-#k-groups button{padding:0 3px 6px;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}
+#k-groups{position:relative;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:thin}
+#k-groups button{flex:none;padding:0 3px 6px;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}
 #k-groups button[aria-pressed=true]{border-color:currentColor;color:var(--green);font-weight:720}
 .k-work{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(354px,1fr);gap:clamp(24px,3vw,48px)}
 #k-room{position:relative;aspect-ratio:8/5;border-radius:22px;isolation:isolate;overflow:hidden}
 #k-room svg{display:block;width:100%;height:100%}
+#k-room.k-textbook .k-tile span{top:4%;left:4%;width:clamp(18px,18cqw,30px);height:clamp(18px,18cqw,30px)}
+body.study-hide-zh .k-textbook text:not(.number){visibility:hidden}
+#deck.k-testing .k-textbook text{visibility:visible}
 #k-room .k-pin{position:absolute;transform:translate(-50%,-50%);width:max(44px,10%);height:max(44px,16%);min-height:0;
  border:0;background:none;padding:0;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .k-pin span,.k-row>span:first-child{display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
@@ -24,6 +27,12 @@
 .k-pin:hover span{transform:scale(1.07)}
 #deck:not(.k-masked) .k-pin.here span{background:var(--green);color:white;box-shadow:0 0 0 6px #ffdb62aa,0 3px 9px #253b2966;border-color:white}
 .k-pin.miss span{background:#9c381b;color:white;border-color:white}
+#k-room .k-tile{border-radius:12%;display:block;container-type:inline-size}
+.k-tile span{position:absolute;left:6%;top:6%;width:clamp(18px,21cqw,34px);height:clamp(18px,21cqw,34px);font-size:clamp(12px,14cqw,18px);border-width:1px}
+#k-room .k-tile:is(:hover,:focus-visible){outline:2px solid #88b6a9;outline-offset:-2px}
+#deck:not(.k-masked) #k-room .k-tile.here{box-shadow:inset 0 0 0 3px #147962}
+#deck:not(.k-masked) #k-room .k-tile.playing{background:#3aac7814}
+#k-room .k-tile.miss{box-shadow:inset 0 0 0 3px #b5422c}
 .k-options{margin:8px 0;gap:14px;color:var(--muted);font-size:15px}
 .k-options>span{margin-right:auto}
 .k-options label{display:flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
@@ -34,6 +43,8 @@
 #k-position{font-size:14px;color:var(--muted);margin-bottom:12px}
 #k-word,#k-example{width:100%;text-align:left;justify-content:space-between;padding:0}
 #k-word strong{display:block;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.03em;line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
+#k-word>span,.k-row strong{min-width:0;overflow-wrap:anywhere}
+#k-word .k-context:not(:empty){display:block;margin-bottom:5px;font-size:17px}
 #k-word small,#k-word .cn,#k-example .cn{font-weight:450;color:var(--muted);font-size:16px}
 #k-word .cn{display:inline-block;margin-left:6px}
 #k-word svg{padding:11px;flex:none;stroke:white;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;background:var(--green);border-radius:50%;fill:none}
@@ -46,7 +57,7 @@
 .k-row{padding:7px 10px;gap:12px;justify-content:start;font-size:17px;text-align:left}
 .k-row strong{font-weight:570}
 .k-row>span:first-child{background:#edf4ef;font-size:14px;width:26px;height:26px;color:#47685e;flex:none}
-.k-row .cn{margin-left:auto;font-size:15px;color:var(--muted);font-weight:450;white-space:nowrap}
+.k-row .cn{margin-left:auto;font-size:15px;color:var(--muted);font-weight:450;max-width:44%;text-align:right;overflow-wrap:anywhere}
 .k-row.selected{background:#e6f6ec;color:var(--green)}
 .k-row.selected>span:first-child{background:var(--green);color:white}
 #k-test-actions{gap:10px;margin-top:16px}
@@ -64,10 +75,10 @@ body.study-hide-zh .kitchen .cn{visibility:hidden}
  .k-top{margin:10px 0 6px}
  .k-top h1{font-size:21px}
  .k-modes button{padding:0 12px;font-size:15px}
- #k-groups{gap:0;justify-content:space-between;margin-bottom:12px}
+ #k-groups{gap:14px;justify-content:space-between;margin-bottom:12px}
  #k-groups button{font-size:14px;padding:2px 2px 6px}
  #k-room{border-radius:16px}
- .k-pin span{width:27px;height:27px;font-size:15px}
+ .k-pin:not(.k-tile) span{width:27px;height:27px;font-size:15px}
  .k-options{gap:4px;margin:2px 0 10px;border-bottom:1px solid var(--line);font-size:13px}
  .k-options button{font-size:14px;padding:0 4px}
  #k-position{margin:0 0 5px}
@@ -85,12 +96,20 @@ body.study-hide-zh .kitchen .cn{visibility:hidden}
  .k-options{font-size:12px}
  #pictures.kitchen #listen{font-size:12px}
 }
+@media(max-width:520px){
+ .k-top{gap:8px}
+ .k-top h1{font-size:18px;line-height:1.25}
+ .k-modes button{padding-inline:8px;font-size:14px}
+ #k-word strong{font-size:24px}
+ .k-row>span:first-child{flex:none}
+}
 @media(min-width:901px){
  .kitchen>nav{padding:10px 0}
  .kitchen #picture-controls{padding:6px 0}
  .k-top{margin:6px 0 3px}
  #k-groups{margin-bottom:14px}
- .k-work>div:first-child{top:65px}
+ .k-work>div:first-child{top:65px;width:100%;max-width:max(480px,calc((100vh - 400px)*1.6));justify-self:center}
+ .k-work{grid-template-columns:minmax(0,min(61vw,max(480px,calc((100vh - 400px)*1.6)))) minmax(340px,1fr)}
 }
 @media(max-height:740px) and (min-width:901px){
  .k-work>div:first-child{position:static}
@@ -113,7 +132,7 @@ body.study-hide-zh .kitchen .cn{visibility:hidden}
 <div class="bar"><h2 id="topic"></h2><span id="status" role="status" class="sub"></span></div>
 <div id="deck"></div>
 
-<template id="kitchen-layout">
+<template id="scene-layout">
   <div class="k-top">
     <h1 id="k-title"></h1>
     <div class="k-modes">
@@ -121,7 +140,7 @@ body.study-hide-zh .kitchen .cn{visibility:hidden}
       <button id="k-quiz" aria-pressed="false">听音找物</button>
     </div>
   </div>
-  <div id="k-groups" role="group" aria-label="厨房场景"></div>
+  <div id="k-groups" role="group" aria-label="场景分组"></div>
   <div class="k-work">
     <div>
       <div id="k-room"></div>
@@ -133,12 +152,12 @@ body.study-hide-zh .kitchen .cn{visibility:hidden}
     </div>
     <div class="k-detail">
       <div id="k-position"></div>
-      <button id="k-word"><span><strong lang="en"></strong><small></small> <span class="cn"></span></span>
+      <button id="k-word"><span><strong lang="en"></strong><span class="k-context english" lang="en"></span><small></small> <span class="cn"></span></span>
         <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
       </button>
       <button id="k-example"><span class="english" lang="en"></span><span class="cn"></span><span id="k-say">▶ 听例句</span></button>
       <div id="k-answer" role="status"></div>
-      <div id="k-test-actions"><button id="k-again">重听单词</button><button id="k-continue" class="primary">下一题</button></div>
+      <div id="k-test-actions"><button id="k-again">重听发音</button><button id="k-continue" class="primary">下一题</button></div>
       <div id="k-words"></div>
     </div>
   </div>
@@ -956,26 +975,49 @@ window.Study = (() => {
 })();
 
 
-const scenes=[["hello","日常对话",9],["morning","早晨与通勤",13],["evening","晚间作息",12],["clock","钟点",17],["calendar","星期与频率",68],["feelings","身体感受",25],["moods","情绪",14],["position","方位",12],["profile","个人信息",24],["family","家庭成员",25],["weather","天气",23],["shopping","购物",18],["cafe","咖啡店菜单",24],["restaurant","餐厅",17],["market","超市",29],["chores","家务",17],["transit","公共交通",25],["directions","问路与路标",23],["clothing","日常穿着",17],["symptoms","症状与受伤",23],["kitchen","厨房用品",27]];
+const offline=typeof packedScenes!=='undefined';
+const scenes=[["hello","日常对话",9],["morning","早晨与通勤",13],["evening","晚间作息",12],["clock","钟点",17],["calendar","星期与频率",68],["feelings","身体感受",25],["moods","情绪",14],["position","方位",12],["profile","个人信息",24],["family","家庭成员",25],["weather","天气",23],["shopping","购物",18],["cafe","咖啡店菜单",24],["restaurant","餐厅",17],["market","超市",29],["chores","家务",17],["transit","公共交通",25],["directions","问路与路标",23],["clothing","日常穿着",17],["symptoms","症状与受伤",23],["kitchen","厨房用品",27],["topic-001","教室里的人和物",19],["topic-002","书架、文具、课本、字母和数字",24],["topic-003","教室、食堂、操场和学校工作人员",21],["topic-004","查词、朗读、拼写、提问与小组讨论",14],["topic-005","发卷、填空、圈选、配对和订正",12],["topic-006","电话种类、接听、拨号和留言",22],["topic-007","用反义词描述大小、轻重、快慢和价格",24],["topic-008","常见颜色及深浅",15],["topic-009","基数词、序数词、大数和罗马数字",58],["topic-010","分数、百分比、长度单位和物体尺寸",19],["topic-011","一天的时段、早晚、时区与夏令时",19],["topic-012","月份、四季、生日、假期与预约",22],["topic-013","硬币、纸币、现金、支票和银行卡",20],["topic-014","年龄、身高、体型和外貌",27],["topic-015","发长、发型、发色与美发工具",28],["topic-016","婚姻状态、单亲与重组家庭关系",11],["topic-017","出生、入学、毕业、就业、恋爱和结婚",12],["topic-018","生育、搬家、旅行及人生事件相关证件",15],["topic-019","毕业典礼、上台领证、鼓掌与拍照",16],["topic-020","毕业聚会、餐台、宾客、跳舞与祝酒",12],["topic-021","市区、郊区、乡村和不同住所",16],["topic-022","找房、签租约、搬家和买房",15],["topic-023","楼层、入口、洗衣房、活动室和车库",17],["topic-024","阳台、楼梯、门锁、邻居和房东",22],["topic-025","独栋住宅、车道、前门、门铃与屋顶",25],["topic-026","庭院、园艺工具、浇花和修剪草坪",28],["topic-027","餐桌布置、杯盘、刀叉和调味罐",28],["topic-028","沙发、茶几、灯具、壁炉和影音设备",27],["topic-029","浴缸、淋浴、水龙头、毛巾和洗漱用品",29],["topic-030","衣柜、床架、床品、床头柜和灯",27],["topic-031","儿童床、婴儿用品、玩具和收纳",24],["topic-032","扫帚、吸尘器、拖把和清洁用品",24],["topic-033","停电、漏雨、门锁损坏及找人修理",14],["topic-034","水管、暖气、下水道故障与虫害",16],["topic-035","常见水果、坚果、果干及成熟程度",30],["topic-036","叶菜、根茎、瓜类、豆类与调味蔬菜",29],["topic-037","牛羊猪肉、禽肉部位和生熟状态",26],["topic-038","面包、熟食、奶酪、鱼虾和贝类",30],["topic-039","收银台、装袋、零食、饮料和烘焙材料",28],["topic-040","瓶、罐、盒、袋和食物量词",24],["topic-041","杯、勺、盎司、磅及食材称量",15],["topic-042","打蛋、切菜、煎炒、烘烤和炖煮",23],["topic-043","锅具、刀具、滤网、锅铲与烘焙工具",31],["topic-044","汉堡、薯条、饮料、沙拉和调味酱",30],["topic-045","餐厅后厨、服务人员与整套餐具",24],["topic-046","制服、背心、开衫和正式礼服",14],["topic-047","外套、保暖衣物、雨具和泳装",27],["topic-048","睡衣、内衣、袜子与居家穿着",29],["topic-049","鞋店、鞋各部位和不同鞋款",18],["topic-050","包、钱包、首饰、手表和领带",25],["topic-051","尺码、图案、材质、污渍和破损",25],["topic-052","领口、袖长、松紧、长短与正式程度",22],["topic-053","洗衣设备、洗涤、烘干、晾晒和熨衣",29],["topic-054","衣服部位、针线、缝纫与改尺寸",33],["topic-055","身体外部部位、五官和牙齿",34],["topic-056","内脏、骨骼、手脚细节与五感",35],["topic-057","洗澡、护肤、洗头和梳头",28],["topic-058","口腔清洁、剃须、修甲和彩妆",28],["topic-059","常见疾病与健康状况的名称",18],["topic-060","就医相关动作、辅助用品和药房",24],["topic-061","药品剂型、专科人员与视听辅助用品",23],["topic-062","描述突发伤病和紧急状况",16],["topic-063","急救箱、用品和急救相关词汇",18],["topic-064","候诊、挂号、诊室和牙科用品",24],["topic-065","预约、体检和牙科检查时的动作",15],["topic-066","专科医生、病房设备和化验",21],["topic-067","护理人员、急诊室与手术室",18],["topic-068","从街景找商店、车行、公园和公共建筑",16],["topic-069","市政厅、学校、邮局、图书馆和停车楼",14],["topic-070","路口商店、红绿灯、人行横道和过街",19],["topic-071","公交站、街角、人行道、停车和骑车",18],["topic-072","购物中心里的专卖店和服务点",15],["topic-073","百货商店、美食广场、扶梯和问讯处",10],["topic-074","接送、照看孩子、玩耍和午睡",18],["topic-075","婴幼儿座椅、推车、尿布和喂养用品",25],["topic-076","信封地址、邮资、包裹和收寄信件",19],["topic-077","柜台、账户、存取款和自动取款机",20],["topic-078","馆员、书刊、目录检索与借书",25],["topic-079","法庭角色与司法程序词汇",22],["topic-080","常见违法犯罪事件名称",12],["topic-081","街头与居家安全相关表达",9],["topic-082","走失、事故、地震、火灾和救援人员",9],["topic-083","干旱、暴风雪、飓风、洪水和搜救",8],["topic-084","上车、下车、过桥、穿过隧道等方向短语",11],["topic-085","轿车、旅行车、货车与拖车",19],["topic-086","车辆外部、仪表盘与驾驶座周边",33],["topic-087","座椅、发动机、后备箱与车辆状况表达",26],["topic-088","航站楼、登机口、机舱和行李提取",23],["topic-089","订票、托运、登机、飞行和抵达",21],["topic-090","学前教育、中小学、职业学校与大学",12],["topic-091","文章结构、标点、起草与修改",19],["topic-092","美国历史时间线中的探索、移民和人口",5],["topic-093","历史时间线中的发明、社会运动与选举",5],["topic-094","政府机构、公民权利和责任相关词汇",18],["topic-095","山川、海岸、岛屿、平原和其他地貌",22],["topic-096","四则运算、形状、角度和数学分支",32],["topic-097","理科名称、实验室器材与观察用语",24],["topic-098","乐队、弦乐、管乐和打击乐器",24],["topic-099","艺术、外语、计算机和体育等科目",14],["topic-100","北美地图上的国家、州和省",7],["topic-101","加拿大、美国与墨西哥的区域名称",19],["topic-102","世界地图西半部",2],["topic-103","世界地图东半部",5],["topic-104","能源、污染、回收和节约资源",18],["topic-105","行星、月相、太空探索和天文观测",28],["topic-106","树木部位、树种、藤蔓和灌木",25],["topic-107","花的结构、生长阶段和常见花卉",29],["topic-108","鱼类、水生动物、贝类和两栖动物",28],["topic-109","海洋哺乳动物与爬行动物",14],["topic-110","鸟类部位、鸟种、昆虫与蛛形动物",31],["topic-111","家畜、宠物和啮齿动物",22],["topic-112","北美常见哺乳动物及皮毛、蹄爪",23],["topic-113","其他地区的哺乳动物及象鼻、鬃毛等特征",28],["topic-114","会计、建筑师、面包师和程序员等职业",16],["topic-115","厨师、医生、工程师、园丁和理发师等职业",16],["topic-116","管家、翻译、律师、护士和维修员等职业",16],["topic-117","记者、销售员、教师、司机和作家等职业",16],["topic-118","工作中要用到的技能和动作",19],["topic-119","找招聘信息、申请、面试和询问薪资",12],["topic-120","办公桌、文件柜、复印机与日常办公动作",22],["topic-121","办公文具、传真机、碎纸机和文件整理用品",31],["topic-122","电脑硬件、外设、软件和说明书",25],["topic-123","酒店大堂、前台、客房和配套设施",22],["topic-124","厂房、生产线、仓库和装卸区",19],["topic-125","工作场所警示标志和防护用品名称",24],["topic-126","作物、牲畜、农业机械和农场劳动",26],["topic-127","工地人员、机械、建筑材料和施工动作",26],["topic-128","常用手工具、电动工具和紧固件",28],["topic-129","电线、管材、扳手和油漆工具",24],["topic-130","动物园、博物馆、游乐园和比赛场所",27],["topic-131","公园设施、游乐器械和野餐",20],["topic-132","露营、徒步、划船和户外装备",24],["topic-133","沙滩、海浪、遮阳用品和救生设施",26],["topic-134","走、跑、投、接、传、跳和踢",13],["topic-135","挥拍、伸展、游泳、骑行和比赛",13],["topic-136","球场、教练、队员、裁判和团队球类",20],["topic-137","个人运动项目与田径",18],["topic-138","滑雪、滑冰、帆船、冲浪与潜水",12],["topic-139","球拍、球类、护具与滑雪装备",27],["topic-140","桌游、模型、收藏与手工",20],["topic-141","编织、绘画、纸牌与角色扮演",20],["topic-142","收音机、电视、音响与播放设备",18],["topic-143","相机、拍摄配件、曝光和播放动作",23],["topic-144","影视、戏剧、音乐演出与故事类型",16],["topic-145","电视节目类型和描述书籍的形容词",14],["topic-146","节日、庆祝活动、礼物和装饰品",20],["topic-147","筹备聚会、邀请、许愿、吹蜡烛和拆礼物",12],["topic-148","规则动词 · 上",117],["topic-149","规则动词 · 下",124],["topic-150","不规则动词",68]];
+if(offline&&typeof localScenes!=='undefined'){
+  scenes.push(...localScenes);
+  const pages=Object.fromEntries(Object.entries(packedPages).map(([page,name])=>[name,+page]));
+  scenes.sort((a,b)=>pages[a[0]]-pages[b[0]]);
+}
 const $=id=>document.getElementById(id),player=$('player'),picker=$('scene');
-for(const [name,title,n] of scenes)picker.add(new Option(title+' · '+n+' 张图卡',name));
+for(const [name,title,n] of scenes){
+ const printed=offline&&!name.startsWith('page-')?(Number(Object.keys(packedPages).find(p=>packedPages[p]===name))-10)+' 页 · ':'';
+ picker.add(new Option(printed+title+' · '+n+' 张图卡',name));
+}
 const recent=Study.read('last:图解日常');
 const url=new URL(location.href);
+function offlineSelection(hash){
+ const [id,n]=hash.slice(1).split(':');
+ const name=packedPages[id]||id;
+ if(!Object.hasOwn(packedScenes,name))return false;
+ url.searchParams.set('scene',name);
+ url.hash='card-'+(Number(n)||0);
+ return true;
+}
+if(offline)offlineSelection(url.hash);
 if(!url.search&&recent.url){
- const last=new URL(recent.url,Study.base);
+ const last=new URL(recent.url,Study.base||location.href);
  url.search=last.search;url.hash=last.hash;
 }
 const which=url.searchParams.get('scene');
 picker.value=scenes.some(x=>x[0]===which)?which:'kitchen';
-let cards=[],current=0,seq=0,continuous=false,sentence=false,kitchen=null;
-// Kitchen pins use the original global card IDs. Their on-screen numbers restart in each room.
-function kitchenLesson(){
+let cards=[],current=0,seq=0,continuous=false,sentence=false,lesson=null;
+// Stable scene-wide IDs keep bookmarks intact. Pin numbers restart in each group.
+function illustratedLesson(){
  const groups=[],pins=[],rows=[];
  let room,quiz=null;
- $('deck').append($('kitchen-layout').content.cloneNode(true));
+ $('deck').append($('scene-layout').content.cloneNode(true));
+ const objects=picker.value==='kitchen';
+ $('k-read').textContent=cards[0].verb?'动词变化':'看图点读';
+ const quizName=objects?'听音找物':'听音选图';
+ $('k-quiz').textContent=quizName;
+ $('k-groups').setAttribute('aria-label',scenes[picker.selectedIndex][1]+' · 分组');
  cards.forEach((card,i)=>{
    if(card.room){
-     const tab=el('button',['橱柜水槽','台面电器','锅具炉灶','备餐用具'][groups.length]);
+     const tab=el('button',objects?['橱柜水槽','台面电器','锅具炉灶','备餐用具'][groups.length]:card.tab);
      const group={start:i,end:i,title:card.section,tab};
      groups.push(group);
      tab.onclick=()=>selectGroup(group);
@@ -989,12 +1031,17 @@ function kitchenLesson(){
    pin.append(el('span',number));
    pin.style.left=card.point[0]/8+'%';
    pin.style.top=card.point[1]/5+'%';
+   if(card.hit){
+     pin.classList.add('k-tile');
+     pin.style.width=card.hit[0]/8+'%';
+     pin.style.height=card.hit[1]/5+'%';
+   }
    pin.onclick=()=>quiz?answer(i):point(i);
    pins.push(pin);
    const row=el('button','','k-row');
-   row.dataset.studyTerm=card.en;
+   row.dataset.studyTerm=card.focus||card.en;
    row.dataset.index=i;
-   row.append(el('span',number),el('strong',card.en),el('span',card.zh,'cn'));
+   row.append(el('span',number),el('strong',card.focus||card.en),el('span',card.zh,'cn'));
    row.onclick=()=>point(i);
    rows.push(row);
  });
@@ -1009,12 +1056,17 @@ function kitchenLesson(){
      room=group;
      $('k-title').textContent=room.title;
      for(const g of groups)g.tab.setAttribute('aria-pressed',String(g===room));
+     const tabs=$('k-groups');
+     tabs.scrollLeft=room.tab.offsetLeft-(tabs.clientWidth-room.tab.offsetWidth)/2;
      $('k-room').innerHTML=cards[room.start].room;
+     $('k-room').classList.toggle('k-textbook',!!cards[room.start].verb);
      $('k-room').append(...pins.slice(room.start,room.end+1));
      $('k-words').replaceChildren(...rows.slice(room.start,room.end+1));
      if(focused)pins[current].focus({preventScroll:true});
    }
    const masked=quiz&&!quiz.solved, card=cards[current];
+   const textOnly=!!card.verb;
+   $('k-quiz').textContent=textOnly?'听音辨义':quizName;
    $('deck').classList.toggle('k-testing',!!quiz);
    $('deck').classList.toggle('k-masked',!!masked);
    $('k-read').ariaPressed=String(!quiz);
@@ -1027,18 +1079,28 @@ function kitchenLesson(){
      pins[i].classList.remove('miss');
      pins[i].setAttribute('aria-label',masked?'位置 '+number:number+' '+cards[i].en);
      if(masked)delete pins[i].dataset.studyTerm;
-     else pins[i].dataset.studyTerm=cards[i].en;
+     else pins[i].dataset.studyTerm=cards[i].focus||cards[i].en;
      rows[i].classList.toggle('selected',i===current);
    }
    const total=room.end-room.start+1;
-   $('k-position').textContent=(quiz?'听音找物 · '+(quiz.at+1):'本组单词 · '+(current-room.start+1))+' / '+total;
-   $('k-word').querySelector('strong').textContent=card.en;
+   let source='';
+   if(!offline&&!textOnly&&!quiz&&picker.value.startsWith('topic-')){
+     const art=el('a','插画制作 ↗');
+     art.href='artwork.html?scene='+picker.value+'#card-'+current;
+     $('k-room').nextElementSibling.querySelector('span').replaceChildren(art);
+   }
+   $('k-position').textContent=(quiz?$('k-quiz').textContent+' · '+(quiz.at+1):source+'本组 · '+(current-room.start+1))+' / '+total;
+   $('k-word').querySelector('strong').textContent=card.focus||card.en;
+   $('k-word').querySelector('.k-context').textContent=card.focus?card.en:'';
    $('k-word').querySelector('small').textContent=card.usIpa;
    $('k-word').querySelector('.cn').textContent=card.zh;
-   const [before,after]=card.example.split(card.en);
-   $('k-example').querySelector('.english').replaceChildren(before,el('b',card.en),after);
+   const line=$('k-example').querySelector('.english');
+   const focus=card.emphasis||card.en;
+   const at=card.example.indexOf(focus);
+   if(at<0)line.textContent=card.example;
+   else line.replaceChildren(card.example.slice(0,at),el('b',focus),card.example.slice(at+focus.length));
    $('k-example').querySelector('.cn').textContent=card.translation;
-   $('k-answer').textContent=masked?'听单词，点图中对应的位置。':'找对了！听一遍例句，试着跟读。';
+   $('k-answer').textContent=masked?(textOnly?'听发音，选择对应的中文意思。':'听发音，点图中对应的位置。'):'找对了！听一遍例句，试着跟读。';
    $('k-continue').disabled=!!masked;
    $('k-continue').textContent=quiz?.at===total-1?'再练一轮':'下一题';
  }
@@ -1136,8 +1198,8 @@ function kitchenLesson(){
    if(sentence)reader.toggle();
    else{sentence=true;reader.play(current)}
  };
- $('k-both').checked=Study.read('kitchen-sentences',true);
- $('k-both').onchange=()=>Study.write('kitchen-sentences',$('k-both').checked);
+ $('k-both').checked=Study.read('picture-sentences',Study.read('kitchen-sentences',true));
+ $('k-both').onchange=()=>Study.write('picture-sentences',$('k-both').checked);
  $('k-group-play').onclick=()=>{
    if(continuous==='group')stop();
    else{Study.route();play(room.start,'group')}
@@ -1148,12 +1210,12 @@ function kitchenLesson(){
 function readAdjacent(delta){
  play(current+delta,continuous);
 }
-// Only the kitchen has illustrated group tabs. Other scenes retain A/D as word aliases.
+// Old cached packs may still have flat cards.
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||
     e.target.isContentEditable||document.querySelector('dialog[open]')||
     e.target.closest('input,textarea,select,dialog,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]'))return;
- if(kitchen)return kitchen.key(e);
+ if(lesson)return lesson.key(e);
  const key=e.key.toLowerCase();
  if(!cards.length||!['a','d'].includes(key))return;
  e.preventDefault();
@@ -1161,7 +1223,7 @@ document.addEventListener('keydown',e=>{
 });
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 function activeCard(){
- if(!cards[current]||kitchen?.testing())return null;
+ if(!cards[current]||lesson?.testing())return null;
  const card=cards[current];
  return {id:'picture:'+picker.value+':'+current,word:card.focus||card.en,source:'图解日常',
    position:(current+1)+' / '+cards.length+' · 剩 '+(cards.length-current-1),
@@ -1176,10 +1238,10 @@ const reader=Study.player(player,{
    $('status').textContent=cards.length?(n+1)+' / '+cards.length+(on?(continuous?' · 场景连播':' · 单张点读'):''):'';
  },
  ended(n){
-   if(continuous&&kitchen&&!sentence&&$('k-both').checked){
+   if(continuous&&lesson&&!sentence&&$('k-both').checked){
      sentence=true;reader.play(n);return;
    }
-   const group=continuous==='group'?kitchen.group():null;
+   const group=continuous==='group'?lesson.group():null;
    const end=group?.end??cards.length-1;
    if(continuous&&(n<end||$('loop').ariaPressed==='true'))play(n<end?n+1:(group?.start??0),continuous);
    else{continuous=false;Study.update()}
@@ -1187,23 +1249,23 @@ const reader=Study.player(player,{
 });
 // The dock is hidden while finding objects. Keep the example button live after a correct guess.
 for(const event of ['play','pause','ended','emptied']){
- player.addEventListener(event,()=>{if(kitchen?.testing())kitchen.sync(reader.phase())});
+ player.addEventListener(event,()=>{if(lesson?.testing())lesson.sync(reader.phase())});
 }
 function choose(n,scroll=true){
  if(!cards[n])return;
  reader.select(n);current=n;sentence=false;
  const previous=document.querySelector('.here');
  if(previous){previous.classList.remove('here');previous.title='点读';previous.removeAttribute('aria-current')}
- kitchen?.render();
+ lesson?.render();
  const b=$('card-'+n);
- if(!kitchen?.masked()){b.classList.add('here');b.setAttribute('aria-current','true')}
+ if(!lesson?.masked()){b.classList.add('here');b.setAttribute('aria-current','true')}
  $('status').textContent=(n+1)+' / '+cards.length;
- if(!kitchen?.testing())history.replaceState(null,'','?scene='+picker.value+'#card-'+n);
+ if(!lesson?.testing())history.replaceState(null,'',offline?'#'+picker.value+':'+n:'?scene='+picker.value+'#card-'+n);
  Study.reset();
  if(scroll)bringIntoView();
 }
 function bringIntoView(){
- if(kitchen){
+ if(lesson){
    const room=$('k-room').getBoundingClientRect(),controls=$('picture-controls');
    const top=getComputedStyle(controls).position==='sticky'?controls.offsetHeight:0;
    const bottom=$('s-dock').hidden?innerHeight:$('s-dock').getBoundingClientRect().top;
@@ -1233,21 +1295,48 @@ $('jump-card').onclick=()=>{
    Study.route();play(n,continuous,continuous||Study.prefs.auto);
  });
 };
+const loadingPacks=new Map();
+async function sceneData(name){
+ if(offline){
+   const data=packedScenes[name];
+   if(!data[0].pack||data[0].audio)return data;
+   if(!loadingPacks.has(name)){
+     const task=new Promise((resolve,reject)=>{
+       const tag=document.createElement('script');
+       tag.src=data[0].pack;
+       tag.onload=()=>{
+         tag.remove();
+         if(data.every(c=>c.audio&&c.sentence))resolve(data);
+         else reject(Error('Incomplete scene audio'));
+       };
+       tag.onerror=()=>{tag.remove();reject(Error('Missing scene audio'))};
+       document.head.append(tag);
+     });
+     loadingPacks.set(name,task.finally(()=>loadingPacks.delete(name)));
+   }
+   return loadingPacks.get(name);
+ }
+ const response=await fetch(name+'.json');
+ if(!response.ok)throw Error();
+ return response.json();
+}
 async function load(first=false){
- stop();cards=[];kitchen=null;sentence=false;Study.update();
+ stop();cards=[];lesson=null;sentence=false;Study.update();
  $('deck').classList.remove('k-testing','k-masked');
  $('pictures').classList.remove('kitchen'); const version=++seq,name=picker.value;
  $('deck').replaceChildren();$('listen').disabled=true;$('jump-card').disabled=true;
  $('topic').textContent=scenes[picker.selectedIndex][1];$('status').textContent='载入图卡…';
- if(!first)history.replaceState(null,'','?scene='+name);
+ if(!first)history.replaceState(null,'',offline?'#'+name+':0':'?scene='+name);
+ if(offline){
+   const page=Object.keys(packedPages).find(page=>packedPages[page]===name);
+   for(const link of document.querySelectorAll('#pictures a[href^="index.html"]'))link.href='index.html#'+page;
+ }
  try{
- const response=await fetch(name+'.json');
- if(!response.ok)throw Error();
- const data=await response.json();if(version!==seq)return;
+ const data=await sceneData(name);if(version!==seq)return;
  cards=data;let last='',grid;
- if(name==='kitchen'&&cards[0]?.room){
+ if(cards[0]?.room){
    $('pictures').classList.add('kitchen');
-   kitchen=kitchenLesson();
+   lesson=illustratedLesson();
  }else cards.forEach(({en,zh,art,usIpa,section,focus},i)=>{
    if(last!==section){
      const block=el('section','');grid=el('div','','grid');
@@ -1281,8 +1370,15 @@ $('hide').onclick=()=>{hide($('hide').ariaPressed==='true');Study.refreshMode();
 $('loop').onclick=()=>{$('loop').ariaPressed=String($('loop').ariaPressed!=='true');Study.update()};
 $('listen').onclick=()=>{
  if(continuous===true){stop();$('status').textContent='已停止'}
- else{Study.route();play((kitchen||current===cards.length-1)?0:current,true)}
+ else{Study.route();play((lesson||current===cards.length-1)?0:current,true)}
 };
+if(offline)window.addEventListener('hashchange',()=>{
+ if(!offlineSelection(location.hash))return;
+ Study.route();
+ picker.value=url.searchParams.get('scene');
+ scrollTo(0,0);
+ load(true);
+});
 picker.onchange=()=>{Study.route();scrollTo(0,0);load()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
  picker.selectedIndex=(picker.selectedIndex+delta+scenes.length)%scenes.length;picker.onchange();
@@ -1294,24 +1390,29 @@ function handset(){
    Study.highlight(card,phase);
    card.title=phase==='playing'?'暂停':phase==='paused'?'继续':'点读';
  }
- kitchen?.sync(phase);
- $('listen').textContent=continuous===true?'停止连播':kitchen?'连播 27 词':'▶ 连播';
+ lesson?.sync(phase);
+ $('listen').textContent=continuous===true?'停止连播':lesson?'连播 '+cards.length+' 项':'▶ 连播';
  $('listen').setAttribute('aria-pressed',continuous===true);
- const mode=(continuous?($('loop').ariaPressed==='true'?'循环':'连播'):'')+(sentence?'例句':kitchen?'单词':continuous?'':'单张');
+ const mode=(continuous?($('loop').ariaPressed==='true'?'循环':'连播'):'')+(sentence?'例句':lesson?'单词':continuous?'':'单张');
  return {unit:'张',phase,position:(current+1)+'/'+cards.length+' '+mode};
 }
 Study.init({
  audio:player,area:$('deck'),item:activeCard,handset,
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
- replay:()=>reader.play(current),stage:()=>play(0,true),line:readAdjacent,pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
+ replay:()=>reader.play(current),stage:()=>play(0,true),line:readAdjacent,pick:n=>lesson?lesson.pick(n):play(n,continuous),
  get navigationHelp(){
-   return kitchen?[['A / D','切换分组'],['W / S','组内循环点读'],['← → · ↑ ↓','跨组切词 / 点读'],['1–9','按编号选词']]:
+   return lesson?[['A / D','切换分组'],['W / S','组内循环点读'],['← → · ↑ ↓','跨组切词 / 点读'],['1–9','按编号选词']]:
      [['← →','切换图卡'],['W / S · ↑ ↓ · A / D','点读上一张 / 下一张'],['1–9','按编号点读']];
  },
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
  focus:bringIntoView,
+ local:()=>offline?scenes.flatMap(([name,title])=>packedScenes[name].map((card,n)=>[
+   '图解',(card.focus||card.en).toLowerCase(),card.zh,[[1,title,()=>{
+     Study.route();picker.value=name;url.hash='card-'+n;load(true);
+   }]]
+ ])):[],
  openPath:target=>{
    if(picker.value===target.searchParams.get('scene'))navigate(+target.hash.slice(6));
    else{picker.value=target.searchParams.get('scene');url.hash=target.hash;load(true)}

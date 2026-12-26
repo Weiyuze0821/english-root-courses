@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>插画制作 · 图解词典</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163731;--green:#086653;--faint:#dfe9e3;--muted:#566d62;--paper:#fffaed}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1130px,93%);margin:auto;padding:24px 0 96px}
+header,.bar,.heading,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;justify-content:space-between;border-bottom:1px solid var(--faint)}
+h1,h2,p,figure{margin:0}
+h1{font-size:21px}h1 span{background:var(--green);color:#fff;margin-right:10px;padding:4px 7px;border-radius:12px 12px 12px 3px;font:700 23px Georgia}
+p,small,figcaption{color:var(--muted)}small{font-size:14px}
+.bar{margin:18px 0 26px}
+button,select,a{font:inherit;color:var(--green);cursor:pointer;text-decoration:none;font-weight:600}
+button,select,.primary{border:1px solid #cbded5;border-radius:10px;background:white;padding:8px 14px;min-height:44px}
+select{color:var(--ink);min-width:0;width:min(480px,100%);margin-right:auto;text-overflow:ellipsis}
+.primary,button:hover{background:var(--green);color:white}
+:focus-visible{outline:3px solid #db8b24;outline-offset:2px}
+.heading{justify-content:space-between}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.2;overflow-wrap:anywhere}
+#meaning{font-size:19px;font-weight:550;color:var(--muted);margin-top:5px}
+.tools{font-size:15px}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:24px 0 16px}
+figure{border-radius:18px;padding:14px;background:var(--paper)}
+figure:first-child{background:#f4f7f6}
+figure:nth-child(2){background:#eaf5f2}
+figure strong{color:var(--green)}
+figure svg{display:block;margin:0 auto;width:min(100%,225px);aspect-ratio:1}
+figcaption{font-size:14px;text-align:center}
+.note{font-size:14px;margin-bottom:26px}
+nav{justify-content:space-between;border-top:1px solid var(--faint);padding:20px 0 12px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,42vw),1fr));gap:12px}
+#grid button{padding:8px;border:2px solid transparent;background:var(--paper);border-radius:14px;color:var(--ink);line-height:1.22;
+ display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere;gap:4px;font-size:15px}
+#grid button:hover{border-color:#a9cdbd}
+#grid button[aria-current=true]{border-color:var(--green);background:#ecf7f2}
+#grid svg{width:100%;max-width:125px}
+#grid small{font-weight:450;font-size:13px}
+@media(max-width:620px){
+ main{padding-top:14px}.bar{gap:6px;margin-bottom:16px}select{width:100%}.bar button{padding:7px 12px}
+ #steps{gap:6px;margin:15px 0 10px}figure{padding:8px 3px;border-radius:10px;text-align:center;font-size:13px}
+ figcaption{display:none}#grid{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #grid button{font-size:13px}#grid small{font-size:12px}.note{font-size:13px}.tools{gap:16px}
+ header small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header><h1><span>Aa</span>插画制作</h1><small id="total"></small></header>
+ <div class="bar">
+  <select aria-label="选择主题" id="pages"></select>
+  <button id="prev" aria-label="上一幅">‹ 上一幅</button><button id="next" aria-label="下一幅">下一幅 ›</button>
+  <a id="practice" class="primary">回到练习 ↗</a>
+ </div>
+ <section class="heading">
+  <div aria-live="polite"><h2 id="term"></h2><p id="meaning"></p></div>
+  <div class="tools"><a id="download">下载 SVG ↓</a></div>
+ </section>
+ <p role="status" id="notice" hidden></p>
+ <section id="steps" aria-label="成图分解">
+  <figure><strong>01　轮廓</strong><div></div><figcaption>先看外形和比例</figcaption></figure>
+  <figure><strong>02　色块</strong><div></div><figcaption>区分主体和局部</figcaption></figure>
+  <figure><strong>03　成图</strong><div></div><figcaption>检查细节和指示位置</figcaption></figure>
+ </section>
+ <p class="note">这里用同一幅矢量图拆解轮廓和色块。点下方缩略图切换词条，用 ← → 逐幅查看。</p>
+ <nav><strong id="title"></strong><small id="counter"></small></nav>
+ <div id="grid"></div>
+</main>
+<script>
+const artwork={"topic-001":["教室里的人和物",19],"topic-002":["书架、文具、课本、字母和数字",24],"topic-003":["教室、食堂、操场和学校工作人员",21],"topic-004":["查词、朗读、拼写、提问与小组讨论",14],"topic-005":["发卷、填空、圈选、配对和订正",12],"topic-006":["电话种类、接听、拨号和留言",22],"topic-007":["用反义词描述大小、轻重、快慢和价格",24],"topic-008":["常见颜色及深浅",15],"topic-009":["基数词、序数词、大数和罗马数字",58],"topic-010":["分数、百分比、长度单位和物体尺寸",19],"topic-011":["一天的时段、早晚、时区与夏令时",19],"topic-012":["月份、四季、生日、假期与预约",22],"topic-013":["硬币、纸币、现金、支票和银行卡",20],"topic-014":["年龄、身高、体型和外貌",27],"topic-015":["发长、发型、发色与美发工具",28],"topic-016":["婚姻状态、单亲与重组家庭关系",11],"topic-017":["出生、入学、毕业、就业、恋爱和结婚",12],"topic-018":["生育、搬家、旅行及人生事件相关证件",15],"topic-019":["毕业典礼、上台领证、鼓掌与拍照",16],"topic-020":["毕业聚会、餐台、宾客、跳舞与祝酒",12],"topic-021":["市区、郊区、乡村和不同住所",16],"topic-022":["找房、签租约、搬家和买房",15],"topic-023":["楼层、入口、洗衣房、活动室和车库",17],"topic-024":["阳台、楼梯、门锁、邻居和房东",22],"topic-025":["独栋住宅、车道、前门、门铃与屋顶",25],"topic-026":["庭院、园艺工具、浇花和修剪草坪",28],"topic-027":["餐桌布置、杯盘、刀叉和调味罐",28],"topic-028":["沙发、茶几、灯具、壁炉和影音设备",27],"topic-029":["浴缸、淋浴、水龙头、毛巾和洗漱用品",29],"topic-030":["衣柜、床架、床品、床头柜和灯",27],"topic-031":["儿童床、婴儿用品、玩具和收纳",24],"topic-032":["扫帚、吸尘器、拖把和清洁用品",24],"topic-033":["停电、漏雨、门锁损坏及找人修理",14],"topic-034":["水管、暖气、下水道故障与虫害",16],"topic-035":["常见水果、坚果、果干及成熟程度",30],"topic-036":["叶菜、根茎、瓜类、豆类与调味蔬菜",29],"topic-037":["牛羊猪肉、禽肉部位和生熟状态",26],"topic-038":["面包、熟食、奶酪、鱼虾和贝类",30],"topic-039":["收银台、装袋、零食、饮料和烘焙材料",28],"topic-040":["瓶、罐、盒、袋和食物量词",24],"topic-041":["杯、勺、盎司、磅及食材称量",15],"topic-042":["打蛋、切菜、煎炒、烘烤和炖煮",23],"topic-043":["锅具、刀具、滤网、锅铲与烘焙工具",31],"topic-044":["汉堡、薯条、饮料、沙拉和调味酱",30],"topic-045":["餐厅后厨、服务人员与整套餐具",24],"topic-046":["制服、背心、开衫和正式礼服",14],"topic-047":["外套、保暖衣物、雨具和泳装",27],"topic-048":["睡衣、内衣、袜子与居家穿着",29],"topic-049":["鞋店、鞋各部位和不同鞋款",18],"topic-050":["包、钱包、首饰、手表和领带",25],"topic-051":["尺码、图案、材质、污渍和破损",25],"topic-052":["领口、袖长、松紧、长短与正式程度",22],"topic-053":["洗衣设备、洗涤、烘干、晾晒和熨衣",29],"topic-054":["衣服部位、针线、缝纫与改尺寸",33],"topic-055":["身体外部部位、五官和牙齿",34],"topic-056":["内脏、骨骼、手脚细节与五感",35],"topic-057":["洗澡、护肤、洗头和梳头",28],"topic-058":["口腔清洁、剃须、修甲和彩妆",28],"topic-059":["常见疾病与健康状况的名称",18],"topic-060":["就医相关动作、辅助用品和药房",24],"topic-061":["药品剂型、专科人员与视听辅助用品",23],"topic-062":["描述突发伤病和紧急状况",16],"topic-063":["急救箱、用品和急救相关词汇",18],"topic-064":["候诊、挂号、诊室和牙科用品",24],"topic-065":["预约、体检和牙科检查时的动作",15],"topic-066":["专科医生、病房设备和化验",21],"topic-067":["护理人员、急诊室与手术室",18],"topic-068":["从街景找商店、车行、公园和公共建筑",16],"topic-069":["市政厅、学校、邮局、图书馆和停车楼",14],"topic-070":["路口商店、红绿灯、人行横道和过街",19],"topic-071":["公交站、街角、人行道、停车和骑车",18],"topic-072":["购物中心里的专卖店和服务点",15],"topic-073":["百货商店、美食广场、扶梯和问讯处",10],"topic-074":["接送、照看孩子、玩耍和午睡",18],"topic-075":["婴幼儿座椅、推车、尿布和喂养用品",25],"topic-076":["信封地址、邮资、包裹和收寄信件",19],"topic-077":["柜台、账户、存取款和自动取款机",20],"topic-078":["馆员、书刊、目录检索与借书",25],"topic-079":["法庭角色与司法程序词汇",22],"topic-080":["常见违法犯罪事件名称",12],"topic-081":["街头与居家安全相关表达",9],"topic-082":["走失、事故、地震、火灾和救援人员",9],"topic-083":["干旱、暴风雪、飓风、洪水和搜救",8],"topic-084":["上车、下车、过桥、穿过隧道等方向短语",11],"topic-085":["轿车、旅行车、货车与拖车",19],"topic-086":["车辆外部、仪表盘与驾驶座周边",33],"topic-087":["座椅、发动机、后备箱与车辆状况表达",26],"topic-088":["航站楼、登机口、机舱和行李提取",23],"topic-089":["订票、托运、登机、飞行和抵达",21],"topic-090":["学前教育、中小学、职业学校与大学",12],"topic-091":["文章结构、标点、起草与修改",19],"topic-092":["美国历史时间线中的探索、移民和人口",5],"topic-093":["历史时间线中的发明、社会运动与选举",5],"topic-094":["政府机构、公民权利和责任相关词汇",18],"topic-095":["山川、海岸、岛屿、平原和其他地貌",22],"topic-096":["四则运算、形状、角度和数学分支",32],"topic-097":["理科名称、实验室器材与观察用语",24],"topic-098":["乐队、弦乐、管乐和打击乐器",24],"topic-099":["艺术、外语、计算机和体育等科目",14],"topic-100":["北美地图上的国家、州和省",7],"topic-101":["加拿大、美国与墨西哥的区域名称",19],"topic-102":["世界地图西半部",2],"topic-103":["世界地图东半部",5],"topic-104":["能源、污染、回收和节约资源",18],"topic-105":["行星、月相、太空探索和天文观测",28],"topic-106":["树木部位、树种、藤蔓和灌木",25],"topic-107":["花的结构、生长阶段和常见花卉",29],"topic-108":["鱼类、水生动物、贝类和两栖动物",28],"topic-109":["海洋哺乳动物与爬行动物",14],"topic-110":["鸟类部位、鸟种、昆虫与蛛形动物",31],"topic-111":["家畜、宠物和啮齿动物",22],"topic-112":["北美常见哺乳动物及皮毛、蹄爪",23],"topic-113":["其他地区的哺乳动物及象鼻、鬃毛等特征",28],"topic-114":["会计、建筑师、面包师和程序员等职业",16],"topic-115":["厨师、医生、工程师、园丁和理发师等职业",16],"topic-116":["管家、翻译、律师、护士和维修员等职业",16],"topic-117":["记者、销售员、教师、司机和作家等职业",16],"topic-118":["工作中要用到的技能和动作",19],"topic-119":["找招聘信息、申请、面试和询问薪资",12],"topic-120":["办公桌、文件柜、复印机与日常办公动作",22],"topic-121":["办公文具、传真机、碎纸机和文件整理用品",31],"topic-122":["电脑硬件、外设、软件和说明书",25],"topic-123":["酒店大堂、前台、客房和配套设施",22],"topic-124":["厂房、生产线、仓库和装卸区",19],"topic-125":["工作场所警示标志和防护用品名称",24],"topic-126":["作物、牲畜、农业机械和农场劳动",26],"topic-127":["工地人员、机械、建筑材料和施工动作",26],"topic-128":["常用手工具、电动工具和紧固件",28],"topic-129":["电线、管材、扳手和油漆工具",24],"topic-130":["动物园、博物馆、游乐园和比赛场所",27],"topic-131":["公园设施、游乐器械和野餐",20],"topic-132":["露营、徒步、划船和户外装备",24],"topic-133":["沙滩、海浪、遮阳用品和救生设施",26],"topic-134":["走、跑、投、接、传、跳和踢",13],"topic-135":["挥拍、伸展、游泳、骑行和比赛",13],"topic-136":["球场、教练、队员、裁判和团队球类",20],"topic-137":["个人运动项目与田径",18],"topic-138":["滑雪、滑冰、帆船、冲浪与潜水",12],"topic-139":["球拍、球类、护具与滑雪装备",27],"topic-140":["桌游、模型、收藏与手工",20],"topic-141":["编织、绘画、纸牌与角色扮演",20],"topic-142":["收音机、电视、音响与播放设备",18],"topic-143":["相机、拍摄配件、曝光和播放动作",23],"topic-144":["影视、戏剧、音乐演出与故事类型",16],"topic-145":["电视节目类型和描述书籍的形容词",14],"topic-146":["节日、庆祝活动、礼物和装饰品",20],"topic-147":["筹备聚会、邀请、许愿、吹蜡烛和拆礼物",12]};
+const $=id=>document.getElementById(id), ids=Object.keys(artwork);
+let page,index,file;
+
+const caption=n=>artwork[n][0];
+const count=n=>artwork[n][1];
+let pending,active;
+function drawings(rows){
+ const panels=[];
+ const parser=new DOMParser();
+ for(const card of rows){
+  if(!card.room)continue;
+  const board=parser.parseFromString(card.room,'image/svg+xml');
+  for(const tile of board.querySelectorAll(':root > g > g'))panels.push(tile.innerHTML);
+ }
+ if(panels.length!==rows.length)throw Error('Incomplete drawing set');
+ return rows.map(({en,zh},i)=>[en,zh,panels[i]]);
+}
+async function render(n,i){
+ if(!ids.includes(n))n=ids[0];
+ if(!Number.isInteger(i)||i<0||i>=count(n))i=0;
+ pending?.abort();
+ const request=pending=new AbortController();
+ const target='?scene='+n+'#card-'+i;
+ $('practice').href='./'+target;
+ $('pages').value=n;
+ $('download').hidden=true;
+ history.replaceState(null,'',target);
+ try{
+  if(page!==n){
+   $('notice').textContent='正在载入插画…';
+   $('notice').hidden=false;
+   const response=await fetch(n+'.json',{signal:request.signal});
+   if(!response.ok)throw Error('Unable to load artwork');
+   const rows=await response.json();
+   if(request!==pending)return;
+   if(rows.length!==count(n))throw Error('Incomplete lesson');
+   active=drawings(rows);
+  }
+  $('notice').hidden=true;
+  $('download').download=n+'-'+(i+1)+'.svg';
+  $('download').hidden=false;
+  show(n,i,active);
+ }catch(error){
+  if(request!==pending)return;
+  $('notice').textContent='插画载入失败，请刷新页面重试，或选择其他主题。';
+  $('notice').hidden=false;
+ }
+}
+function route(){
+ const n=new URLSearchParams(location.search).get('scene');
+ render(n,Number(location.hash.slice(6)));
+}
+
+for(const n of ids)$('pages').add(new Option(caption(n),n));
+$('total').textContent=ids.length+' 个主题 · '+ids.reduce((sum,n)=>sum+count(n),0).toLocaleString('en-US')+' 项';
+function svgFor(raw,tag){
+ const el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ el.setAttribute('viewBox','0 0 100 100');
+ el.setAttribute('aria-hidden','true');
+ el.innerHTML=raw;
+ // The same drawing appears four times. Give each instance private gradients.
+ for(const def of el.querySelectorAll('[id]')){
+  const before=def.id,after=tag+'-'+before;
+  def.id=after;
+  for(const node of el.querySelectorAll('[fill],[stroke],[href],[clip-path]')){
+   for(const attr of ['fill','stroke','href','clip-path']){
+    const v=node.getAttribute(attr);
+    if(v==='url(#'+before+')')node.setAttribute(attr,'url(#'+after+')');
+    if(v==='#'+before)node.setAttribute(attr,'#'+after);
+   }
+  }
+ }
+ return el;
+}
+function study(svg,stage){
+ if(stage===2)return svg;
+ for(const shape of svg.querySelectorAll('path,circle,ellipse,rect,line,polygon,polyline,text')){
+  const value=shape.getAttribute('fill'), stroke=shape.getAttribute('stroke');
+  if(stage===0){
+   if(value && value!=='none'){
+    if(shape.localName==='text'){shape.setAttribute('fill','#34504b');continue}
+    shape.setAttribute('fill','#fff');
+    shape.setAttribute('stroke','#34504b');
+    shape.setAttribute('stroke-width','1.1');
+   }else if(stroke && stroke!=='none')shape.setAttribute('stroke','#34504b');
+  }else if(value && value!=='none'){
+   const grad=svg.getElementById(value.slice(5,-1));
+   if(grad?.children.length)shape.setAttribute('fill',grad.children[Math.floor(grad.children.length/2)].getAttribute('stop-color'));
+   shape.setAttribute('stroke','none');
+  }else if(Number(shape.getAttribute('stroke-width')||2)<4)shape.setAttribute('opacity','.14');
+ }
+ return svg;
+}
+function show(n,i,items){
+ if(n!==page){
+  page=n;
+  $('pages').value=n;
+  $('title').textContent=caption(n);
+  $('grid').replaceChildren(...items.map(([en,zh,art],j)=>{
+   const button=document.createElement('button'), cn=document.createElement('small');
+   cn.textContent=zh;
+   button.append(svgFor(art,'thumb'+j),en,cn);
+   button.onclick=()=>{render(n,j);window.scrollTo(0,0)};
+   return button;
+  }));
+ }
+ index=i;
+ const [en,zh,raw]=items[i];
+ $('term').textContent=en;
+ $('meaning').textContent=zh;
+ $('counter').textContent=(i+1)+' / '+items.length;
+ [...$('grid').children].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ document.querySelectorAll('figure div').forEach((el,k)=>el.replaceChildren(study(svgFor(raw,'art'+k),k)));
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="600" height="600">'+raw+'</svg>';
+ if(file)URL.revokeObjectURL(file);
+ file=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ $('download').href=file;
+}
+function step(dir){
+ if(!page||!$('notice').hidden)return;
+ const next=index+dir;
+ if(next>=0&&next<count(page))return render(page,next);
+ const n=ids[(ids.indexOf(page)+dir+ids.length)%ids.length];
+ render(n,dir>0?0:count(n)-1);
+}
+$('pages').onchange=e=>render(e.target.value,0);
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
