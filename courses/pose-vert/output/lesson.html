@@ -244,7 +244,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  #s-dock .s-icon:not(#s-help){width:auto;font-size:18px}
  #s-dock #s-info{padding-inline:5px;text-align:center}
  .s-line-keys{display:inline;margin-left:10px;color:#5d7167;font-size:13px;font-weight:450;letter-spacing:0}
- .transcript::before{content:"↑ ↓ 切换 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
+ .transcript::before{content:"W / S 或 ↑ ↓ 切句 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
  .picture[data-keycap]{position:relative}
  .picture[data-keycap]::after{position:absolute;top:7px;right:7px}
  .picture[data-keycap]{padding-right:32px}
@@ -1938,8 +1938,12 @@ window.Study = (() => {
     show('快捷键与手势');
     const keys=studying()?[
       ['Space','播放 / 暂停'],['R · ⇧R','重听当前内容 / 从头播放'],
-      ...(rootPage?[['← → · A D','切换阶段'],['⌘← → · ⌘A D','切换单词']]:[['← →','切换单词或图卡']]),
-      ['↑ ↓ · 1–9',cfg.lineHelp],['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
+      ...(cfg.navigationHelp || [
+        ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
+        ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
+        ['W / S · ↑ ↓ · 1–9',cfg.lineHelp]
+      ]),
+      ['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
       ['J · K · L','熟悉 / 不熟悉 / 待复习'],['Z','撤销上次标记'],['V','自测揭晓 / 再次遮住'],
       ['G · M','专注模式 / 练习设置'],['/ · ?','跨课查词 / 快捷键'],['Esc','关闭弹窗或停止播放']
     ]:[['/','查词'],['?','快捷键'],['Esc','关闭弹窗']];
@@ -2111,12 +2115,13 @@ window.Study = (() => {
     else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
     else if(studying()){
       const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
+      const vertical=['arrowup','w'].includes(key)?-1:['arrowdown','s'].includes(key)?1:0;
       if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
       else if(e.metaKey)return;
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
-        if(dir&&key.startsWith('arrow'))fn=()=>move(dir);
-        else if(key==='arrowup'||key==='arrowdown')fn=()=>cfg.line(key==='arrowup'?-1:1);
+        if(dir)fn=()=>move(dir);
+        else if(vertical)fn=()=>cfg.line(vertical);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
         else fn=({c:startPeek,r:cfg.replay,f:()=>mark('star'),e:()=>mark('done'),j:()=>mark('easy'),

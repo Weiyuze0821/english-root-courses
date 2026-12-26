@@ -218,7 +218,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  #s-dock .s-icon:not(#s-help){width:auto;font-size:18px}
  #s-dock #s-info{padding-inline:5px;text-align:center}
  .s-line-keys{display:inline;margin-left:10px;color:#5d7167;font-size:13px;font-weight:450;letter-spacing:0}
- .transcript::before{content:"↑ ↓ 切换 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
+ .transcript::before{content:"W / S 或 ↑ ↓ 切句 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
  .picture[data-keycap]{position:relative}
  .picture[data-keycap]::after{position:absolute;top:7px;right:7px}
  .picture[data-keycap]{padding-right:32px}

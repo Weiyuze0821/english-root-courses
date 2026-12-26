@@ -503,8 +503,12 @@ window.Study = (() => {
     show('快捷键与手势');
     const keys=studying()?[
       ['Space','播放 / 暂停'],['R · ⇧R','重听当前内容 / 从头播放'],
-      ...(rootPage?[['← → · A D','切换阶段'],['⌘← → · ⌘A D','切换单词']]:[['← →','切换单词或图卡']]),
-      ['↑ ↓ · 1–9',cfg.lineHelp],['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
+      ...(cfg.navigationHelp || [
+        ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
+        ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
+        ['W / S · ↑ ↓ · 1–9',cfg.lineHelp]
+      ]),
+      ['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
       ['J · K · L','熟悉 / 不熟悉 / 待复习'],['Z','撤销上次标记'],['V','自测揭晓 / 再次遮住'],
       ['G · M','专注模式 / 练习设置'],['/ · ?','跨课查词 / 快捷键'],['Esc','关闭弹窗或停止播放']
     ]:[['/','查词'],['?','快捷键'],['Esc','关闭弹窗']];
@@ -676,12 +680,13 @@ window.Study = (() => {
     else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
     else if(studying()){
       const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
+      const vertical=['arrowup','w'].includes(key)?-1:['arrowdown','s'].includes(key)?1:0;
       if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
       else if(e.metaKey)return;
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
-        if(dir&&key.startsWith('arrow'))fn=()=>move(dir);
-        else if(key==='arrowup'||key==='arrowdown')fn=()=>cfg.line(key==='arrowup'?-1:1);
+        if(dir)fn=()=>move(dir);
+        else if(vertical)fn=()=>cfg.line(vertical);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
         else fn=({c:startPeek,r:cfg.replay,f:()=>mark('star'),e:()=>mark('done'),j:()=>mark('easy'),
@@ -1150,9 +1155,9 @@ document.addEventListener('keydown',e=>{
     e.target.closest('input,textarea,select,dialog,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]'))return;
  if(kitchen)return kitchen.key(e);
  const key=e.key.toLowerCase();
- if(!cards.length||!['a','d','w','s'].includes(key))return;
+ if(!cards.length||!['a','d'].includes(key))return;
  e.preventDefault();
- if(!e.repeat)readAdjacent(key==='a'||key==='w'?-1:1);
+ if(!e.repeat)readAdjacent(key==='a'?-1:1);
 });
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 function activeCard(){
@@ -1300,7 +1305,10 @@ Study.init({
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
  replay:()=>reader.play(current),stage:()=>play(0,true),line:readAdjacent,pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
- get lineHelp(){return kitchen?'A / D 切分组，W / S 切组内单词，↑ / ↓ 跨组点读，数字选词':'W / S 或 A / D 点读上一张 / 下一张，数字按编号点读'},
+ get navigationHelp(){
+   return kitchen?[['A / D','切换分组'],['W / S','组内循环点读'],['← → · ↑ ↓','跨组切词 / 点读'],['1–9','按编号选词']]:
+     [['← →','切换图卡'],['W / S · ↑ ↓ · A / D','点读上一张 / 下一张'],['1–9','按编号点读']];
+ },
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
  focus:bringIntoView,
