@@ -1,11 +1,148 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>图解日常 · 英语学习</title><link rel="stylesheet" href="../style.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>图解日常 · 英语学习</title><link rel="stylesheet" href="../style.css"><style>body:has(#pictures.kitchen){background:white}
+#pictures.kitchen{--green:#086653;--ink:#163731;--line:#deebe4;color:var(--ink);max-width:1184px}
+.kitchen>.hero,.kitchen #picture-controls+.bar{display:none}
+.kitchen #picture-controls{background:#fff;margin-bottom:0}
+.kitchen #deck{font-family:system-ui,"PingFang SC",sans-serif;line-height:1.45}
+.k-top,.k-modes,#k-groups,.k-options,#k-test-actions{display:flex;align-items:center}
+.k-top{margin:14px 0 10px;justify-content:space-between}
+.k-top h1{font-size:27px;letter-spacing:-.02em}
+.k-modes{background:#eff6f1;padding:4px;border-radius:15px;flex:none}
+.k-modes button,#k-groups button,.k-options button,.k-row,#k-example,#k-word{
+ min-height:44px;background:transparent;border:0;padding:0 15px;color:var(--ink);touch-action:manipulation}
+.k-modes button[aria-pressed=true]{box-shadow:0 1px 6px #15372c24;background:white;color:var(--green)}
+#k-groups{gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#k-groups button{padding:0 3px 6px;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}
+#k-groups button[aria-pressed=true]{border-color:currentColor;color:var(--green);font-weight:720}
+.k-work{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(354px,1fr);gap:clamp(24px,3vw,48px)}
+#k-room{position:relative;aspect-ratio:8/5;border-radius:22px;isolation:isolate;overflow:hidden}
+#k-room svg{display:block;width:100%;height:100%}
+#k-room .k-pin{position:absolute;transform:translate(-50%,-50%);width:max(44px,10%);height:max(44px,16%);min-height:0;
+ border:0;background:none;padding:0;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k-pin span,.k-row>span:first-child{display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.k-pin span{width:34px;height:34px;font-size:18px;box-shadow:0 2px 7px #16373142;border:2px solid #25554b;color:#104c40;background:white}
+.k-pin:hover span{transform:scale(1.07)}
+#deck:not(.k-masked) .k-pin.here span{background:var(--green);color:white;box-shadow:0 0 0 6px #ffdb62aa,0 3px 9px #253b2966;border-color:white}
+.k-pin.miss span{background:#9c381b;color:white;border-color:white}
+.k-options{margin:8px 0;gap:14px;color:var(--muted);font-size:15px}
+.k-options>span{margin-right:auto}
+.k-options label{display:flex;align-items:center;gap:4px;min-height:44px;cursor:pointer}
+.k-options input{accent-color:var(--green);width:17px;height:17px}
+.k-options button{color:var(--green);padding:0 6px}
+.k-options button[aria-pressed=true],.k-row:hover,#k-example:hover,#k-example.speaking{background:#edf8f1;color:var(--green)}
+.k-detail{min-width:0}
+#k-position{font-size:14px;color:var(--muted);margin-bottom:12px}
+#k-word,#k-example{width:100%;text-align:left;justify-content:space-between;padding:0}
+#k-word strong{display:block;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.03em;line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
+#k-word small,#k-word .cn,#k-example .cn{font-weight:450;color:var(--muted);font-size:16px}
+#k-word .cn{display:inline-block;margin-left:6px}
+#k-word svg{padding:11px;flex:none;stroke:white;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;background:var(--green);border-radius:50%;fill:none}
+#k-word.speaking svg{box-shadow:0 0 0 5px #d2f3de}
+#k-example{display:grid;gap:4px;margin:12px 0 0 -8px;padding:8px;width:calc(100% + 16px);justify-content:stretch}
+#k-example .english{font-size:20px;font-weight:520}
+#k-example b,#k-say{color:var(--green)}
+#k-say{margin-top:4px;font-size:15px}
+#k-words{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:grid;gap:2px}
+.k-row{padding:7px 10px;gap:12px;justify-content:start;font-size:17px;text-align:left}
+.k-row strong{font-weight:570}
+.k-row>span:first-child{background:#edf4ef;font-size:14px;width:26px;height:26px;color:#47685e;flex:none}
+.k-row .cn{margin-left:auto;font-size:15px;color:var(--muted);font-weight:450;white-space:nowrap}
+.k-row.selected{background:#e6f6ec;color:var(--green)}
+.k-row.selected>span:first-child{background:var(--green);color:white}
+#k-test-actions{gap:10px;margin-top:16px}
+#k-test-actions button{flex:auto;min-height:44px}
+#k-answer{margin-top:14px;font-size:18px}
+#deck:not(.k-testing) :is(#k-answer,#k-test-actions),#deck.k-testing :is(#k-words,.k-options),
+#deck.k-masked :is(#k-word,#k-example),body.study-focus #k-words{display:none}
+body.study-hide-zh .kitchen .cn{visibility:hidden}
+@media(min-width:901px){
+ #pictures.kitchen{width:min(92%,1184px)}
+ .k-work>div:first-child{position:sticky;top:85px;align-self:start}
+}
+@media(max-width:900px){
+ .k-work{display:block}
+ .k-top{margin:10px 0 6px}
+ .k-top h1{font-size:21px}
+ .k-modes button{padding:0 12px;font-size:15px}
+ #k-groups{gap:0;justify-content:space-between;margin-bottom:12px}
+ #k-groups button{font-size:14px;padding:2px 2px 6px}
+ #k-room{border-radius:16px}
+ .k-pin span{width:27px;height:27px;font-size:15px}
+ .k-options{gap:4px;margin:2px 0 10px;border-bottom:1px solid var(--line);font-size:13px}
+ .k-options button{font-size:14px;padding:0 4px}
+ #k-position{margin:0 0 5px}
+ #k-word strong{font-size:28px}
+ #k-example{margin-top:5px}
+ #k-example .english{font-size:19px}
+ .k-row{font-size:16px;padding:9px 8px;gap:8px}
+ #deck.k-testing .k-detail{margin-top:16px}
+}
+@media(max-width:370px){
+ .k-top h1{font-size:17px}
+ .k-modes button{padding:0 8px;font-size:14px}
+ #k-groups button,.k-row .cn{font-size:13px}
+ #k-word strong{font-size:24px}
+ .k-options{font-size:12px}
+ #pictures.kitchen #listen{font-size:12px}
+}
+@media(min-width:901px){
+ .kitchen>nav{padding:10px 0}
+ .kitchen #picture-controls{padding:6px 0}
+ .k-top{margin:6px 0 3px}
+ #k-groups{margin-bottom:14px}
+ .k-work>div:first-child{top:65px}
+}
+@media(max-height:740px) and (min-width:901px){
+ .k-work>div:first-child{position:static}
+}
+@media(max-height:700px) and (max-width:680px){
+ #pictures.kitchen #picture-controls{position:static}
+ .kitchen .k-top{margin:2px 0}
+ .kitchen #k-groups{margin-bottom:6px}
+ #k-position{display:none}
+ #k-word strong{font-size:22px}
+ #k-example .english{font-size:17px}
+ #k-example{padding-block:2px;gap:2px}
+ #k-word small,#k-example .cn,#k-word .cn{font-size:14px}
+}
+</style></head>
 <body data-study-root="../"><main id="pictures">
 <nav><a class="brand" href="../">学习总览</a><a href="../word-chains/">串词速记 →</a></nav>
 <header class="hero"><div><div class="eyebrow">Picture dictionary</div><h1>图解日常</h1><p>点一张图卡听发音，也可以连续听完整个场景。</p></div></header>
 <div class="bar controls" id="picture-controls"><div class="scene-choice"><a href="../" class="s-phone" aria-label="学习总览">‹ 总览</a><select id="scene" aria-label="生活场景"></select><button id="jump-card" class="s-phone" aria-haspopup="dialog">选图</button></div><div class="line"><button id="prev" aria-label="上一场景">‹</button><button id="next" aria-label="下一场景">›</button><button id="hide" data-keycap="C" class="study-hold" title="切换中文（C），按住临时查看" aria-pressed="false">遮住中文</button><button id="loop" aria-pressed="false">循环</button><button id="listen" class="primary" disabled>▶ 连播</button></div></div>
 <div class="bar"><h2 id="topic"></h2><span id="status" role="status" class="sub"></span></div>
 <div id="deck"></div>
+
+<template id="kitchen-layout">
+  <div class="k-top">
+    <h1 id="k-title"></h1>
+    <div class="k-modes">
+      <button id="k-read" aria-pressed="true">看图点读</button>
+      <button id="k-quiz" aria-pressed="false">听音找物</button>
+    </div>
+  </div>
+  <div id="k-groups" role="group" aria-label="厨房场景"></div>
+  <div class="k-work">
+    <div>
+      <div id="k-room"></div>
+      <div class="k-options">
+        <span>点数字听发音</span>
+        <label><input type="checkbox" id="k-both" checked>连播含例句</label>
+        <button id="k-group-play" aria-pressed="false">本组连播</button>
+      </div>
+    </div>
+    <div class="k-detail">
+      <div id="k-position"></div>
+      <button id="k-word"><span><strong lang="en"></strong><small></small> <span class="cn"></span></span>
+        <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+      </button>
+      <button id="k-example"><span class="english" lang="en"></span><span class="cn"></span><span id="k-say">▶ 听例句</span></button>
+      <div id="k-answer" role="status"></div>
+      <div id="k-test-actions"><button id="k-again">重听单词</button><button id="k-continue" class="primary">下一题</button></div>
+      <div id="k-words"></div>
+    </div>
+  </div>
+</template>
 
 <audio id="player" playsinline></audio>
 </main><script>
@@ -825,40 +962,220 @@ if(!url.search&&recent.url){
 }
 const which=url.searchParams.get('scene');
 picker.value=scenes.some(x=>x[0]===which)?which:'kitchen';
-let cards=[],current=0,seq=0,continuous=false;
+let cards=[],current=0,seq=0,continuous=false,sentence=false,kitchen=null;
+// Kitchen pins use the original global card IDs. Their on-screen numbers restart in each room.
+function kitchenLesson(){
+ const groups=[],pins=[],rows=[];
+ let room,quiz=null;
+ $('deck').append($('kitchen-layout').content.cloneNode(true));
+ cards.forEach((card,i)=>{
+   if(card.room){
+     const tab=el('button',['橱柜水槽','台面电器','锅具炉灶','备餐用具'][groups.length]);
+     const group={start:i,end:i,title:card.section,tab};
+     groups.push(group);
+     tab.onclick=()=>{
+       Study.route();
+       if(quiz)startQuiz(group);
+       else play(i,false,Study.prefs.auto);
+     };
+     $('k-groups').append(tab);
+   }
+   const group=groups.at(-1);
+   group.end=i;
+   const number=String(i-group.start+1);
+   const pin=el('button','','k-pin');
+   pin.id='card-'+i;
+   pin.append(el('span',number));
+   pin.style.left=card.point[0]/8+'%';
+   pin.style.top=card.point[1]/5+'%';
+   pin.onclick=()=>quiz?answer(i):point(i);
+   pins.push(pin);
+   const row=el('button','','k-row');
+   row.dataset.studyTerm=card.en;
+   row.dataset.index=i;
+   row.append(el('span',number),el('strong',card.en),el('span',card.zh,'cn'));
+   row.onclick=()=>point(i);
+   rows.push(row);
+ });
+ for(const group of groups){
+   group.tab.setAttribute('aria-label',group.title+'，'+(group.end-group.start+1)+' 个词');
+ }
+ function render(){
+   const group=groups.find(g=>current<=g.end);
+   if(group!==room){
+     const focused=pins.includes(document.activeElement);
+     for(const pin of $('k-room').querySelectorAll('[data-audio-state]'))delete pin.dataset.audioState;
+     room=group;
+     $('k-title').textContent=room.title;
+     for(const g of groups)g.tab.setAttribute('aria-pressed',String(g===room));
+     $('k-room').innerHTML=cards[room.start].room;
+     $('k-room').append(...pins.slice(room.start,room.end+1));
+     $('k-words').replaceChildren(...rows.slice(room.start,room.end+1));
+     if(focused)pins[current].focus({preventScroll:true});
+   }
+   const masked=quiz&&!quiz.solved, card=cards[current];
+   $('deck').classList.toggle('k-testing',!!quiz);
+   $('deck').classList.toggle('k-masked',!!masked);
+   $('k-read').ariaPressed=String(!quiz);
+   $('k-quiz').ariaPressed=String(!!quiz);
+   $('jump-card').disabled=!!quiz;
+   if(quiz)sync(reader.phase());
+   $('listen').disabled=!!quiz;
+   for(let i=room.start;i<=room.end;i++){
+     const number=i-room.start+1;
+     pins[i].classList.remove('miss');
+     pins[i].setAttribute('aria-label',masked?'位置 '+number:number+' '+cards[i].en);
+     if(masked)delete pins[i].dataset.studyTerm;
+     else pins[i].dataset.studyTerm=cards[i].en;
+     rows[i].classList.toggle('selected',i===current);
+   }
+   const total=room.end-room.start+1;
+   $('k-position').textContent=(quiz?'听音找物 · '+(quiz.at+1):'本组单词 · '+(current-room.start+1))+' / '+total;
+   $('k-word').querySelector('strong').textContent=card.en;
+   $('k-word').querySelector('small').textContent=card.usIpa;
+   $('k-word').querySelector('.cn').textContent=card.zh;
+   const [before,after]=card.example.split(card.en);
+   $('k-example').querySelector('.english').replaceChildren(before,el('b',card.en),after);
+   $('k-example').querySelector('.cn').textContent=card.translation;
+   $('k-answer').textContent=masked?'听单词，点图中对应的位置。':'找对了！听一遍例句，试着跟读。';
+   $('k-continue').disabled=!!masked;
+   $('k-continue').textContent=quiz?.at===total-1?'再练一轮':'下一题';
+ }
+ function answer(n){
+   if(!quiz||quiz.solved)return;
+   if(n!==current){
+     pins[n].classList.add('miss');
+     $('k-answer').textContent='再听一次，试试别的位置。';
+   }else{
+     quiz.solved=true;
+     render();
+     pins[n].classList.add('here');
+     pins[n].setAttribute('aria-current','true');
+     Study.reset();
+   }
+   reader.play(current);
+ }
+ function ask(){
+   quiz.solved=false;
+   play(quiz.order[quiz.at]);
+   pins[room.start].focus({preventScroll:true});
+ }
+ function startQuiz(group){
+   stop();Study.route();
+   const order=Array.from({length:group.end-group.start+1},(_,i)=>group.start+i);
+   for(let i=order.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));
+     [order[i],order[j]]=[order[j],order[i]];
+   }
+   quiz={order,at:0};ask();
+ }
+ function exitQuiz(){
+   quiz=null;stop();choose(current,false);
+ }
+ function key(e){
+   if(!quiz||e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||
+      e.target.closest('select,input,dialog')||document.querySelector('dialog[open]'))return;
+   if(/^[1-9]$/.test(e.key))pick(+e.key-1);
+   else if(e.key==='Escape'){exitQuiz();$('k-quiz').focus()}
+   else if(e.key==='ArrowRight')$('k-continue').click();
+   else if(e.key.toLowerCase()==='r')$('k-again').click();
+   else return;
+   e.preventDefault();
+ }
+ function pick(n){
+   const index=room.start+n;
+   if(index>room.end)return;
+   if(quiz)answer(index);
+   else play(index,continuous);
+ }
+ function sync(phase){
+   const playing=phase==='playing'||phase==='gap';
+   $('k-say').textContent=sentence&&playing?'Ⅱ 暂停例句':sentence&&phase==='paused'?'▶ 继续例句':'▶ 听例句';
+   $('k-example').classList.toggle('speaking',sentence&&playing);
+   $('k-word').classList.toggle('speaking',!sentence&&playing);
+   $('k-group-play').ariaPressed=String(continuous==='group');
+   $('k-group-play').textContent=continuous==='group'?'停止连播':'本组连播';
+ }
+ $('k-quiz').onclick=()=>startQuiz(room);
+ $('k-read').onclick=exitQuiz;
+ $('k-continue').onclick=()=>{
+   if(++quiz.at===quiz.order.length)startQuiz(room);
+   else ask();
+ };
+ $('k-again').onclick=()=>{sentence=false;reader.play(current)};
+ $('k-word').onclick=()=>point(current);
+ $('k-example').onclick=()=>{
+   continuous=false;
+   if(sentence)reader.toggle();
+   else{sentence=true;reader.play(current)}
+ };
+ $('k-both').checked=Study.read('kitchen-sentences',true);
+ $('k-both').onchange=()=>Study.write('kitchen-sentences',$('k-both').checked);
+ $('k-group-play').onclick=()=>{
+   if(continuous==='group')stop();
+   else{Study.route();play(room.start,'group')}
+ };
+ return {render,pick,key,sync,group:()=>room,testing:()=>!!quiz,masked:()=>quiz&&!quiz.solved};
+}
+
+document.addEventListener('keydown',e=>kitchen?.key(e),true);
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 function activeCard(){
- if(!cards[current])return null;
+ if(!cards[current]||kitchen?.testing())return null;
  const card=cards[current];
  return {id:'picture:'+picker.value+':'+current,word:card.focus||card.en,source:'图解日常',
    position:(current+1)+' / '+cards.length+' · 剩 '+(cards.length-current-1),
    url:'picture-dictionary/?scene='+picker.value+'#card-'+current};
 }
 const reader=Study.player(player,{
- load:n=>({data:cards[n].audio}),
+ load:n=>({data:sentence?cards[n].sentence:cards[n].audio}),
+ error(){continuous=false;Study.update()},
  paint(n,on,time){
    if(time!==undefined)return;
    $('card-'+n)?.classList.toggle('playing',on);
    $('status').textContent=cards.length?(n+1)+' / '+cards.length+(on?(continuous?' · 场景连播':' · 单张点读'):''):'';
  },
  ended(n){
-   if(continuous&&(n+1<cards.length||$('loop').ariaPressed==='true'))play((n+1)%cards.length,true);
+   if(continuous&&kitchen&&!sentence&&$('k-both').checked){
+     sentence=true;reader.play(n);return;
+   }
+   const group=continuous==='group'?kitchen.group():null;
+   const end=group?.end??cards.length-1;
+   if(continuous&&(n<end||$('loop').ariaPressed==='true'))play(n<end?n+1:(group?.start??0),continuous);
    else{continuous=false;Study.update()}
  }
 });
+// The dock is hidden while finding objects. Keep the example button live after a correct guess.
+for(const event of ['play','pause','ended','emptied']){
+ player.addEventListener(event,()=>{if(kitchen?.testing())kitchen.sync(reader.phase())});
+}
 function choose(n,scroll=true){
  if(!cards[n])return;
- reader.select(n);current=n;
+ reader.select(n);current=n;sentence=false;
  const previous=document.querySelector('.here');
  if(previous){previous.classList.remove('here');previous.title='点读';previous.removeAttribute('aria-current')}
- const b=$('card-'+n);b.classList.add('here');b.setAttribute('aria-current','true');
+ kitchen?.render();
+ const b=$('card-'+n);
+ if(!kitchen?.masked()){b.classList.add('here');b.setAttribute('aria-current','true')}
  $('status').textContent=(n+1)+' / '+cards.length;
- history.replaceState(null,'','?scene='+picker.value+'#card-'+n);
+ if(!kitchen?.testing())history.replaceState(null,'','?scene='+picker.value+'#card-'+n);
  Study.reset();
- if(scroll)Study.visible(b,$('picture-controls').offsetHeight+8);
+ if(scroll)bringIntoView();
+}
+function bringIntoView(){
+ if(kitchen){
+   const room=$('k-room').getBoundingClientRect(),controls=$('picture-controls');
+   const top=getComputedStyle(controls).position==='sticky'?controls.offsetHeight:0;
+   const bottom=$('s-dock').hidden?innerHeight:$('s-dock').getBoundingClientRect().top;
+   const example=$('k-example').getBoundingClientRect();
+   const fit=example.bottom-room.top<bottom-top-10;
+   if(room.top<top||room.bottom>bottom||(fit&&example.bottom>bottom))
+     window.scrollBy(0,room.top-top-6);
+ }else Study.visible($('card-'+current),$('picture-controls').offsetHeight+8);
 }
 function play(n,all=false,say=true){
  if(!cards[n])return;
+ if(all==='group'&&cards[n].section!==cards[current].section)all=false;
  continuous=all;choose(n);
  if(say)reader.play(n);
 }
@@ -866,8 +1183,9 @@ function stop(){continuous=false;reader.stop()}
 function point(n){
  if(!cards[n])return;
  if(n===current){
-   reader.toggle();
-   Study.visible($('card-'+n),$('picture-controls').offsetHeight+8);
+   if(sentence){continuous=false;sentence=false;reader.play(n)}
+   else reader.toggle();
+   bringIntoView();
  }else{Study.route();play(n,continuous)}
 }
 $('jump-card').onclick=()=>{
@@ -876,7 +1194,9 @@ $('jump-card').onclick=()=>{
  });
 };
 async function load(first=false){
- stop();cards=[];Study.update(); const version=++seq,name=picker.value;
+ stop();cards=[];kitchen=null;sentence=false;Study.update();
+ $('deck').classList.remove('k-testing','k-masked');
+ $('pictures').classList.remove('kitchen'); const version=++seq,name=picker.value;
  $('deck').replaceChildren();$('listen').disabled=true;$('jump-card').disabled=true;
  $('topic').textContent=scenes[picker.selectedIndex][1];$('status').textContent='载入图卡…';
  if(!first)history.replaceState(null,'','?scene='+name);
@@ -885,7 +1205,10 @@ async function load(first=false){
  if(!response.ok)throw Error();
  const data=await response.json();if(version!==seq)return;
  cards=data;let last='',grid;
- cards.forEach(({en,zh,art,usIpa,section,focus},i)=>{
+ if(name==='kitchen'&&cards[0]?.room){
+   $('pictures').classList.add('kitchen');
+   kitchen=kitchenLesson();
+ }else cards.forEach(({en,zh,art,usIpa,section,focus},i)=>{
    if(last!==section){
      const block=el('section','');grid=el('div','','grid');
      block.append(el('h3',section),grid);$('deck').append(block);last=section;
@@ -917,8 +1240,8 @@ hide(Study.read('picture-zh',true),true);
 $('hide').onclick=()=>{hide($('hide').ariaPressed==='true');Study.refreshMode();Study.update()};
 $('loop').onclick=()=>{$('loop').ariaPressed=String($('loop').ariaPressed!=='true');Study.update()};
 $('listen').onclick=()=>{
- if(continuous){stop();$('status').textContent='已停止'}
- else{Study.route();play(current===cards.length-1?0:current,true)}
+ if(continuous===true){stop();$('status').textContent='已停止'}
+ else{Study.route();play((kitchen||current===cards.length-1)?0:current,true)}
 };
 picker.onchange=()=>{Study.route();scrollTo(0,0);load()};
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
@@ -931,25 +1254,26 @@ function handset(){
    Study.highlight(card,phase);
    card.title=phase==='playing'?'暂停':phase==='paused'?'继续':'点读';
  }
- $('listen').textContent=continuous?'停止连播':'▶ 连播';
- $('listen').setAttribute('aria-pressed',continuous);
- const mode=continuous?($('loop').ariaPressed==='true'?'循环':'连播'):'单张';
+ kitchen?.sync(phase);
+ $('listen').textContent=continuous===true?'停止连播':kitchen?'连播 27 词':'▶ 连播';
+ $('listen').setAttribute('aria-pressed',continuous===true);
+ const mode=(continuous?($('loop').ariaPressed==='true'?'循环':'连播'):'')+(sentence?'例句':kitchen?'单词':continuous?'':'单张');
  return {unit:'张',phase,position:(current+1)+'/'+cards.length+' '+mode};
 }
 Study.init({
  audio:player,area:$('deck'),item:activeCard,handset,
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
- replay:()=>play(current,continuous),stage:()=>play(0,true),line:d=>play(current+d,continuous),pick:n=>play(n,continuous),
- lineHelp:'上 / 下一张点读，数字直达前九张',
+ replay:()=>reader.play(current),stage:()=>play(0,true),line:d=>play(current+d,continuous),pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
+ lineHelp:'上 / 下一张点读，数字按图中编号点读',
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
- focus:()=>Study.visible($('card-'+current),$('picture-controls').offsetHeight),
+ focus:bringIntoView,
  openPath:target=>{
    if(picker.value===target.searchParams.get('scene'))navigate(+target.hash.slice(6));
    else{picker.value=target.searchParams.get('scene');url.hash=target.hash;load(true)}
  },
- selectTerm:term=>{continuous=false;choose(+term.id.slice(5))}
+ selectTerm:term=>{continuous=false;choose(+(term.dataset.index??term.id.slice(5)))}
 });
 load(true);
 </script></body></html>
