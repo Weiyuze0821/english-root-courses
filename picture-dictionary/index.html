@@ -973,11 +973,7 @@ function kitchenLesson(){
      const tab=el('button',['橱柜水槽','台面电器','锅具炉灶','备餐用具'][groups.length]);
      const group={start:i,end:i,title:card.section,tab};
      groups.push(group);
-     tab.onclick=()=>{
-       Study.route();
-       if(quiz)startQuiz(group);
-       else play(i,false,Study.prefs.auto);
-     };
+     tab.onclick=()=>selectGroup(group);
      $('k-groups').append(tab);
    }
    const group=groups.at(-1);
@@ -1073,10 +1069,31 @@ function kitchenLesson(){
  function exitQuiz(){
    quiz=null;stop();choose(current,false);
  }
+ function selectGroup(group){
+   Study.route();
+   if(quiz)startQuiz(group);
+   else play(group.start,false,Study.prefs.auto);
+ }
  function key(e){
    const key=e.key.toLowerCase();
-   const previous=key==='a'||key==='arrowup';
-   const next=key==='d'||key==='arrowdown'||key==='arrowright';
+   if(key==='a'||key==='d'){
+     e.preventDefault();
+     const delta=key==='a'?-1:1;
+     if(!e.repeat)selectGroup(groups[(groups.indexOf(room)+delta+groups.length)%groups.length]);
+     return;
+   }
+   if(!quiz){
+     if(key!=='w'&&key!=='s')return;
+     e.preventDefault();
+     if(e.repeat)return;
+     const count=room.end-room.start+1;
+     const offset=(current-room.start+(key==='w'?-1:1)+count)%count;
+     Study.route();
+     play(room.start+offset);
+     return;
+   }
+   const previous=key==='w'||key==='arrowup';
+   const next=key==='s'||key==='arrowdown'||key==='arrowright';
    if(!previous&&!next&&!/^[1-9]$/.test(key)&&key!=='escape'&&key!=='r')return;
    e.preventDefault();
    if(e.repeat)return;
@@ -1126,16 +1143,16 @@ function kitchenLesson(){
 function readAdjacent(delta){
  play(current+delta,continuous);
 }
-// The shared reader reserves A/D for root lesson stages. Here they mirror ↑/↓.
+// Only the kitchen has illustrated group tabs. Other scenes retain A/D as word aliases.
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||
     e.target.isContentEditable||document.querySelector('dialog[open]')||
     e.target.closest('input,textarea,select,dialog,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]'))return;
- if(kitchen?.testing())return kitchen.key(e);
+ if(kitchen)return kitchen.key(e);
  const key=e.key.toLowerCase();
- if(!cards.length||(key!=='a'&&key!=='d'))return;
+ if(!cards.length||!['a','d','w','s'].includes(key))return;
  e.preventDefault();
- if(!e.repeat)readAdjacent(key==='a'?-1:1);
+ if(!e.repeat)readAdjacent(key==='a'||key==='w'?-1:1);
 });
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 function activeCard(){
@@ -1283,7 +1300,7 @@ Study.init({
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
  replay:()=>reader.play(current),stage:()=>play(0,true),line:readAdjacent,pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
- lineHelp:'A / D 同 ↑ / ↓，点读上一张 / 下一张。数字按编号点读',
+ get lineHelp(){return kitchen?'A / D 切分组，W / S 切组内单词，↑ / ↓ 跨组点读，数字选词':'W / S 或 A / D 点读上一张 / 下一张，数字按编号点读'},
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
  focus:bringIntoView,
