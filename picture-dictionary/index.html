@@ -1048,6 +1048,7 @@ function kitchenLesson(){
      $('k-answer').textContent='再听一次，试试别的位置。';
    }else{
      quiz.solved=true;
+     quiz.completed.add(n);
      render();
      pins[n].classList.add('here');
      pins[n].setAttribute('aria-current','true');
@@ -1056,7 +1057,7 @@ function kitchenLesson(){
    reader.play(current);
  }
  function ask(){
-   quiz.solved=false;
+   quiz.solved=quiz.completed.has(quiz.order[quiz.at]);
    play(quiz.order[quiz.at]);
    pins[room.start].focus({preventScroll:true});
  }
@@ -1067,20 +1068,24 @@ function kitchenLesson(){
      const j=Math.floor(Math.random()*(i+1));
      [order[i],order[j]]=[order[j],order[i]];
    }
-   quiz={order,at:0};ask();
+   quiz={order,at:0,completed:new Set()};ask();
  }
  function exitQuiz(){
    quiz=null;stop();choose(current,false);
  }
  function key(e){
-   if(!quiz||e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||
-      e.target.closest('select,input,dialog')||document.querySelector('dialog[open]'))return;
-   if(/^[1-9]$/.test(e.key))pick(+e.key-1);
-   else if(e.key==='Escape'){exitQuiz();$('k-quiz').focus()}
-   else if(e.key==='ArrowRight')$('k-continue').click();
-   else if(e.key.toLowerCase()==='r')$('k-again').click();
-   else return;
+   const key=e.key.toLowerCase();
+   const previous=key==='a'||key==='arrowup';
+   const next=key==='d'||key==='arrowdown'||key==='arrowright';
+   if(!previous&&!next&&!/^[1-9]$/.test(key)&&key!=='escape'&&key!=='r')return;
    e.preventDefault();
+   if(e.repeat)return;
+   if(previous){
+     if(quiz.at>0){quiz.at--;ask()}
+   }else if(next)$('k-continue').click();
+   else if(key==='escape'){exitQuiz();$('k-quiz').focus()}
+   else if(key==='r')$('k-again').click();
+   else pick(+key-1);
  }
  function pick(n){
    const index=room.start+n;
@@ -1118,7 +1123,20 @@ function kitchenLesson(){
  return {render,pick,key,sync,group:()=>room,testing:()=>!!quiz,masked:()=>quiz&&!quiz.solved};
 }
 
-document.addEventListener('keydown',e=>kitchen?.key(e),true);
+function readAdjacent(delta){
+ play(current+delta,continuous);
+}
+// The shared reader reserves A/D for root lesson stages. Here they mirror ↑/↓.
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||
+    e.target.isContentEditable||document.querySelector('dialog[open]')||
+    e.target.closest('input,textarea,select,dialog,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]'))return;
+ if(kitchen?.testing())return kitchen.key(e);
+ const key=e.key.toLowerCase();
+ if(!cards.length||(key!=='a'&&key!=='d'))return;
+ e.preventDefault();
+ if(!e.repeat)readAdjacent(key==='a'?-1:1);
+});
 const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 function activeCard(){
  if(!cards[current]||kitchen?.testing())return null;
@@ -1264,8 +1282,8 @@ Study.init({
  audio:player,area:$('deck'),item:activeCard,handset,
  zh:()=>$('hide').ariaPressed!=='true',setZh:hide,
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
- replay:()=>reader.play(current),stage:()=>play(0,true),line:d=>play(current+d,continuous),pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
- lineHelp:'上 / 下一张点读，数字按图中编号点读',
+ replay:()=>reader.play(current),stage:()=>play(0,true),line:readAdjacent,pick:n=>kitchen?kitchen.pick(n):play(n,continuous),
+ lineHelp:'A / D 同 ↑ / ↓，点读上一张 / 下一张。数字按编号点读',
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
  focus:bringIntoView,
