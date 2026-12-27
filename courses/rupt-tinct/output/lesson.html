@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:; font-src data:; connect-src 'self' https://*.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light">
   <title>词根情景学习 · rupt · tinct / tinguish</title>
   <style>/*
@@ -1521,7 +1521,10 @@ window.Study = (() => {
   }
   function write(key,data,temp=false){
     fallback.set(key,data);
-    try{(temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data))}
+    try{
+      (temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data));
+      if(base&&!temp)window.dispatchEvent(new Event('study:change'));
+    }
     catch{toast('浏览器未允许保存，本次仍可练习')}
   }
   function safeLink(path){
@@ -1850,7 +1853,7 @@ window.Study = (() => {
     if(base)tools.append(link('学习总览',base.href));
     content.append(tools);
     if(base){
-      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test'))));
+      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test')),link('账号与离线',safeLink('account/'))));
     }
     check('标记熟悉度后自动下一张','advance');
     if(cfg.playlist)cfg.playlist({section,choice,check,add:b=>content.append(b),action});
@@ -3101,7 +3104,8 @@ window.Smart=(()=>{
   }
   return {load,save,due,add,types,names,steps,day,pack,key,schedule,catalog,picker,modes};
 })();
-</script></body>
+</script><script defer src="../../../study-cloud.js"></script>
+</body>
 <!-- US pronunciation data adapted from https://github.com/open-dict-data/ipa-dict (en_US), cmudict-ipa and CMUdict.
 The MIT License (MIT)
 

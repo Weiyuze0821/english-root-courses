@@ -246,6 +246,8 @@ dt{font-weight:bold;margin-top:12px}dd{margin-left:0;color:var(--sub)}
 .termAudio .audio{padding:0;margin:0;background:none}
 .termAudio .audio>div,.termAudio #repeat{display:none}
 .termAudio #play{width:42px;height:42px;min-height:42px}
+#accountLink{font-size:14px}
+@media(max-width:700px){header .wrap{display:grid;grid-template-columns:1fr auto;gap:4px;padding:9px 0 0}nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:4px}nav a,#accountLink{font-size:clamp(11px,3.28vw,15px);padding:8px 0}}
 .choices{clear:both;grid-template-columns:1fr}
 @media(min-width:641px){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(86px,.6fr)}.fields label{min-width:0}}
 #smart-warning{color:#883603;text-align:center;padding:8px;background:#fff3d6}
@@ -281,7 +283,10 @@ window.Study = (() => {
   }
   function write(key,data,temp=false){
     fallback.set(key,data);
-    try{(temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data))}
+    try{
+      (temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data));
+      if(base&&!temp)window.dispatchEvent(new Event('study:change'));
+    }
     catch{toast('浏览器未允许保存，本次仍可练习')}
   }
   function safeLink(path){
@@ -610,7 +615,7 @@ window.Study = (() => {
     if(base)tools.append(link('学习总览',base.href));
     content.append(tools);
     if(base){
-      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test'))));
+      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test')),link('账号与离线',safeLink('account/'))));
     }
     check('标记熟悉度后自动下一张','advance');
     if(cfg.playlist)cfg.playlist({section,choice,check,add:b=>content.append(b),action});
@@ -3749,7 +3754,7 @@ function judge(score){
    s.queue=s.queue.slice(s.pos).concat(s.queue.slice(0,s.pos));s.pos=0;
    s.queue.splice(Math.min(3,s.queue.length),0,{id,retry:true});again=true;
  }
- const result={id,date:today(),score,retry,preview,due:rec?.due,hint:!!c.hint};
+ const result={uid:crypto.randomUUID(),id,date:today(),score,retry,preview,due:rec?.due,hint:!!c.hint};
  s.results.push(result);
  db.events.push(result);s.undo.n=1;
  s.pos=Math.max(0,Math.min(s.pos,s.queue.length-1));
@@ -4131,6 +4136,26 @@ document.addEventListener('keydown',e=>{
    l:'pass',z:'undo',j:'ok',k:$('giveup')?'giveup':'miss',a:s?.feedback?'undo':'prev',d:$('next')?'next':'skip',m:'tools',f:'star',e:'done'})[k];
  if(id&&$(id)){e.preventDefault();$(id).click()}
 });
+window.addEventListener('study:updated',e=>{
+ if(!e.detail.changedPlan)return;
+ const old=s;
+ db=Smart.load();s=db.session;
+ if(view==='round'){
+   const currentId=v=>v?.queue?.[v.pos]?.id;
+   if(currentId(s)!==currentId(old)||s?.phase!==old?.phase||!!s?.feedback!==!!old?.feedback||!s){
+     render();notify('已接续另一台设备的进度');
+   }else{
+     // Keep the closures bound to the current question when only unrelated records changed.
+     const {undo,...before}=old;
+     if(sameRound(before,s))s=old;else render();
+   }
+ }else if(view==='plan')plan();
+ else if(view==='quick')quick();
+});
+function sameRound(a,b){
+ const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x);
+ return stable(a)===stable(b);
+}
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&Smart.load().version!==db.version)location.reload()});
@@ -4148,4 +4173,5 @@ async function init(){
 init();
 })();
 </script>
+<script defer src="../study-cloud.js"></script>
 </body></html>

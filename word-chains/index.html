@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f7f2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; media-src data:; img-src data:; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://*.supabase.co; worker-src 'self'; media-src data:; img-src data:; base-uri 'none'">
 <title>串词速记 · 英语学习</title>
 <style>:root{--green:#244b39;--pine:#236545;--ink:#20372c;--quiet:#607369;--line:#dce6db;--soft:#e6f1e5;--paper:#f5f7f2;--rust:#a24d23}
 *{box-sizing:border-box}
@@ -704,7 +704,10 @@ window.Study = (() => {
   }
   function write(key,data,temp=false){
     fallback.set(key,data);
-    try{(temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data))}
+    try{
+      (temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data));
+      if(base&&!temp)window.dispatchEvent(new Event('study:change'));
+    }
     catch{toast('浏览器未允许保存，本次仍可练习')}
   }
   function safeLink(path){
@@ -1033,7 +1036,7 @@ window.Study = (() => {
     if(base)tools.append(link('学习总览',base.href));
     content.append(tools);
     if(base){
-      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test'))));
+      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test')),link('账号与离线',safeLink('account/'))));
     }
     check('标记熟悉度后自动下一张','advance');
     if(cfg.playlist)cfg.playlist({section,choice,check,add:b=>content.append(b),action});
@@ -2265,5 +2268,6 @@ if(!$('#reader').hidden&&firstResume.id==='chain:'+current.id&&firstResume.resum
 }
 
 </script>
+<script defer src="../study-cloud.js"></script>
 </body>
 </html>

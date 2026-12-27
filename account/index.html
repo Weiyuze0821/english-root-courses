@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://*.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>账号与离线学习 · 英语学习</title><link rel="icon" href="../cats.svg"><style>*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;background:#f6f9f6;color:#13372d}
+.wrap{width:min(1080px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #dbe5dd}
+header .wrap{height:72px}
+.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+a{color:#076653;text-decoration:none}
+.brand{font-size:19px;font-weight:670;color:#113b32}
+.brand b{display:block;color:white;background:#006650;width:40px;text-align:center;font:700 21px/40px Georgia;border-radius:11px}
+h1,h2,h3,p{margin:0}
+main{padding:30px 0 60px}
+h1{font-size:30px;letter-spacing:-.03em}
+h2{font-size:20px}
+h3{font-size:18px}
+p{margin:12px 0 16px;color:#47665c;font-size:15px}
+.intro{margin:4px 0 20px}
+.columns{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start}
+section{background:white;border:1px solid #dbe5dd;border-radius:20px;padding:clamp(18px,2.4vw,31px);min-width:0}
+.state{font-size:14px;color:#006650}
+hr{border:0;border-top:1px solid #e0eae4;margin:24px 0}
+label{font-weight:580;font-size:15px}
+button,.button,input{font:inherit;border:1px solid #c5d8ce;border-radius:10px;background:white;color:#123d32;padding:9px 15px;min-height:43px}
+button,.button{font-size:15px;font-weight:580;cursor:pointer}
+button:hover,.button:hover{background:#eff8f2}
+.primary{background:#066852;color:white;border-color:#066852}
+.primary:hover{background:#00513f}
+input:focus-visible,button:focus-visible,.button:focus-within{outline:3px solid #d89127;outline-offset:3px}
+#account{margin:7px 0 12px;width:100%}
+.controls{flex-wrap:wrap;justify-content:flex-start}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.tip,small{font-size:13px;color:#5b726a}
+.tip{margin-bottom:0}
+.plain{border:0;padding-left:0;font-size:14px;background:none;color:#006650}
+#syncMessage,#message,#backupMessage{color:#77501c;overflow-wrap:anywhere;margin-bottom:0}
+.bar{background:#ecf6ef;padding:13px 15px;border-radius:12px}
+progress{accent-color:#0d765b;width:100%;height:7px;border:0;display:block;margin-top:11px;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#cedfd1}progress::-webkit-progress-value{background:#10795f}
+#packs{margin:9px 0 17px}
+#packs .line{padding:12px 0;border-bottom:1px solid #e1eae5}
+#packs b,#packs small{display:block}#packs b{font-size:15px}
+#packs button{font-size:14px;min-height:39px;padding:7px 10px;flex:none}
+button:disabled{opacity:.65;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:820px){.columns{grid-template-columns:1fr}h1{font-size:25px}header .wrap{height:62px}main{padding-top:18px}section{padding:18px}.columns{gap:15px}}
+@media(max-width:390px){button,.button{font-size:14px;padding:8px 10px}.line{gap:6px}h2{font-size:18px}}
+
+</style>
+</head><body>
+<header><div class="wrap line"><a class="brand" href="../"><b>Aa</b>英语学习</a><a href="../review/?plan">我的计划 →</a></div></header>
+<main class="wrap">
+<h1>账号与离线学习</h1>
+<p class="intro" id="summary">学习进度保存在本机。离线课件无需登录。</p>
+<div class="columns">
+<section><div class="line"><h2>同步学习进度</h2><b class="state" id="syncState" role="status">本机记录</b></div>
+<div id="guest">
+<p>每台设备只需登录一次。首次登录会将本机已有的收藏、答题记录、草稿和复习进度合并到你的 Supabase 项目。</p>
+<form id="login">
+<label for="account">私密账号</label>
+<input id="account" name="account" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴个人同步账号" required>
+<div class="line controls"><button id="connect" class="primary" type="submit">登录并合并</button><label class="button pick">选择账号文件<input id="accountFile" type="file" accept=".txt,text/plain"></label></div>
+</form><p class="tip">无需邮箱验证码。私密账号相当于钥匙，请妥善保管，不要使用公开昵称。只在自己的设备登录。</p>
+</div>
+<div id="member" hidden>
+<p id="last"></p><p>学习进度会自动合并。断网期间继续保存在本机，联网后自动重试。</p>
+<div class="line controls"><button id="sync" class="primary">立即同步</button><button id="logout">退出登录</button></div>
+<p class="tip">退出只停止同步，本机保留学习记录和下载的课件。</p>
+</div>
+<p id="syncMessage" role="status"></p>
+<hr>
+<h3>备份与恢复</h3>
+<p>备份只包含学习进度，不含登录凭据或课件。导入时合并不同项目，冲突时保留本机内容。</p>
+<div class="controls line"><button id="export">导出进度</button><label class="button pick">合并备份<input id="restore" type="file" accept=".json,application/json"></label></div>
+<button class="plain" id="initial" hidden>导出首次合并前的备份</button>
+<p class="tip" id="backupMessage" role="status"></p>
+</section>
+<section><div class="line"><h2>离线课件</h2><b class="state" id="mode">正在检查</b></div>
+<p>联网时打开过的课件会自动保存。出门前可提前下载，断网后从原网址进入。</p>
+<div class="bar"><div class="line"><b id="total">准备课件目录…</b><small id="count"></small></div>
+<progress id="progress" max="1" value="0"></progress></div>
+<div id="packs"></div>
+<div class="controls line"><button class="primary" id="all" disabled>全部下载</button><button id="pause" hidden>暂停下载</button></div>
+<p id="message" role="status"></p>
+<p class="tip">建议连接无线网络并保持此页打开。再次点击下载可接着补齐。清除浏览器数据会移除本机进度、登录状态和课件。</p>
+</section>
+</div>
+</main><script defer src="../study-cloud.js"></script>
+</body></html>

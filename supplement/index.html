@@ -213,7 +213,10 @@ window.Study = (() => {
   }
   function write(key,data,temp=false){
     fallback.set(key,data);
-    try{(temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data))}
+    try{
+      (temp?sessionStorage:localStorage).setItem(prefix+key,JSON.stringify(data));
+      if(base&&!temp)window.dispatchEvent(new Event('study:change'));
+    }
     catch{toast('浏览器未允许保存，本次仍可练习')}
   }
   function safeLink(path){
@@ -542,7 +545,7 @@ window.Study = (() => {
     if(base)tools.append(link('学习总览',base.href));
     content.append(tools);
     if(base){
-      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test'))));
+      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test')),link('账号与离线',safeLink('account/'))));
     }
     check('标记熟悉度后自动下一张','advance');
     if(cfg.playlist)cfg.playlist({section,choice,check,add:b=>content.append(b),action});
@@ -1328,4 +1331,5 @@ Study.init({
  line:d=>start(reading+d),pick:n=>start(segments.indexOf(segments.filter(x=>!x.full)[n]))
 });
 load(url.searchParams.get('word'),url.hash==='#family');
-</script></body></html>
+</script><script defer src="../study-cloud.js"></script>
+</body></html>
