@@ -340,6 +340,12 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  .s-handset #s-listen-card{padding-bottom:var(--dock-space)}
 }
 
+#s-panel .smart-picker{display:grid;gap:15px;max-width:100%;padding-top:8px}
+#s-panel .smart-picker :is(label,select,p){display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#s-panel .smart-picker select{width:100%;margin-top:6px;min-height:43px;padding-inline:8px}
+#s-panel .smart-picker button{background:#006650;color:white;justify-content:center}
+#s-panel .smart-picker a{color:#006650}
+
 :root{
   --ink:#163731;--pine:#086653;--deep:#0d4f43;--quiet:#526e65;--line:#dfe9e4;--wash:#e5f5ec;
   --base:"Figtree",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
@@ -1566,23 +1572,32 @@ window.Study = (() => {
     cfg?.sync?.(item,mark);
     update();home();
   }
+  const levelText={easy:'熟悉',hard:'不熟悉',later:'待复习'};
   function mark(key,item=active()){
     if(!item)return;
     const prev=markOf(item);
     const field=['easy','hard','later'].includes(key)?'level':key;
     const value=field==='level'?(prev.level===key?'':key):!prev[field];
+    const here=location.pathname;
+    const index=round?.index;
+    const advance=prefs.advance&&field==='level'&&value&&active()?.id===item.id;
     record(item,field,value);
     undo=()=>{
       record(item,field,prev[field]??(field==='level'?'':false));
+      if(advance&&here===location.pathname&&active()?.id!==item.id){
+        if(round&&index!==undefined)goRound({...round,index});
+        else move(-1);
+      }
       undo=null;toast('已撤销');
     };
     if(dialog?.open)dialog.close();
-    toast((value?{star:'已收藏',done:'已复习',easy:'已标记熟悉',hard:'已标记不熟悉',later:'已加入待复习'}[key]:'已取消标记'),undo);
+    toast(item.word+' · '+(value?{star:'已收藏',done:'已复习',easy:'已标记熟悉',hard:'已标记不熟悉',later:'已加入待复习'}[key]:'已取消标记'),undo);
+    if(advance&&!$('next').disabled)move(1);
   }
   function remember(){
     const item=active();
     if(!item)return;
-    write('recent',item);
+    write('recent',{...item,resume:cfg.capture?.()});
     write('last:'+item.source,item);
     if(item.course)try{localStorage.setItem('english-root-project:last-course:v1',item.course)}catch{}
   }
@@ -1590,6 +1605,8 @@ window.Study = (() => {
     reveal=false;
     if(mode!=='both'&&active())setZh(mode==='english',true);
     if(order&&order.list[order.at]!==cfg.pool().index)order=null;
+    if(round&&active()?.id!==round.items[round.index]?.id)round=null;
+    if(base)write('lastQueue',round);
     remember();
     refreshMode();update();
   }
@@ -1605,7 +1622,7 @@ window.Study = (() => {
     document.body.classList.toggle('study-hide-zh',listening||!cfg.zh?.());
     if($('listen-card')){
       $('listen-card').hidden=!studying()||!listening;
-      if(listening&&studying())$('listen-index').textContent=active().position;
+    if(listening&&studying())$('listen-index').textContent=round?roundName+' '+(round.index+1)+' / '+round.items.length:active().position;
     }
     if($('reveal')){
       $('reveal').hidden=!studying()||mode==='both';
@@ -1756,7 +1773,11 @@ window.Study = (() => {
       $(id).disabled=round ? !round.items[round.index+delta] : order ? order.list[order.at+delta]===undefined : cfg.canMove?.(delta)===false;
     }
     if(cfg.handset)updateHandset(disabled,m);
+    if(round)$('info').textContent=info;
+    if(m.level&&!testingHidden())$('info').textContent+=' · '+levelText[m.level];
+    cfg.status?.(round,m);
   }
+  const testingHidden=()=>mode!=='both'&&!reveal;
   function goRound(next){
     if(!next.items[next.index])return;
     const target=safeLink(next.items[next.index].url);
@@ -1825,10 +1846,15 @@ window.Study = (() => {
     })));
     const tools=group('s-row',btn('查词 / 跨课',()=>lookup(item.word)),btn('快捷键 ?',help),
       action(focus?'退出专注':'专注学习',()=>setFocus(!focus),focus,'G'));
-    if(round)tools.append(action('结束'+roundName,()=>{round=null;update()}));
+    if(round)tools.append(action('结束'+roundName,()=>{route();update()}));
     else if(cfg.pool)tools.append(action(order?'恢复顺序':'随机顺序',random,!!order));
     if(base)tools.append(link('学习总览',base.href));
     content.append(tools);
+    if(base){
+      content.append(group('s-row',btn('加入智能复习 · T',enroll),link('复习与测试',safeLink('review/?test'))));
+    }
+    check('标记熟悉度后自动下一张','advance');
+    if(cfg.playlist)cfg.playlist({section,choice,check,add:b=>content.append(b),action});
     section('自测 · 换词后自动遮住');
     content.append(group('s-row',...['正常','隐藏英文','只听发音'].map((label,i)=>{
       const value=['both','english','listen'][i];
@@ -1852,6 +1878,10 @@ window.Study = (() => {
     show('快捷键与手势');
     const keys=studying()?[
       ['Space','播放 / 暂停'],['R · ⇧R','重听当前内容 / 从头播放'],
+      ...(base?[['T','选择词或例句加入智能复习']]:[]),
+      ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
+      ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
+      ...(round?[['本轮 A / D','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
         ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
@@ -2018,6 +2048,12 @@ window.Study = (() => {
       btn('待复习 '+marks.filter(x=>['hard','later'].includes(x.level)).length,()=>review('待复习')),
       btn('快捷键 ?',help));
   }
+  function enroll(){
+    if(!base||!active())return;
+    const panel=show('加入智能复习');
+    if(!window.Smart){panel.textContent='请刷新页面后重试';return}
+    Smart.picker(panel,cfg.reviewId?.()||active().id,cfg.lineNumber?.()||0,()=>dialog.close());
+  }
   function commands(e){
     if(e.isComposing||e.defaultPrevented||e.altKey||e.ctrlKey)return;
     const key=e.key.toLowerCase(), target=e.target;
@@ -2030,11 +2066,15 @@ window.Study = (() => {
     else if(studying()){
       const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
       const vertical=['arrowup','w'].includes(key)?-1:['arrowdown','s'].includes(key)?1:0;
-      if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
+      if(round&&dir&&!e.shiftKey)fn=()=>move(dir);
+      else if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
       else if(e.metaKey)return;
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
-        if(dir)fn=()=>move(dir);
+        if(key==='enter'&&cfg.explain&&!(keyboardFocus&&target.closest('button,a')))fn=cfg.explain;
+        else if(key==='b'&&cfg.runList)fn=cfg.runList;
+        else if(key==='t'&&base)fn=enroll;
+        else if(dir)fn=()=>move(dir);
         else if(vertical)fn=()=>cfg.line(vertical);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
@@ -2182,7 +2222,7 @@ window.Study = (() => {
         if(event!=='timeupdate')update();
       });
     }
-    const pending=read('round',null,true);
+    const pending=read('round',null,true)||read('lastQueue',null);
     if(pending&&safeLink(pending.items?.[pending.index]?.url)===(cfg.initialURL||location.href)){
       round=pending;roundName=pending.name;write('round',null,true);
     }
@@ -2299,8 +2339,9 @@ window.Study = (() => {
   }
   function route(){
     order=null;round=null;
+    if(base)write('lastQueue',null);
   }
-  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,
+  return {init,player,cycle,move,highlight,pickList,compact,route,bookmark,update,reset,remember,prefs,speed,visible,mark,markOf,migrate,read,write,lookup,help,home,toast,sound,cancelPreview,enroll,inRound:()=>!!round,
     base,refreshMode,testing:()=>mode!=='both'};
 })();
 
@@ -2364,6 +2405,7 @@ window.Study = (() => {
         line.querySelector('[data-chinese]').hidden=!state.chinese;
         $('live-caption').replaceChildren(line);
         Study.update();
+        if(time>0&&state.stage==='scene')Study.remember();
         // Keep the spoken line in view on short phones without pulling readers
         // back to the animation after they have scrolled past it.
         const film=$('filmstrip').getBoundingClientRect();
@@ -2912,7 +2954,11 @@ window.Study = (() => {
     if(movie&&episode())position=n+'/'+times.length+' 句';
     return {unit:movie?'句':'词',position,phase,lines};
   }
+  const resumePoint=Study.read('recent');
   Study.init({
+    reviewId:()=> 'root:'+course.id+':'+course.words[state.index].word,
+    lineNumber:()=>state.stage==='scene'?currentLine+1:0,
+    capture:()=>({stage:state.stage,line:currentLine}),
     handset,inMovie,movieStep:navigateMovie,canStep,
     audio,root:true,initialURL,area:document.querySelector('#local-root-course article'),item,
     move:moveWord,step:d=>d===1?nextStep():previousStep(),
@@ -2938,10 +2984,125 @@ window.Study = (() => {
   render();
   Study.reset();
   if(deepLinked){save();frameLesson()}
-  playOnEntry();
+  if(resumePoint.id===item().id&&state.stage==='scene'&&resumePoint.resume?.stage===state.stage&&
+    lineTimes()[resumePoint.resume.line]!==undefined){
+    pendingEntry=false;
+    jumpToLine(lineTimes(),resumePoint.resume.line);
+    Study.remember();
+  }else playOnEntry();
 })();
 </script>
-</body>
+<script>// Scheduling is independent of browsing, bookmarks, and the old manual review flags.
+window.Smart=(()=>{
+  const storage='smart-v1',steps=[1,3,7,14,30,60];
+  const types={hear:'听懂意思',say:'开口回应',write:'文字造句',choice:'选释义',dict:'听音拼写',spell:'看中文拼写',pic:'听音选图',form:'拆词回忆'};
+  const names={own:'独立答对',help:'提示后答对',miss:'没想起',defer:'留到明天',correct:'纠正成功',again:'仍需练习',preview:'提前练习'};
+  const day=(n=0,base=new Date())=>{
+    const d=typeof base==='string'?new Date(base+'T12:00:00'):new Date(base);
+    d.setDate(d.getDate()+n);
+    return [d.getFullYear(),String(1+d.getMonth()).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  function load(){
+    return {items:{},events:[],daily:{},settings:{auto:true},...Study.read(storage)};
+  }
+  function save(db){
+    db.version=(db.version||0)+1;
+    db.events=db.events.filter(e=>e.date>=day(-35));
+    Study.write(storage,db);
+    try{
+      if(JSON.parse(localStorage.getItem('english:practice:v1:'+storage))?.version!==db.version)throw Error();
+    }catch{
+      if(!document.getElementById('smart-warning')){
+        const text=document.createElement('p');text.id='smart-warning';text.setAttribute('role','alert');
+        text.textContent='本机未能保存，请检查浏览器存储空间。本页可继续练习。';
+        document.body.prepend(text);
+      }
+    }
+  }
+  function schedule(old,score,date=day()){
+    const level=old?.level||0;
+    if(score==='defer')return {...old,level,due:day(1,date)};
+    if(old?.date===date||old?.due>date)return old;
+    const next=score==='own'?Math.min(6,level+1):score==='help'?Math.max(0,level-1):0;
+    const gap=score==='own'?steps[next-1]:1;
+    return {level:next,date,due:day(gap,date),score};
+  }
+  function due(db,date=day()){
+    const rank={miss:0,help:1,own:2};
+    const order=id=>rank[db.items[id].score]??2;
+    return Object.keys(db.items).filter(id=>db.items[id].due<=date&&db.items[id].date!==date)
+      .sort((a,b)=>order(a)-order(b)||db.items[a].due.localeCompare(db.items[b].due));
+  }
+  function pack(list,limit){
+    const rest=list.slice(),result=[];
+    while(rest.length&&result.length<limit){
+      const idx=rest.findIndex(k=>!result.slice(-2).some(id=>id.split('|')[0]===k.split('|')[0]));
+      result.push(...rest.splice(Math.max(0,idx),1));
+    }
+    return result;
+  }
+  const key=(id,row='w',mode='hear')=>id+'|'+row+'|'+mode;
+  let request;
+  async function catalog(){
+    if(!request)request=fetch(new URL('review/catalog.json',Study.base)).then(r=>{
+      if(!r.ok)throw Error();return r.json();
+    }).catch(e=>{request=null;throw e});
+    return request;
+  }
+  function modes(id,record,row){
+    if(row[0].startsWith('f'))return ['form'];
+    const whole=row[0]==='w';
+    return ['hear',...(whole&&record[0]?['choice']:[]),
+      ...(whole&&id.startsWith('picture:')?['pic']:[]),
+      ...(whole&&/^[a-z][a-z. '-]*$/i.test(row[1])?['dict','spell']:[]),'say','write'];
+  }
+  function add(db,id){
+    if(Object.hasOwn(db.items,id))return false;
+    db.items[id]={level:0,due:day()};return true;
+  }
+  async function picker(panel,id,selected,close){
+    const wait=document.createElement('p');wait.textContent='正在读取本课内容…';panel.append(wait);
+    let map;
+    try{map=await catalog()}catch{wait.textContent='未能读取，请检查网络后重新打开。';return}
+    if(!wait.isConnected)return;
+    const card=map[id];
+    if(!card){wait.textContent='请先选择一个具体的单词。';return}
+    const box=document.createElement('div');box.className='smart-picker';
+    wait.replaceWith(box);
+    const rows=card[2],content=document.createElement('select'),mode=document.createElement('select');
+    const field=(name,el)=>{
+      const label=document.createElement('label');label.textContent=name;label.append(el);box.append(label);
+    };
+    for(const [i,r] of rows.entries()){
+      content.add(new Option((i?'':'主词 · ')+r[1],i));
+    }
+    content.value=String(rows[selected]?selected:0);
+    field('练习内容',content);field('怎么练',mode);
+    const p=document.createElement('p'),saveButton=document.createElement('button'),now=document.createElement('a');
+    const get=()=>key(id,rows[+content.value][0],mode.value);
+    function refresh(){
+      const exists=!!load().items[get()];
+      saveButton.textContent=exists?'已在计划中 · 关闭':'加入计划';
+      now.href=new URL('review/?task='+encodeURIComponent(get()),Study.base);
+      now.textContent='现在练这一题 →';
+    }
+    content.onchange=()=>{
+      const row=rows[+content.value];
+      p.textContent=row[2];mode.replaceChildren(...modes(id,card,row).map(k=>new Option(types[k],k)));
+      refresh();
+    };
+    mode.onchange=refresh;
+    saveButton.onclick=()=>{
+      const db=load();
+      if(add(db,get())){save(db);Study.toast('已加入智能复习 · '+types[mode.value])}
+      close();
+    };
+    box.append(p,saveButton,now);content.onchange();
+    saveButton.focus();
+  }
+  return {load,save,due,add,types,names,steps,day,pack,key,schedule,catalog,picker,modes};
+})();
+</script></body>
 <!-- US pronunciation data adapted from https://github.com/open-dict-data/ipa-dict (en_US), cmudict-ipa and CMUdict.
 The MIT License (MIT)
 

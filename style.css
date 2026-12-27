@@ -313,3 +313,9 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  .s-handset #s-toast button{pointer-events:auto}
  .s-handset #s-listen-card{padding-bottom:var(--dock-space)}
 }
+
+#s-panel .smart-picker{display:grid;gap:15px;max-width:100%;padding-top:8px}
+#s-panel .smart-picker :is(label,select,p){display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#s-panel .smart-picker select{width:100%;margin-top:6px;min-height:43px;padding-inline:8px}
+#s-panel .smart-picker button{background:#006650;color:white;justify-content:center}
+#s-panel .smart-picker a{color:#006650}
