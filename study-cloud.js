@@ -1,3 +1,49 @@
+// Both the page and its service worker must use the same account lock and revision.
+function studyTransport(base){
+ 'use strict';
+ let connection;
+ async function storage(value){
+   if(!connection)connection=new Promise((resolve,reject)=>{
+     const open=indexedDB.open('english-account:'+base.pathname,1);
+     open.onupgradeneeded=()=>open.result.createObjectStore('profile');
+     open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+   });
+   const db=await connection;
+   return new Promise((resolve,reject)=>{
+     const tx=db.transaction('profile',value?'readwrite':'readonly'),store=tx.objectStore('profile');
+     const request=value?store.put(value,'active'):store.get('active');
+     tx.oncomplete=()=>resolve(value||request.result||{});
+     tx.onabort=()=>reject(tx.error);
+   });
+ }
+ function parse(code){
+   const pattern=/^ES1\.([a-z0-9]{20})\.(sb_publishable_[a-zA-Z0-9_-]{16,150})\.([a-f0-9]{64})$/;
+   const m=pattern.exec(code.trim());
+   if(!m)throw Error('请粘贴完整的私密账号，或选择账号文件。');
+   return {project:m[1],key:m[2],token:m[3]};
+ }
+ async function rpc(code,expected=null,changes=null){
+   const account=parse(code);
+   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),22000);
+   try{
+     const res=await fetch('https://'+account.project+'.supabase.co/rest/v1/rpc/study_sync_v1',{
+       method:'POST',headers:{'Content-Type':'application/json',apikey:account.key},
+       credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+       body:JSON.stringify({account_key:account.token,expected,changes}),signal:abort.signal
+     });
+     if(!res.ok){
+       if([401,403].includes(res.status))throw Error('账号无效或已停用，请检查私密账号。');
+       if(res.status===404)throw Error('这个项目还没有启用学习同步。');
+       throw Error('同步未完成，进度仍在本机。');
+     }
+     const value=await res.json();
+     if(!Number.isSafeInteger(value.revision)||!value.data||typeof value.data!=='object'||Array.isArray(value.data))throw Error('云端数据格式不匹配。');
+     return value;
+   }finally{clearTimeout(timer)}
+ }
+ const lock=fn=>navigator.locks?navigator.locks.request('english-sync:'+base.pathname,fn):fn();
+ return {storage,parse,rpc,lock};
+}
 // A private account is a bearer credential. Never include it in a URL, shared progress or cache.
 window.StudyCloud=(()=>{
  'use strict';
@@ -15,26 +61,13 @@ window.StudyCloud=(()=>{
  const date=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
  const own=(o,k)=>Object.hasOwn(o,k);
  const safe=k=>!['__proto__','prototype','constructor'].includes(k);
- let connection,pending,wait,touch=Date.now(),lastTick=touch,lastSync=0;
+ const {storage,parse,rpc,lock}=studyTransport(base);
+ let pending,wait,acknowledged,dispatchTime=0,touch=Date.now(),lastTick=touch,lastSync=0;
  let status={signed:false,message:'本机记录'};
  const update=fields=>{
    status={...status,...fields};
    dispatchEvent(new CustomEvent('study:status',{detail:status}));
  };
- async function storage(value){
-   if(!connection)connection=new Promise((resolve,reject)=>{
-     const open=indexedDB.open('english-account:'+base.pathname,1);
-     open.onupgradeneeded=()=>open.result.createObjectStore('profile');
-     open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
-   });
-   const db=await connection;
-   return new Promise((resolve,reject)=>{
-     const tx=db.transaction('profile',value?'readwrite':'readonly'),store=tx.objectStore('profile');
-     const request=value?store.put(value,'active'):store.get('active');
-     tx.oncomplete=()=>resolve(value||request.result||{});
-     tx.onabort=()=>reject(tx.error);
-   });
- }
  function snapshot(){
    const out=Object.create(null);
    for(let i=0;i<localStorage.length;i++){
@@ -143,32 +176,6 @@ window.StudyCloud=(()=>{
    }
  }
  function snapshotSession(db){if(!db.session)return;const {undo,...value}=db.session;return value}
- function parse(code){
-   const pattern=/^ES1\.([a-z0-9]{20})\.(sb_publishable_[a-zA-Z0-9_-]{16,150})\.([a-f0-9]{64})$/;
-   const m=pattern.exec(code.trim());
-   if(!m)throw Error('请粘贴完整的私密账号，或选择账号文件。');
-   return {project:m[1],key:m[2],token:m[3]};
- }
- async function rpc(code,expected=null,changes=null){
-   const account=parse(code);
-   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),22000);
-   try{
-     const res=await fetch('https://'+account.project+'.supabase.co/rest/v1/rpc/study_sync_v1',{
-       method:'POST',headers:{'Content-Type':'application/json',apikey:account.key},
-       credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
-       body:JSON.stringify({account_key:account.token,expected,changes}),signal:abort.signal
-     });
-     if(!res.ok){
-       if([401,403].includes(res.status))throw Error('账号无效或已停用，请检查私密账号。');
-       if(res.status===404)throw Error('这个项目还没有启用学习同步。');
-       throw Error('同步未完成，进度仍在本机。');
-     }
-     const value=await res.json();
-     if(!Number.isSafeInteger(value.revision)||!value.data||typeof value.data!=='object'||Array.isArray(value.data))throw Error('云端数据格式不匹配。');
-     return value;
-   }finally{clearTimeout(timer)}
- }
- const lock=fn=>navigator.locks?navigator.locks.request('english-sync:'+base.pathname,fn):fn();
  async function reconcile(account){
    const code=account.code,baseData=account.base||{};
    let remote=await rpc(code);
@@ -186,6 +193,7 @@ window.StudyCloud=(()=>{
      account.synced=Date.now();
      account.revision=remote.revision;
      await storage(account);
+     acknowledged={revision:account.revision,base:account.base};
      lastSync=account.synced;
      const more=!eq(local,now);
      update({message:more?'等待同步':'已同步',signed:true,synced:lastSync});
@@ -198,7 +206,7 @@ window.StudyCloud=(()=>{
    if(pending)return pending;
    pending=lock(async()=>{
      const a=await storage();
-     if(!a.code){update({signed:false,message:'本机记录'});return}
+     if(!a.code){acknowledged=null;update({signed:false,message:'本机记录'});return}
      if(!navigator.onLine){update({signed:true,message:'离线 · 待同步'});return}
      update({signed:true,message:'同步中…'});
      await reconcile(a);
@@ -218,14 +226,25 @@ window.StudyCloud=(()=>{
  }
  async function disconnect(){
    return lock(async()=>{
-     const a=await storage();delete a.code;
+     const a=await storage();acknowledged=null;delete a.code;
      await storage(a);update({signed:false,message:'本机记录',synced:0});
    });
  }
  function later(){
    if(!status.signed)return;
+   // Continuous typing must not indefinitely postpone an upload.
+   if(!dispatchTime)dispatchTime=Date.now();
    clearTimeout(wait);update({message:navigator.onLine?'等待同步':'离线 · 待同步'});
-   wait=setTimeout(sync,1100);
+   wait=setTimeout(()=>{dispatchTime=0;sync()},Math.min(1100,Math.max(0,5000-(Date.now()-dispatchTime))));
+ }
+ function handoff(){
+   const controller=navigator.serviceWorker?.controller;
+   if(!controller||!status.signed||!acknowledged||!navigator.onLine)return;
+   const data=snapshot();
+   if(eq(data,acknowledged.base))return;
+   // Only send learning data. The worker checks the signed-in account under the same
+   // lock. An outdated snapshot can never replace a fresher database revision.
+   controller.postMessage({type:'study:leaving',revision:acknowledged.revision,data});
  }
  function tick(){
    const now=Date.now(),delta=now-lastTick;lastTick=now;
@@ -244,10 +263,11 @@ window.StudyCloud=(()=>{
  for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,activity,{passive:true});
  addEventListener('study:change',later);
  addEventListener('online',sync);
+ addEventListener('pagehide',handoff);
  addEventListener('offline',()=>{if(status.signed)update({message:'离线 · 待同步'})});
  addEventListener('focus',()=>{activity();if(status.signed&&Date.now()-lastSync>4000)sync()});
  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){if(status.signed)sync()}
+   if(document.hidden){if(status.signed){handoff();sync()}}
    else{activity();lastTick=touch;sync()}
  });
  setInterval(tick,10000);
@@ -272,6 +292,7 @@ window.StudyCloud=(()=>{
  async function init(){
    try{
      const a=await storage();
+     if(a.code)acknowledged={revision:a.revision,base:a.base};
      update({signed:!!a.code,synced:a.synced,message:a.code?'等待同步':'本机记录'});
      if(a.code)sync();
    }catch{update({message:'仅本机 · 存储受限'})}
@@ -301,6 +322,7 @@ window.StudyCloud=(()=>{
    $('initial').hidden=!s.signed;
    $('syncState').textContent=s.message;
    $('last').textContent=s.synced?'上次同步 · '+new Date(s.synced).toLocaleString('zh-CN'):'首次合并中…';
+   $('sync').disabled=s.message==='同步中…'||!navigator.onLine;
    $('syncMessage').textContent=s.message==='待同步'?s.reason||'稍后自动重试':'';
    const mins=api.minutes();
    $('summary').textContent='今日活跃 '+mins+' 分钟 · '+(s.signed?'已记住本机登录':'学习进度保存在本机')+'，离线课件无需登录。';

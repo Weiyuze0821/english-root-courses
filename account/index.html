@@ -21,6 +21,7 @@ p{margin:12px 0 16px;color:#47665c;font-size:15px}
 .columns{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start}
 section{background:white;border:1px solid #dbe5dd;border-radius:20px;padding:clamp(18px,2.4vw,31px);min-width:0}
 .state{font-size:14px;color:#006650}
+.automatic{margin-top:18px;color:#006650;background:#eaf6ef;padding:12px 15px;border-radius:12px}
 hr{border:0;border-top:1px solid #e0eae4;margin:24px 0}
 label{font-weight:580;font-size:15px}
 button,.button,input{font:inherit;border:1px solid #c5d8ce;border-radius:10px;background:white;color:#123d32;padding:9px 15px;min-height:43px}
@@ -66,8 +67,9 @@ button:disabled{opacity:.65;cursor:default}
 </form><p class="tip">无需邮箱验证码。私密账号相当于钥匙，请妥善保管，不要使用公开昵称。只在自己的设备登录。</p>
 </div>
 <div id="member" hidden>
-<p id="last"></p><p>学习进度会自动合并。断网期间继续保存在本机，联网后自动重试。</p>
-<div class="line controls"><button id="sync" class="primary">立即同步</button><button id="logout">退出登录</button></div>
+<h3 class="automatic">自动同步已开启</h3>
+<p id="last"></p><p>答题、收藏和切换进度后会自动同步。离线时先保存在本机，网络恢复或下次打开网站时自动补传。</p>
+<div class="line controls"><button id="sync">立即同步</button><button id="logout">退出登录</button></div>
 <p class="tip">退出只停止同步，本机保留学习记录和下载的课件。</p>
 </div>
 <p id="syncMessage" role="status"></p>

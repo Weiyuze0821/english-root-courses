@@ -4090,6 +4090,7 @@ function render(auto=false){
  window.scrollTo(0,0);
 }
 function resumeBanner(){
+ main.querySelector('.resume')?.remove();
  if(!active()||view==='round')return;
  const el=document.createElement('div');el.className='resume';
  el.innerHTML=`<b>${esc(s.title)} · 尚未完成</b>${link('?resume','继续上次练习 →')}`;main.prepend(el);
@@ -4140,6 +4141,10 @@ window.addEventListener('study:updated',e=>{
  if(!e.detail.changedPlan)return;
  const old=s;
  db=Smart.load();s=db.session;
+ // Loading the task catalog and fetching progress are independent. A fresh
+ // device can initially open the empty quick view while a round is in flight.
+ if(!view)return;
+ if(view==='quick'&&params.has('resume')&&s){render();return}
  if(view==='round'){
    const currentId=v=>v?.queue?.[v.pos]?.id;
    if(currentId(s)!==currentId(old)||s?.phase!==old?.phase||!!s?.feedback!==!!old?.feedback||!s){
@@ -4149,8 +4154,15 @@ window.addEventListener('study:updated',e=>{
      const {undo,...before}=old;
      if(sameRound(before,s))s=old;else render();
    }
- }else if(view==='plan')plan();
- else if(view==='quick')quick();
+ }else{
+   if(view==='plan'&&!main.querySelector('input:checked')&&document.activeElement!==$('find'))plan();
+   else if(view==='quick')quick();
+   else if(view==='daily'&&$('lesson')){
+     const selected=$('lesson').value;
+     dailySetup();$('lesson').value=selected;$('lesson').onchange();
+   }
+   resumeBanner();
+ }
 });
 function sameRound(a,b){
  const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a.localeCompare(b))):x);
@@ -4162,6 +4174,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&Smart.load().version!==db
 async function init(){
  try{
   map=await Smart.catalog();
+  db=Smart.load();s=db.session;
   words=Object.keys(map).filter(id=>id.startsWith('chain:'));
   for(const id of words)(book[map[id][3]]??=[]).push(id);
   open();
