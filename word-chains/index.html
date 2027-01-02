@@ -2252,7 +2252,7 @@ Study.init({
     ['1 · 2 · 3 · 4','本组首词 / 四分之一 / 三分之一 / 末词'],
     ['B','播放 / 停止所选连播'],
     ...(Study.base?[['Q','本组测试 · 选义和拼写']]:[]),
-    ['W / S · ← →','切换单词'],
+    ['W / S · A / D · ← →','切换单词'],
     ['Shift + W / S · ↑ ↓','切换点读项'],
     ['Shift + 1–9','按编号点读搭配、例句或派生词']
   ],
@@ -2312,8 +2312,8 @@ for(const [id,step,label] of [['clipPrev',-1,'上一条点读'],['clipNext',1,'�
 for(const [id,label] of [['prev','上一词'],['next','下一词']]){
   $('#s-'+id+' .s-'+id+'-label').textContent=label;
   $('#s-'+id).setAttribute('aria-label',label);
-  $('#s-'+id).title=label+' ('+(id==='prev'?'W / ←':'S / →')+')';
-  $('#s-'+id).setAttribute('aria-keyshortcuts',id==='prev'?'W ArrowLeft':'S ArrowRight');
+  $('#s-'+id).title=label+' ('+(id==='prev'?'W / A / ←':'S / D / →')+')';
+  $('#s-'+id).setAttribute('aria-keyshortcuts',id==='prev'?'W A ArrowLeft':'S D ArrowRight');
 }
 $('#s-zh .s-zh-label').insertAdjacentHTML('afterend',icon('eye'));
 onRoute();
@@ -2333,7 +2333,7 @@ let navigatingControls=false;
 document.addEventListener('pointerdown',()=>{navigatingControls=false},true);
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
-  const control=e.target.isContentEditable||e.target.closest('input,select,textarea,[role=textbox],[role=slider],[role=combobox]');
+  const control=e.target.isContentEditable||e.target.closest('input,select,textarea,[role=textbox],[role=slider],[role=combobox],[role=spinbutton]');
   if(e.key==='Tab'&&(e.shiftKey||control||$('dialog[open]')))navigatingControls=true;
   if(control||!$('#library').hidden||$('dialog[open]'))return;
   if(e.shiftKey){
@@ -2344,11 +2344,15 @@ document.addEventListener('keydown',e=>{
     }
     return;
   }
-  if(e.key==='Tab'&&$('#explain')&&!document.body.classList.contains('study-listen')){
+  const key=e.key.toLowerCase();
+  if(key==='a'||key==='d'){
+    e.preventDefault();
+    if(!e.repeat)Study.move(key==='a'?-1:1);
+  }else if(e.key==='Tab'&&$('#explain')&&!document.body.classList.contains('study-listen')){
     if(navigatingControls&&e.target.closest('a,button'))return;
     e.preventDefault();
     if(!e.repeat)toggleGuide();
-  }else if(e.key.toLowerCase()==='q'&&Study.base){
+  }else if(key==='q'&&Study.base){
     e.preventDefault();
     if(!e.repeat)$('#quiz-group').click();
   }
