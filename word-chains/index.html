@@ -382,7 +382,7 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
 }
 
 #quiz-group{display:inline-flex;color:var(--pine);font-size:14px;font-weight:650;padding:4px 0}
-#explain[data-keycap]::after{content:"Enter";margin-left:6px;font:12px system-ui;padding:2px 5px;border:1px solid #c9d9cf;border-radius:5px}
+#explain[data-keycap]::after{content:attr(data-keycap);margin-left:6px;font:12px system-ui;padding:2px 5px;border:1px solid #c9d9cf;border-radius:5px}
 #add-review{white-space:nowrap}
 @media(max-width:680px){#explain[data-keycap]::after,#add-review::after{display:none}#add-review{font-size:13px;padding:4px 5px;color:var(--pine);border:0}}
 @media(max-width:365px){#add-review{display:none}}
@@ -2093,9 +2093,9 @@ function render(){
   setContinuous(false);
   cover();markers();
   if($('#explain')){
-    $('#explain').title='Enter 展开或收起讲解';
-    $('#explain').setAttribute('aria-keyshortcuts','Enter');
-    $('#explain').dataset.keycap='Enter';
+    $('#explain').title='Tab 展开或收起讲解';
+    $('#explain').setAttribute('aria-keyshortcuts','Tab');
+    $('#explain').dataset.keycap='Tab';
   }
   if($('article').getBoundingClientRect().top<0) window.scrollTo(0,0);
   const box=selectedButton.getBoundingClientRect(), frame=list.getBoundingClientRect();
@@ -2195,7 +2195,14 @@ function move(step){
 }
 Study.migrate(words.filter(w=>stars.has(w.id)||done.has(w.id)).map(w=>({...entry(w),star:stars.has(w.id),done:done.has(w.id)})));
 Study.init({
-  explain:()=>{if($('#explain'))toggleGuide()},runList,
+  runList,
+  navigationHelp:[
+    ['Tab','展开 / 收起英文释义讲解'],
+    ['B','播放 / 停止所选连播'],
+    ...(Study.base?[['Q','本组测试 · 选义和拼写']]:[]),
+    ['A / D · ← →','切换单词'],
+    ['W / S · ↑ ↓ · 1–9','切换点读项 / 按编号点读']
+  ],
   capture:()=>({row:player.current(),guide:$('#breakdown')?.hidden===false}),
   lineNumber:()=>player.current(),
   playlist({section,choice,check,add,action}){
@@ -2227,7 +2234,7 @@ Study.init({
   toggle:player.toggle,stop,pause:player.pause,seek:player.seek,busy:player.busy,
   replay:()=>pronounce(player.current()),stage:()=>pronounce(),double:()=>pronounce(),
   detail:()=>player.detail()||clipName(player.current()),
-  lineHelp:'切换点读项 / 按编号点读',line:stepRow,pick:n=>{if(n<lastRow())pronounce(n+1)},
+  line:stepRow,pick:n=>{if(n<lastRow())pronounce(n+1)},
   move,canMove:d=>!!adjacent(d),
   pool:()=>({index:queueIndex(),size:queue.length}),jump:i=>openReader(queue[i]),
   openPath:url=>openReader(lookup.get(url.hash.slice(1))),
@@ -2265,12 +2272,24 @@ if(Study.base){
   quiz.href='../review/';
   $('#groupTitle').after(quiz);
   quiz.title='Q 本组测试';
-  document.addEventListener('keydown',e=>{
-    if(e.key.toLowerCase()!=='q'||e.isComposing||e.repeat||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||
-      !$('#library').hidden||$('dialog[open]')||e.target.isContentEditable||e.target.closest('input,select,textarea'))return;
-    e.preventDefault();quiz.click();
-  });
 }
+// Tab is a card shortcut. Keep native focus traversal in controls and after Shift+Tab.
+let navigatingControls=false;
+document.addEventListener('pointerdown',()=>{navigatingControls=false},true);
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
+  const control=e.target.isContentEditable||e.target.closest('input,select,textarea,[role=textbox],[role=slider],[role=combobox]');
+  if(e.key==='Tab'&&(e.shiftKey||control||$('dialog[open]')))navigatingControls=true;
+  if(e.shiftKey||control||!$('#library').hidden||$('dialog[open]'))return;
+  if(e.key==='Tab'&&$('#explain')&&!document.body.classList.contains('study-listen')){
+    if(navigatingControls&&e.target.closest('a,button'))return;
+    e.preventDefault();
+    if(!e.repeat)toggleGuide();
+  }else if(e.key.toLowerCase()==='q'&&Study.base){
+    e.preventDefault();
+    if(!e.repeat)$('#quiz-group').click();
+  }
+});
 if(!$('#reader').hidden&&firstResume.id==='chain:'+current.id&&firstResume.resume){
   const {row,guide}=firstResume.resume;
   if(guide&&$('#breakdown')?.hidden)toggleGuide();
