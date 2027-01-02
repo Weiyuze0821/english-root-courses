@@ -1299,30 +1299,30 @@ function illustratedLesson(){
    if(quiz)startQuiz(group);
    else play(group.start,false,Study.prefs.auto);
  }
+ function jump(part){
+   const size=room.end-room.start+1;
+   const quarter=Math.max(size>=4?1:0,Math.ceil(size/4)-1);
+   const third=Math.max(size>=3?quarter+1:0,Math.ceil(size/3)-1);
+   const index=room.start+[0,quarter,third,size-1][part];
+   Study.route();
+   play(index,false,Study.prefs.auto);
+ }
  function key(e){
    const key=e.key.toLowerCase();
-   const ws=key==='w'||key==='s';
-   if(e.shiftKey&&!ws)return;
-   if(quiz&&e.shiftKey){
-     e.preventDefault();
-     if(!e.repeat)$('k-again').click();
-     return;
-   }
-   const ad=key==='a'||key==='d';
-   if(!quiz&&(ws||ad)&&!e.shiftKey){
-     e.preventDefault();
-     const delta=key==='w'||key==='a'?-1:1;
-     if(!e.repeat)selectGroup(groups[(groups.indexOf(room)+delta+groups.length)%groups.length]);
-     return;
-   }
    if(!quiz){
-     if(!ws)return;
+     const number=e.shiftKey&&/^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+     const step=!e.shiftKey&&(key==='['?-1:key===']'?1:0);
+     if(!number&&!step)return;
      e.preventDefault();
      if(e.repeat)return;
-     const count=room.end-room.start+1;
-     const offset=(current-room.start+(key==='w'?-1:1)+count)%count;
-     Study.route();
-     play(room.start+offset);
+     if(number)pick(Number(number[1])-1);
+     else selectGroup(groups[(groups.indexOf(room)+step+groups.length)%groups.length]);
+     return;
+   }
+   if(e.shiftKey){
+     if(key!=='w'&&key!=='s')return;
+     e.preventDefault();
+     if(!e.repeat)$('k-again').click();
      return;
    }
    const previous=key==='w'||key==='a'||key==='arrowup'||key==='arrowleft';
@@ -1370,7 +1370,7 @@ function illustratedLesson(){
    if(continuous==='group')stop();
    else{Study.route();play(room.start,'group')}
  };
- return {render,pick,key,sync,group:()=>room,testing:()=>!!quiz,masked:()=>quiz&&!quiz.solved};
+ return {render,pick,jump,key,sync,group:()=>room,testing:()=>!!quiz,masked:()=>quiz&&!quiz.solved};
 }
 
 function readAdjacent(delta){
@@ -1575,14 +1575,23 @@ Study.init({
  toggle:reader.toggle,pause:reader.pause,stop,seek:reader.seek,busy:reader.busy,detail:reader.detail,
  replay:()=>reader.play(current),stage:()=>play(0,true),
  line:d=>{
-   if(!Study.inRound())return readAdjacent(d);
+   if(!lesson&&!Study.inRound())return readAdjacent(d);
+   continuous=false;
    sentence=d>0&&!!cards[current].sentence;
    reader.play(current);
  },
- pick:n=>lesson?lesson.pick(n):play(n,continuous),
+ pick:n=>{
+   if(Study.inRound())return;
+   if(!lesson)return play(n,continuous);
+   if(n<4&&!lesson.testing())lesson.jump(n);
+   else lesson.pick(n);
+ },
  get navigationHelp(){
-   return lesson?[['W / S · A / D','切换分组'],['Shift + W / S','组内循环点读'],['← → · ↑ ↓','跨组切词 / 点读'],['1–9','按编号选词']]:
-     [['W / S · A / D · ← →','切换图卡'],['Shift + W / S · ↑ ↓','点读上一张 / 下一张'],['1–9','按编号点读']];
+   const nav=['W / S · A / D · ← →','切换单词'];
+   if(!lesson)return [nav,['Shift + W / S · ↑ ↓','点读上一张 / 下一张'],['1–9','按编号点读']];
+   const lines=['Shift + W / S · ↑ ↓','听单词 / 听例句'];
+   return Study.inRound()?[lines]:[nav,lines,['[ / ]','切换分组'],
+     ['1 · 2 · 3 · 4','本组首词 / 四分之一 / 三分之一 / 末词'],['Shift + 1–9','按组内编号点读']];
  },
  canMove:d=>!!cards[current+d],move:d=>navigate(current+d),
  pool:()=>({index:current,size:cards.length}),jump:navigate,
