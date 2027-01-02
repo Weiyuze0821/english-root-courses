@@ -629,7 +629,7 @@ window.Study = (() => {
         if(mode==='listen')cfg.replay();
       },mode===value);
     })));
-    section('播放 · 保存在当前浏览器');
+    section('播放设置');
     choice('播放速度','speed',[[1,'原速 1×'],[.9,'0.9×'],[.75,'0.75×']],()=>speed(cfg.audio));
     choice('点读次数','repeat',[[1,'1 次'],[2,'2 次'],[3,'3 次'],[-1,'循环']]);
     choice('每遍跟读留白','gap',[[0,'关闭'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[5,'5 秒']]);
@@ -645,9 +645,9 @@ window.Study = (() => {
       ...(base?[['T','选择词或例句加入智能复习']]:[]),
       ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
       ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
-      ...(round?[['本轮 W / S','上 / 下一张，不退出复习']]:[]),
+      ...(round?[['本轮 W / S · A / D','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
-        ['W / S · ← →',rootPage?'切换阶段':'切换单词'],
+        ['W / S · A / D · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
         ['Shift + W / S · ↑ ↓ · 1–9',cfg.lineHelp]
       ]),
@@ -830,11 +830,12 @@ window.Study = (() => {
     else if(studying()){
       const ws=key==='w'?-1:key==='s'?1:0;
       const horizontal=key==='arrowleft'?-1:key==='arrowright'?1:0;
-      const dir=horizontal||ws;
+      const ad=key==='a'?-1:key==='d'?1:0;
+      const dir=horizontal||ws||ad;
       const line=key==='arrowup'?-1:key==='arrowdown'?1:0;
       if(e.metaKey){
         // Never capture browser shortcuts such as Cmd+W and Cmd+S.
-        const word=horizontal||(key==='a'?-1:key==='d'?1:0);
+        const word=horizontal||ad;
         if(!cfg.root||!word||e.shiftKey)return;
         fn=()=>move(word);
       }
@@ -943,7 +944,8 @@ window.Study = (() => {
         b.append(cap);
       }
       const shortcut={'←':'ArrowLeft','→':'ArrowRight','⌘←':'Meta+ArrowLeft','⌘→':'Meta+ArrowRight'};
-      b.setAttribute('aria-keyshortcuts',shortcut[key]||key);
+      const aliases=key==='←'?' W A':key==='→'?' S D':'';
+      b.setAttribute('aria-keyshortcuts',(shortcut[key]||key)+aliases);
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }
@@ -3576,7 +3578,7 @@ bind('close',()=>modal.close());
 bind('help',()=>popup('键盘操作',`<dl>
 <dt>听题</dt><dd>空格 播放或暂停　R 重听　H 提示　V 核对</dd>
 <dt>自评</dt><dd>J 答对　K 没想起　L 稍后　Z 撤销</dd>
-<dt>切题</dt><dd>W / S 或 ← / → 切题　Shift + W / S 重听本题　Enter 继续</dd>
+<dt>切题</dt><dd>W / S、A / D 或 ← / → 切题　Shift + W / S 重听本题　Enter 继续</dd>
 <dt>选释义</dt><dd>数字键 1–3 作答，Enter 下一题</dd>
 <dt>拼写和造句</dt><dd>Enter 提交　F2 重听　Esc 离开输入框。输入时字母只用于打字。</dd>
 <dt>练习</dt><dd>F 收藏原卡　E 标记原卡已复习　M 设置　? 说明</dd>
@@ -3786,7 +3788,7 @@ function reviewAside(c,t){
  <div class="numbers"><span><b>${answered.length}</b>已答</span><span><b>${answered.filter(x=>x.score==='own').length}</b>独立答对</span><span><b>${s.queue.filter(x=>x.retry).length}</b>待重试</span></div>
  <p class="note">${s.feedback?esc(s.feedback.text):note}</p>
  <div class="line">${tag('undo','撤销','bare','Z')}${tag('end','结束本轮','bare')}</div>
- <details><summary>常用键盘操作</summary><p>空格播放或暂停，R 重听，W / S 或 ← / → 切题，L 稍后，Z 撤销。拼写时按 F2 重听，Enter 提交，Esc 离开输入框。</p></details>`;
+ <details><summary>常用键盘操作</summary><p>空格播放或暂停，R 重听，W / S、A / D 或 ← / → 切题，L 稍后，Z 撤销。拼写时按 F2 重听，Enter 提交，Esc 离开输入框。</p></details>`;
 }
 function options(c,t){
  if(c.options?.length===3)return;
@@ -4027,7 +4029,7 @@ function share(ids){
  if(!list.length)return notify('先勾选需要带走的内容');
  const url=new URL('./',location.href);url.hash='take='+encodeURIComponent(list.join('~'));
  const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
- popup('扫码带走 '+list.length+' 项',`<div class="qr">${qr.createSvgTag(4,16)}</div><p>手机扫码后可以独立练习。只带走前 8 项的公开课件编号和题型，手机作答不会改动电脑进度。</p><a class="button" id="take" href="${esc(url.href)}" target="_blank" rel="noopener">打开练习链接</a>`);
+ popup('扫码带走 '+list.length+' 项',`<div class="qr">${qr.createSvgTag(4,16)}</div><p>二维码只包含前 8 项的公开课件编号和题型。手机登录同一账号后，作答记录会自动同步。</p><a class="button" id="take" href="${esc(url.href)}" target="_blank" rel="noopener">打开练习链接</a>`);
 }
 function plan(){
  enter('plan');
@@ -4039,7 +4041,7 @@ function plan(){
    const a=events.filter(e=>e.id.endsWith('|'+k));
    return a.length?`<div class="line stat"><span>${types[k]}</span><b>${a.filter(e=>e.score==='own').length} / ${a.length}</b></div>`:'';
  }).join('');
- main.innerHTML=title('我的计划','只保存在当前浏览器。电脑与手机分别记录，扫码可带走所选题目。')+panel(
+ main.innerHTML=title('我的计划','电脑和手机登录同一账号后，复习计划和答题记录会自动同步。')+panel(
   `<div class="line"><h2>今天到期 ${list.length} 项</h2>${link('?quick','智能复习','primary')}</div>
   ${eligible.length?`<details><summary>从原来的待复习中选择 · ${eligible.length} 项</summary><p class="note">先加入主词听辨，原有的标记会保留。</p>
    <div class="scroll">${eligible.map((id,i)=>`<label class="pick"><input type="checkbox" data-old="${i}">${esc(map[id][2][0][1])}</label>`).join('')}</div>${tag('import','加入所选')}</details>`:''}
@@ -4047,7 +4049,7 @@ function plan(){
   <input id="find" type="search" placeholder="查找计划中的词、例句或题型" aria-label="搜索复习计划">
   <div id="list"></div>${tag('more','再看 30 项','bare')}`,
   `<h2>近 7 天</h2><p class="note">独立答对 / 有效首答，排除跳过、重试和提前练习。</p>${stats||'<p>完成第一题后，这里会出现分项统计。</p>'}
-  <hr><h3>怎样加入一句话？</h3><p class="note">在词卡中播放想练的例句，按 T 选择练习方式。也可以打开「更多」加入。</p>
+  <hr>${link('../account/','学习进度与账号同步')}<h3>怎样加入一句话？</h3><p class="note">在词卡中播放想练的例句，按 T 选择练习方式。也可以打开「更多」加入。</p>
   ${link('../word-chains/','串词速记')+link('../picture-dictionary/','图解日常')+link('../roots.html','词根词缀')}`);
  let limit=30;
  const selected=new Set(),show=()=>{
@@ -4107,7 +4109,7 @@ function open(){
    let list=[];
    try{list=decodeURIComponent(data).split('~').slice(0,8).filter(id=>get(id))}catch{}
    enter('share');
-   main.innerHTML=title('带到手机的练习',list.length+' 项 · 在此设备独立记录')+tag('launch','开始练习','primary','Enter');
+   main.innerHTML=title('带到手机的练习',list.length+' 项 · 登录同一账号可同步进度')+tag('launch','开始练习','primary','Enter');
    bind('launch',()=>start('手机复习',list,'share'));
  }else if(params.has('resume')&&s)render();
  else if(params.has('group')||params.has('test'))setupTest();
@@ -4141,7 +4143,7 @@ document.addEventListener('keydown',e=>{
  }
  const back=s?.feedback?'undo':'prev',forward=$('next')?'next':'skip';
  const id=({' ':'play',r:'repeat',w:e.shiftKey?'repeat':back,s:e.shiftKey?'repeat':forward,
-   arrowleft:back,arrowright:forward,arrowup:'repeat',arrowdown:'repeat',h:'hint',v:$('showInfo')?'showInfo':$('giveup')?'giveup':'reveal',
+   a:e.shiftKey?null:back,d:e.shiftKey?null:forward,arrowleft:back,arrowright:forward,arrowup:'repeat',arrowdown:'repeat',h:'hint',v:$('showInfo')?'showInfo':$('giveup')?'giveup':'reveal',
    l:'pass',z:'undo',j:'ok',k:$('giveup')?'giveup':'miss',m:'tools',f:'star',e:'done'})[k];
  if(id&&$(id)){e.preventDefault();$(id).click()}
 });

@@ -312,12 +312,36 @@ window.StudyCloud=(()=>{
    const a=document.createElement('a');a.href=new URL('account/',base);a.id='accountLink';a.textContent='账号与离线';
    host.append(a);
  }
+ function showProgress(){
+   if(!panel)return;
+   const read=key=>{
+     try{return JSON.parse(localStorage.getItem('english:practice:v1:'+key))||{}}catch{return {}}
+   };
+   const recent=read('recent'),marks=Object.values(read('marks'));
+   const count=field=>marks.filter(m=>m?.[field]).length;
+   const link=$('continueLesson');
+   link.hidden=true;
+   if(recent.url&&recent.word){
+     try{
+       const target=new URL(recent.url,base);
+       if(target.origin===base.origin&&target.pathname.startsWith(base.pathname)){
+         link.href=target.href;
+         $('lessonPosition').textContent=[recent.source,recent.position].filter(Boolean).join(' · ');
+         $('lessonWord').textContent=recent.word;
+         link.hidden=false;
+       }
+     }catch{}
+   }
+   $('progressTotals').textContent='已复习 '+count('done')+' 项 · 收藏 '+count('star')+' 项';
+   $('progressPanel').hidden=link.hidden&&!marks.length;
+ }
  function reflect({detail:s}){
    if($('accountLink')){
      $('accountLink').textContent=s.signed?s.message:'账号与离线';
      $('accountLink').title='账号与离线学习';
    }
    if(!panel)return;
+   showProgress();
    $('guest').hidden=s.signed;$('member').hidden=!s.signed;
    $('initial').hidden=!s.signed;
    $('syncState').textContent=s.message;
@@ -328,6 +352,7 @@ window.StudyCloud=(()=>{
    $('summary').textContent='今日活跃 '+mins+' 分钟 · '+(s.signed?'已记住本机登录':'学习进度保存在本机')+'，离线课件无需登录。';
  }
  addEventListener('study:status',reflect);
+ if(panel)addEventListener('storage',showProgress);
  if(!panel)createStatus();
  api.init();
  if(!panel)return;

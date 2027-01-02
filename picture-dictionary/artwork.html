@@ -204,7 +204,7 @@ $('next').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
     e.target.isContentEditable||e.target.closest('select,input,textarea,dialog'))return;
- const dir=({w:-1,s:1,arrowleft:-1,arrowright:1})[e.key.toLowerCase()];
+ const dir=({w:-1,s:1,a:-1,d:1,arrowleft:-1,arrowright:1})[e.key.toLowerCase()];
  if(dir){e.preventDefault();if(!e.repeat)step(dir)}
 });
 window.addEventListener('hashchange',route);

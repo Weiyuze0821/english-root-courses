@@ -1496,7 +1496,7 @@ window.rootSceneRenderer.getAudio=id=>audioData[id]||'';
             <button id="replay" type="button" aria-keyshortcuts="Shift+R">从头重播</button>
           </div>
         </article>
-        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" data-keycap="W" aria-keyshortcuts="ArrowLeft W" title="上一阶段（← / W）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" data-keycap="S" aria-keyshortcuts="ArrowRight S" title="下一阶段（→ / S）">下一阶段 →</button></nav>
+        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" data-keycap="W" aria-keyshortcuts="ArrowLeft W A" title="上一阶段（← / W / A）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" data-keycap="S" aria-keyshortcuts="ArrowRight S D" title="下一阶段（→ / S / D）">下一阶段 →</button></nav>
       </main>
     </div>
     <footer class="footer-note bounds"><span id="course-subtitle"></span><span>自动保留学习位置</span><button id="lesson-help" type="button">快捷键 ?</button></footer>
@@ -1869,7 +1869,7 @@ window.Study = (() => {
         if(mode==='listen')cfg.replay();
       },mode===value);
     })));
-    section('播放 · 保存在当前浏览器');
+    section('播放设置');
     choice('播放速度','speed',[[1,'原速 1×'],[.9,'0.9×'],[.75,'0.75×']],()=>speed(cfg.audio));
     choice('点读次数','repeat',[[1,'1 次'],[2,'2 次'],[3,'3 次'],[-1,'循环']]);
     choice('每遍跟读留白','gap',[[0,'关闭'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[5,'5 秒']]);
@@ -1885,9 +1885,9 @@ window.Study = (() => {
       ...(base?[['T','选择词或例句加入智能复习']]:[]),
       ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
       ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
-      ...(round?[['本轮 W / S','上 / 下一张，不退出复习']]:[]),
+      ...(round?[['本轮 W / S · A / D','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
-        ['W / S · ← →',rootPage?'切换阶段':'切换单词'],
+        ['W / S · A / D · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
         ['Shift + W / S · ↑ ↓ · 1–9',cfg.lineHelp]
       ]),
@@ -2070,11 +2070,12 @@ window.Study = (() => {
     else if(studying()){
       const ws=key==='w'?-1:key==='s'?1:0;
       const horizontal=key==='arrowleft'?-1:key==='arrowright'?1:0;
-      const dir=horizontal||ws;
+      const ad=key==='a'?-1:key==='d'?1:0;
+      const dir=horizontal||ws||ad;
       const line=key==='arrowup'?-1:key==='arrowdown'?1:0;
       if(e.metaKey){
         // Never capture browser shortcuts such as Cmd+W and Cmd+S.
-        const word=horizontal||(key==='a'?-1:key==='d'?1:0);
+        const word=horizontal||ad;
         if(!cfg.root||!word||e.shiftKey)return;
         fn=()=>move(word);
       }
@@ -2183,7 +2184,8 @@ window.Study = (() => {
         b.append(cap);
       }
       const shortcut={'←':'ArrowLeft','→':'ArrowRight','⌘←':'Meta+ArrowLeft','⌘→':'Meta+ArrowRight'};
-      b.setAttribute('aria-keyshortcuts',shortcut[key]||key);
+      const aliases=key==='←'?' W A':key==='→'?' S D':'';
+      b.setAttribute('aria-keyshortcuts',(shortcut[key]||key)+aliases);
       b.title=label+(key?' ('+key+')':'');b.setAttribute('aria-label',label);
       row.append(b);
     }

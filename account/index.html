@@ -18,6 +18,13 @@ h2{font-size:20px}
 h3{font-size:18px}
 p{margin:12px 0 16px;color:#47665c;font-size:15px}
 .intro{margin:4px 0 20px}
+#progressPanel{margin-bottom:16px;padding-block:18px}
+#progressPanel a{font-size:14px;font-weight:550}
+#progressTotals{margin:5px 0 0;font-variant-numeric:tabular-nums}
+#continueLesson{border-top:1px solid #e0eae4;margin-top:13px;padding-top:13px}
+#continueLesson span{min-width:0;overflow-wrap:anywhere}
+#continueLesson strong{font-size:20px;display:block;color:#13372d}
+#continueLesson b{flex:none}
 .columns{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start}
 section{background:white;border:1px solid #dbe5dd;border-radius:20px;padding:clamp(18px,2.4vw,31px);min-width:0}
 .state{font-size:14px;color:#006650}
@@ -56,6 +63,14 @@ button:disabled{opacity:.65;cursor:default}
 <main class="wrap">
 <h1>账号与离线学习</h1>
 <p class="intro" id="summary">学习进度保存在本机。离线课件无需登录。</p>
+<section id="progressPanel" hidden aria-labelledby="progressHeading">
+  <div class="line"><h2 id="progressHeading">学习进度</h2><a href="../review/?plan">近 7 天答题统计 →</a></div>
+  <p id="progressTotals"></p>
+  <a id="continueLesson" class="line" hidden>
+    <span><small id="lessonPosition"></small><strong id="lessonWord"></strong></span>
+    <b>继续学习 →</b>
+  </a>
+</section>
 <div class="columns">
 <section><div class="line"><h2>同步学习进度</h2><b class="state" id="syncState" role="status">本机记录</b></div>
 <div id="guest">
