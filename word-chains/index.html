@@ -384,6 +384,11 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
 #quiz-group{display:inline-flex;color:var(--pine);font-size:14px;font-weight:650;padding:4px 0}
 #explain[data-keycap]::after{content:attr(data-keycap);margin-left:6px;font:12px system-ui;padding:2px 5px;border:1px solid #c9d9cf;border-radius:5px}
 #add-review{white-space:nowrap}
+#wordJumps{display:flex;align-items:center;gap:3px}
+#wordJumps button{background:transparent;color:var(--quiet);border:none;padding:5px 9px;min-height:36px;font-weight:500;gap:6px}
+#wordJumps button::after{order:-1}
+#wordJumps button:hover{background:var(--soft);color:var(--pine)}
+@media(max-width:880px){#wordJumps{display:none}}
 @media(max-width:680px){#explain[data-keycap]::after,#add-review::after{display:none}#add-review{font-size:13px;padding:4px 5px;color:var(--pine);border:0}}
 @media(max-width:365px){#add-review{display:none}}
 /* Shared lesson controls. Scope to avoid changing the original course themes. */
@@ -659,6 +664,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 <section id="reader" hidden>
 <div class="backline">
 <button id="back" class="link"><svg><use href="#listicon"/></svg><span class="wide">返回目录</span><span class="phone">目录</span></button>
+<div id="wordJumps" role="group" aria-label="组内快跳"></div>
 <div class="line chooseLine"><button id="chooseWord" aria-haspopup="dialog"><span class="wide">组内选词</span><span class="phone" id="groupLabel"></span><svg class="phone"><use href="#down"/></svg></button><label class="groupjump">跳转分组<select id="jump" aria-label="跳转分组"></select></label></div>
 </div>
 <div class="layout">
@@ -1671,6 +1677,44 @@ let reviewAnchor=null;
 const queueIndex=()=>queue.indexOf(reviewAnchor||current);
 const adjacent=step=>reviewAnchor&&step<0?reviewAnchor:queue[queueIndex()+step];
 const inGroup=()=>groups[current.group-1];
+const jumpLabels=['首词','1/4','1/3','末词'];
+function jumpIndexes(size){
+  // Use one-based positions, keeping destinations distinct when four words are available.
+  const quarter=Math.max(size>=4?1:0,Math.ceil(size/4)-1);
+  const third=Math.max(size>=3?quarter+1:0,Math.ceil(size/3)-1);
+  return [0,quarter,third,size-1];
+}
+let activeRound=null;
+function jumpToPart(part){
+  const list=inGroup().words;
+  const target=list[jumpIndexes(list.length)[part]];
+  window.scrollTo(0,0);
+  if(activeRound){
+    const at=activeRound.items.findIndex(item=>item.id==='chain:'+target.id);
+    if(at!==-1){Study.move(at-activeRound.index);return}
+  }
+  openReader(target,true,reviewAnchor||current);
+}
+function pickNumber(n){
+  if(n<4)jumpToPart(n);
+  else if(n<lastRow())pronounce(n+1);
+}
+const jumps=$('#wordJumps');
+for(const [i,label] of jumpLabels.entries()){
+  const b=document.createElement('button');
+  b.type='button';b.dataset.keycap=String(i+1);b.textContent=label;
+  b.setAttribute('aria-keyshortcuts',String(i+1));
+  b.onclick=()=>jumpToPart(i);
+  jumps.append(b);
+}
+function updateJumps(len){
+  jumps.hidden=len<2;
+  jumpIndexes(len).forEach((position,i)=>{
+    const b=jumps.children[i];
+    b.title='本组第 '+(position+1)+' / '+len+' 词（'+(i+1)+'）';
+    b.setAttribute('aria-label',jumpLabels[i]+'，'+b.title);
+  });
+}
 for(const w of words){
   w.examples ??= [];
   w.search=[w.word,w.definition?.text,...w.senses.map(s=>s[1]),...w.phrases.flat(),...w.examples.flatMap(([en,cn])=>[en,cn]),...w.family.flatMap(f=>[f[0],f[2]])].join(' ').toLowerCase();
@@ -2005,7 +2049,7 @@ function markers(){
 // The reveal control is a sibling of the audio button so it can be used independently.
 function audioEntry(row,term,english,translation){
   return '<div class="entry"><button class="phrase" data-say="'+row+'" data-term="'+esc(term)+'" aria-label="朗读 '+esc(term)+'">'+
-    '<span class="s-number">'+row+'</span>'+icon('sound')+'<span lang="en">'+english+'</span></button>'+translation+'</div>';
+    '<span class="s-number" aria-hidden="true">⇧'+row+'</span>'+icon('sound')+'<span lang="en">'+english+'</span></button>'+translation+'</div>';
 }
 function definitionSection(guide){
   const first=lastRow()+1;
@@ -2051,6 +2095,7 @@ function render(){
   $('#groupLabel').textContent='第 '+g.group+' 组 · '+g.title;
   $('#phonePosition').textContent='本组 '+(w.index+1)+' / '+g.words.length;
   $('#groupTitle').textContent=g.title;
+  updateJumps(g.words.length);
   $('#groupNumber').textContent='第 '+g.group+' 组';
   const list=$('#wordList');
   const listWords=queue.filter(item=>item.group===w.group);
@@ -2086,7 +2131,7 @@ function render(){
     (reviewAnchor?'<button class="link" id="returnToReview">返回 '+esc(reviewAnchor.word)+' 继续复习</button>':'')+
     (related?'<div class="connections"><strong>串起来</strong>'+related+'</div>':'')+'</div>'+
     (w.definition?definitionSection(w.definition):'')+
-    '<div class="spread"><h3>'+'常用搭配'+'<span class="s-line-keys">W / S 或 ↑ ↓ 切换 · 数字键点读</span></h3>'+
+    '<div class="spread"><h3>'+'常用搭配'+'<span class="s-line-keys">W / S 切换 · Shift + 数字点读</span></h3>'+
     (examples?'<button id="playCard"></button>':'')+'</div>'+phrases+
     (examples?'<div class="examples"><h3>日常口语<small>自编例句</small></h3>'+examples+'</div>':'')+
     (family?'<div class="family"><h3>派生词</h3>'+family+'</div>':'');
@@ -2198,10 +2243,12 @@ Study.init({
   runList,
   navigationHelp:[
     ['Tab','展开 / 收起英文释义讲解'],
+    ['1 · 2 · 3 · 4','本组首词 / 四分之一 / 三分之一 / 末词'],
     ['B','播放 / 停止所选连播'],
     ...(Study.base?[['Q','本组测试 · 选义和拼写']]:[]),
     ['A / D · ← →','切换单词'],
-    ['W / S · ↑ ↓ · 1–9','切换点读项 / 按编号点读']
+    ['W / S · ↑ ↓','切换点读项'],
+    ['Shift + 1–9','按编号点读搭配、例句或派生词']
   ],
   capture:()=>({row:player.current(),guide:$('#breakdown')?.hidden===false}),
   lineNumber:()=>player.current(),
@@ -2214,6 +2261,7 @@ Study.init({
     add(action('开始所选连播',()=>{stop();runList()}));
   },
   status(round){
+    activeRound=round;
     const text=round?round.name+' '+(round.index+1)+' / '+round.items.length:'本组 '+(current.index+1)+' / '+inGroup().words.length;
     if($('#phonePosition').textContent!==text)$('#phonePosition').textContent=text;
   },
@@ -2234,7 +2282,7 @@ Study.init({
   toggle:player.toggle,stop,pause:player.pause,seek:player.seek,busy:player.busy,
   replay:()=>pronounce(player.current()),stage:()=>pronounce(),double:()=>pronounce(),
   detail:()=>player.detail()||clipName(player.current()),
-  line:stepRow,pick:n=>{if(n<lastRow())pronounce(n+1)},
+  line:stepRow,pick:pickNumber,
   move,canMove:d=>!!adjacent(d),
   pool:()=>({index:queueIndex(),size:queue.length}),jump:i=>openReader(queue[i]),
   openPath:url=>openReader(lookup.get(url.hash.slice(1))),
@@ -2280,7 +2328,15 @@ document.addEventListener('keydown',e=>{
   if(e.isComposing||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
   const control=e.target.isContentEditable||e.target.closest('input,select,textarea,[role=textbox],[role=slider],[role=combobox]');
   if(e.key==='Tab'&&(e.shiftKey||control||$('dialog[open]')))navigatingControls=true;
-  if(e.shiftKey||control||!$('#library').hidden||$('dialog[open]'))return;
+  if(control||!$('#library').hidden||$('dialog[open]'))return;
+  if(e.shiftKey){
+    const number=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+    if(number&&Number(number[1])<=lastRow()){
+      e.preventDefault();
+      if(!e.repeat)pronounce(Number(number[1]));
+    }
+    return;
+  }
   if(e.key==='Tab'&&$('#explain')&&!document.body.classList.contains('study-listen')){
     if(navigatingControls&&e.target.closest('a,button'))return;
     e.preventDefault();
