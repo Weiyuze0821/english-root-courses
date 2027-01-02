@@ -63,11 +63,40 @@ window.StudyCloud=(()=>{
  const safe=k=>!['__proto__','prototype','constructor'].includes(k);
  const {storage,parse,rpc,lock}=studyTransport(base);
  let pending,wait,acknowledged,dispatchTime=0,touch=Date.now(),lastTick=touch,lastSync=0;
- let status={signed:false,message:'本机记录'};
+ const delayKey='english:pending-since:'+base.pathname,noticeDelay=5*60*1000;
+ let noticeTimer,checking=false,recheck=false;
+ let status={signed:false,message:'本机记录',overdue:false};
  const update=fields=>{
    status={...status,...fields};
    dispatchEvent(new CustomEvent('study:status',{detail:status}));
  };
+ // Track the first actual unsent edit across page changes. A failed read or
+ // a minute counter alone does not mean the learner has progress to upload.
+ async function checkNotice(){
+   if(checking){recheck=true;return}
+   checking=true;
+   try{
+     const account=await storage();
+     const prior=account.base||{},now=Date.now();
+     const local=account.code?snapshot():{};
+     const dirty=account.code&&Object.keys({...prior,...local}).some(k=>
+       !k.startsWith('time:')&&!(k==='settings:auto'&&prior[k]===undefined&&local[k]===true)&&!eq(prior[k],local[k]));
+     const saved=Number(localStorage.getItem(delayKey));
+     const since=dirty?(saved>0&&saved<=now?saved:now):0;
+     if(since!==saved){
+       if(since)localStorage.setItem(delayKey,String(since));
+       else localStorage.removeItem(delayKey);
+     }
+     clearTimeout(noticeTimer);
+     const overdue=!!since&&now-since>=noticeDelay;
+     if(since&&!overdue)noticeTimer=setTimeout(checkNotice,noticeDelay-(now-since));
+     if(status.overdue!==overdue)update({overdue});
+   }catch{/* Storage errors remain visible on the account page. */}
+   finally{
+     checking=false;
+     if(recheck){recheck=false;checkNotice()}
+   }
+ }
  function snapshot(){
    const out=Object.create(null);
    for(let i=0;i<localStorage.length;i++){
@@ -198,6 +227,7 @@ window.StudyCloud=(()=>{
      lastSync=account.synced;
      const more=!eq(local,now);
      update({message:more?'等待同步':'已同步',signed:true,synced:lastSync});
+     checkNotice();
      if(more)later();
      return;
    }
@@ -243,10 +273,12 @@ window.StudyCloud=(()=>{
    return lock(async()=>{
      const a=await storage();acknowledged=null;delete a.code;
      await storage(a);update({signed:false,message:'本机记录',synced:0});
+     checkNotice();
    });
  }
  function later(){
    if(!status.signed)return;
+   if(!dispatchTime)checkNotice();
    // Continuous typing must not indefinitely postpone an upload.
    if(!dispatchTime)dispatchTime=Date.now();
    clearTimeout(wait);update({message:navigator.onLine?'等待同步':'离线 · 待同步'});
@@ -277,13 +309,14 @@ window.StudyCloud=(()=>{
  const minutes=()=>Math.floor(Object.entries(read(timeKey)).filter(([k])=>k.startsWith(date()+':')).reduce((s,[,n])=>s+Number(n),0)/60);
  for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,activity,{passive:true});
  addEventListener('study:change',later);
+ addEventListener('storage',e=>{if(e.key===delayKey)checkNotice()});
  addEventListener('online',sync);
  addEventListener('pagehide',handoff);
  addEventListener('offline',()=>{if(status.signed)update({message:'离线 · 待同步'})});
  addEventListener('focus',()=>{activity();if(status.signed&&Date.now()-lastSync>4000)sync()});
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){if(status.signed){handoff();sync()}}
-   else{activity();lastTick=touch;sync()}
+   else{activity();lastTick=touch;checkNotice();sync()}
  });
  setInterval(tick,10000);
  setInterval(()=>{if(status.signed&&navigator.onLine&&!document.hidden&&Date.now()-lastSync>45000)sync()},15000);
@@ -309,7 +342,7 @@ window.StudyCloud=(()=>{
      const a=await storage();
      if(a.code)acknowledged={revision:a.revision,base:a.base};
      update({signed:!!a.code,synced:a.synced,message:a.code?'等待同步':'本机记录'});
-     if(a.code)sync();
+     if(a.code){checkNotice();sync()}
    }catch{update({message:'仅本机 · 存储受限'})}
  }
  return {base,sync,connect,disconnect,minutes,exportFile,restore,init,get status(){return status}};
@@ -324,7 +357,9 @@ window.StudyCloud=(()=>{
  function createStatus(){
    const host=$('today')?.firstElementChild||document.querySelector('header nav');
    if(!host)return;
-   const a=document.createElement('a');a.href=new URL('account/',base);a.id='accountLink';a.textContent='账号与离线';
+   const a=document.createElement('a');a.href=new URL('account/',base);a.id='accountLink';
+   a.style.display='none';
+   a.setAttribute('aria-live','polite');
    host.append(a);
  }
  function showProgress(){
@@ -351,9 +386,15 @@ window.StudyCloud=(()=>{
    $('progressPanel').hidden=link.hidden&&!marks.length;
  }
  function reflect({detail:s}){
-   if($('accountLink')){
-     $('accountLink').textContent=s.signed?s.message:'账号与离线';
-     $('accountLink').title='账号与离线学习';
+   const link=$('accountLink');
+   if(link){
+     const label=!s.signed?'账号与离线':s.overdue?'进度未同步':'';
+     if(link.textContent!==label){
+       link.textContent=label;
+       link.style.display=label?'':'none';
+       link.style.color=s.overdue?'#994311':'';
+       link.title=s.overdue?'新进度已超过 5 分钟未同步，点击查看':'账号与离线学习';
+     }
    }
    if(!panel)return;
    showProgress();
