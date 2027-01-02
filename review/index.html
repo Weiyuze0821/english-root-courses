@@ -645,11 +645,11 @@ window.Study = (() => {
       ...(base?[['T','选择词或例句加入智能复习']]:[]),
       ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
       ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
-      ...(round?[[cfg.wsMovesWords?'本轮 W / S':'本轮 A / D','上 / 下一张，不退出复习']]:[]),
+      ...(round?[['本轮 W / S','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
-        ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
+        ['W / S · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
-        ['W / S · ↑ ↓ · 1–9',cfg.lineHelp]
+        ['Shift + W / S · ↑ ↓ · 1–9',cfg.lineHelp]
       ]),
       ['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
       ['J · K · L','熟悉 / 不熟悉 / 待复习'],['Z','撤销上次标记'],['V','自测揭晓 / 再次遮住'],
@@ -828,23 +828,23 @@ window.Study = (() => {
     else if(key==='?'&&!e.metaKey)fn=help;
     else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
     else if(studying()){
-      if(cfg.wsMovesWords&&e.metaKey)return;
       const ws=key==='w'?-1:key==='s'?1:0;
-      const ad=key==='a'?-1:key==='d'?1:0;
       const horizontal=key==='arrowleft'?-1:key==='arrowright'?1:0;
-      const vertical=key==='arrowup'?-1:key==='arrowdown'?1:0;
-      const dir=horizontal||(cfg.wsMovesWords?ws:ad);
-      const line=vertical||(cfg.wsMovesWords?0:ws);
-      if(round&&dir&&!e.shiftKey)fn=()=>move(dir);
-      else if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
-      else if(e.metaKey)return;
-      else if(cfg.wsMovesWords&&e.shiftKey&&ws)fn=()=>cfg.line(ws);
+      const dir=horizontal||ws;
+      const line=key==='arrowup'?-1:key==='arrowdown'?1:0;
+      if(e.metaKey){
+        // Never capture browser shortcuts such as Cmd+W and Cmd+S.
+        const word=horizontal||(key==='a'?-1:key==='d'?1:0);
+        if(!cfg.root||!word||e.shiftKey)return;
+        fn=()=>move(word);
+      }
+      else if(dir&&!e.shiftKey)fn=()=>cfg.root&&!round?cfg.step(dir):move(dir);
+      else if(e.shiftKey&&ws)fn=()=>cfg.line(ws);
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
         if(key==='enter'&&cfg.explain&&!(keyboardFocus&&target.closest('button,a')))fn=cfg.explain;
         else if(key==='b'&&cfg.runList)fn=cfg.runList;
         else if(key==='t'&&base)fn=enroll;
-        else if(dir)fn=()=>move(dir);
         else if(line)fn=()=>cfg.line(line);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
@@ -3576,7 +3576,7 @@ bind('close',()=>modal.close());
 bind('help',()=>popup('键盘操作',`<dl>
 <dt>听题</dt><dd>空格 播放或暂停　R 重听　H 提示　V 核对</dd>
 <dt>自评</dt><dd>J 答对　K 没想起　L 稍后　Z 撤销</dd>
-<dt>切题</dt><dd>A / D 查看本轮前后题　W / S 重听本题　Enter 继续</dd>
+<dt>切题</dt><dd>W / S 或 ← / → 切题　Shift + W / S 重听本题　Enter 继续</dd>
 <dt>选释义</dt><dd>数字键 1–3 作答，Enter 下一题</dd>
 <dt>拼写和造句</dt><dd>Enter 提交　F2 重听　Esc 离开输入框。输入时字母只用于打字。</dd>
 <dt>练习</dt><dd>F 收藏原卡　E 标记原卡已复习　M 设置　? 说明</dd>
@@ -3786,7 +3786,7 @@ function reviewAside(c,t){
  <div class="numbers"><span><b>${answered.length}</b>已答</span><span><b>${answered.filter(x=>x.score==='own').length}</b>独立答对</span><span><b>${s.queue.filter(x=>x.retry).length}</b>待重试</span></div>
  <p class="note">${s.feedback?esc(s.feedback.text):note}</p>
  <div class="line">${tag('undo','撤销','bare','Z')}${tag('end','结束本轮','bare')}</div>
- <details><summary>常用键盘操作</summary><p>空格播放或暂停，R 重听，A / D 切题，L 稍后，Z 撤销。拼写时按 F2 重听，Enter 提交，Esc 离开输入框。</p></details>`;
+ <details><summary>常用键盘操作</summary><p>空格播放或暂停，R 重听，W / S 或 ← / → 切题，L 稍后，Z 撤销。拼写时按 F2 重听，Enter 提交，Esc 离开输入框。</p></details>`;
 }
 function options(c,t){
  if(c.options?.length===3)return;
@@ -3871,7 +3871,7 @@ function question(auto){
     (c.hint||choice?'':tag('hint','给个提示','','H'))}
  ${!s.feedback?tag('pass',c.later||s.queue.length===1?'留到明天':'稍后','bare','L'):''}
  </div>
- ${!s.feedback&&s.queue.length>1?`<div class="line paging">${tag('prev','上一题','bare','A')}<small>切题不计分</small>${tag('skip','下一题','bare','D')}</div>`:''}
+ ${!s.feedback&&s.queue.length>1?`<div class="line paging">${tag('prev','上一题','bare','W')}<small>切题不计分</small>${tag('skip','下一题','bare','S')}</div>`:''}
  ${revealed&&!s.feedback?'<small>按看答案前的表现自评。只跟读了答案，请选「没想起」。</small>':''}`;
  main.innerHTML=title(s.title,s.kind==='daily'?'从留言里练一句自己的回答。':'每项能力分别排期，重听不影响成绩。')+panel(body,reviewAside(c,t));
  bind('hint',()=>{c.hint=true;persist();render()});
@@ -4139,8 +4139,10 @@ document.addEventListener('keydown',e=>{
    const choice=main.querySelectorAll('[data-pick],#drawing button')[Number(k)-1];
    if(choice){e.preventDefault();choice.click()}return;
  }
- const id=({' ':'play',r:'repeat',w:'repeat',s:'repeat',h:'hint',v:$('showInfo')?'showInfo':$('giveup')?'giveup':'reveal',
-   l:'pass',z:'undo',j:'ok',k:$('giveup')?'giveup':'miss',a:s?.feedback?'undo':'prev',d:$('next')?'next':'skip',m:'tools',f:'star',e:'done'})[k];
+ const back=s?.feedback?'undo':'prev',forward=$('next')?'next':'skip';
+ const id=({' ':'play',r:'repeat',w:e.shiftKey?'repeat':back,s:e.shiftKey?'repeat':forward,
+   arrowleft:back,arrowright:forward,arrowup:'repeat',arrowdown:'repeat',h:'hint',v:$('showInfo')?'showInfo':$('giveup')?'giveup':'reveal',
+   l:'pass',z:'undo',j:'ok',k:$('giveup')?'giveup':'miss',m:'tools',f:'star',e:'done'})[k];
  if(id&&$(id)){e.preventDefault();$(id).click()}
 });
 window.addEventListener('study:updated',e=>{

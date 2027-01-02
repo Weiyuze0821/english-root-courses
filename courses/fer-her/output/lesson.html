@@ -244,7 +244,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
  #s-dock .s-icon:not(#s-help){width:auto;font-size:18px}
  #s-dock #s-info{padding-inline:5px;text-align:center}
  .s-line-keys{display:inline;margin-left:10px;color:#5d7167;font-size:13px;font-weight:450;letter-spacing:0}
- .transcript::before{content:"W / S 或 ↑ ↓ 切句 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
+ .transcript::before{content:"Shift + W / S 或 ↑ ↓ 切句 · 数字键点读";font:450 13px/1.5 system-ui;color:#5d7167;padding-left:14px}
  .picture[data-keycap]{position:relative}
  .picture[data-keycap]::after{position:absolute;top:7px;right:7px}
  .picture[data-keycap]{padding-right:32px}
@@ -1492,7 +1492,7 @@ window.rootSceneRenderer.getAudio=id=>audioData[id]||'';
             <button id="replay" type="button" aria-keyshortcuts="Shift+R">从头重播</button>
           </div>
         </article>
-        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" data-keycap="A" aria-keyshortcuts="ArrowLeft A" title="上一阶段（← / A）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" data-keycap="D" aria-keyshortcuts="ArrowRight D" title="下一阶段（→ / D）">下一阶段 →</button></nav>
+        <nav class="step-controls" aria-label="按顺序学习"><button type="button" id="previous-step" data-keycap="W" aria-keyshortcuts="ArrowLeft W" title="上一阶段（← / W）">← 上一阶段</button><span class="step-hint" id="step-hint"></span><button type="button" id="next-step" data-keycap="S" aria-keyshortcuts="ArrowRight S" title="下一阶段（→ / S）">下一阶段 →</button></nav>
       </main>
     </div>
     <footer class="footer-note bounds"><span id="course-subtitle"></span><span>自动保留学习位置</span><button id="lesson-help" type="button">快捷键 ?</button></footer>
@@ -1881,11 +1881,11 @@ window.Study = (() => {
       ...(base?[['T','选择词或例句加入智能复习']]:[]),
       ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
       ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
-      ...(round?[['本轮 A / D','上 / 下一张，不退出复习']]:[]),
+      ...(round?[['本轮 W / S','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
-        ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
+        ['W / S · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
-        ['W / S · ↑ ↓ · 1–9',cfg.lineHelp]
+        ['Shift + W / S · ↑ ↓ · 1–9',cfg.lineHelp]
       ]),
       ['C','切换中文，按住临时查看'],['F · E','收藏 / 已复习'],
       ['J · K · L','熟悉 / 不熟悉 / 待复习'],['Z','撤销上次标记'],['V','自测揭晓 / 再次遮住'],
@@ -2064,18 +2064,24 @@ window.Study = (() => {
     else if(key==='?'&&!e.metaKey)fn=help;
     else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
     else if(studying()){
-      const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
-      const vertical=['arrowup','w'].includes(key)?-1:['arrowdown','s'].includes(key)?1:0;
-      if(round&&dir&&!e.shiftKey)fn=()=>move(dir);
-      else if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
-      else if(e.metaKey)return;
+      const ws=key==='w'?-1:key==='s'?1:0;
+      const horizontal=key==='arrowleft'?-1:key==='arrowright'?1:0;
+      const dir=horizontal||ws;
+      const line=key==='arrowup'?-1:key==='arrowdown'?1:0;
+      if(e.metaKey){
+        // Never capture browser shortcuts such as Cmd+W and Cmd+S.
+        const word=horizontal||(key==='a'?-1:key==='d'?1:0);
+        if(!cfg.root||!word||e.shiftKey)return;
+        fn=()=>move(word);
+      }
+      else if(dir&&!e.shiftKey)fn=()=>cfg.root&&!round?cfg.step(dir):move(dir);
+      else if(e.shiftKey&&ws)fn=()=>cfg.line(ws);
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
         if(key==='enter'&&cfg.explain&&!(keyboardFocus&&target.closest('button,a')))fn=cfg.explain;
         else if(key==='b'&&cfg.runList)fn=cfg.runList;
         else if(key==='t'&&base)fn=enroll;
-        else if(dir)fn=()=>move(dir);
-        else if(vertical)fn=()=>cfg.line(vertical);
+        else if(line)fn=()=>cfg.line(line);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
         else fn=({c:startPeek,r:cfg.replay,f:()=>mark('star'),e:()=>mark('done'),j:()=>mark('easy'),
