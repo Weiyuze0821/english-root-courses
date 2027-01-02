@@ -85,7 +85,13 @@ h3{font-size:16px}.entry{min-height:48px;border-bottom:1px solid #e9ede7;gap:9px
 .family{padding:14px 0 0;font-size:15px}
 .reviewrow{margin-top:17px}.reviewrow button{color:var(--pine);border-color:#9fbba7}
 #done[aria-pressed=true]{background:var(--soft);border-color:transparent}
-.cover{font-size:14px;color:#4b6253;background:#eaf0e7;border-radius:7px;padding:3px 10px;min-height:32px;border:none}
+.cover{width:44px;min-height:28px;padding:0;border:0;background:transparent;border-radius:9px;vertical-align:middle;color:#789286}
+.cover::before{content:"";width:4px;height:4px;background:currentColor;box-shadow:-7px 0,7px 0;border-radius:50%}
+.hint .cover{color:#a58064}
+.cover:is(:active,:focus-visible){color:var(--pine);background:var(--soft)}
+@media(hover:hover){.cover:hover{color:var(--pine);background:var(--soft)}}
+#s-dock #s-zh .s-zh-label{display:none}
+#s-zh svg,#mask svg{width:19px;height:19px;pointer-events:none}
 .masked .zh:not(.open)>span,.zh.open .cover,body:not(.masked) .cover{display:none}
 
 #status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#713e20;color:#fff;padding:10px 15px;border-radius:10px;z-index:5;pointer-events:none;min-width:min(330px,90vw)}
@@ -239,7 +245,7 @@ dialog h2{font-size:21px}#closePicker{border:none;font-size:25px;padding:0 9px;l
  .chooseLine{min-width:0}
  article{border:0;box-shadow:none;padding:6px var(--gutter) 16px;border-radius:0}
  .wordhead{font-size:13px;min-height:44px}
- #mask{padding:4px 8px;margin-right:-8px;border:none;color:var(--pine);font-weight:500}
+ #mask{padding:4px 8px;min-width:44px;border:none;color:var(--pine)}
  .wordtitle{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;margin:3px 0 13px}
  .wordtitle h2{font:700 clamp(32px,9.8vw,41px)/1.14 system-ui;letter-spacing:-.045em;grid-column:1;overflow-wrap:anywhere}
  #card .wordtitle .player{grid-column:1/-1;justify-self:start;min-height:0;padding:0;background:none}
@@ -623,6 +629,8 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 <symbol id="pauseClip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.5 6v12m7-12v12"/></symbol>
 <symbol id="playClip" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="eyeOff" viewBox="0 0 24 24"><path d="m3 3 18 18M9 4.6Q16 2.4 22 12l-3 3.8M15 19.4Q8 21.6 2 12l3.3-4.3M9.6 9.6a3.4 3.4 0 0 0 4.8 4.8"/></symbol>
 </svg>
 <main>
 <div class="top">
@@ -663,7 +671,7 @@ body.study-active #detail .s-selected,.entry.s-selected,.family .s-selected{back
 <article>
 <div class="spread wordhead">
 <div class="line"><span class="phone" id="phonePosition"></span><span id="number"></span></div>
-<div class="line"><button id="mask" data-keycap="C" aria-pressed="false">遮住中文</button><button id="favorite" data-keycap="F" title="收藏（F）" aria-label="加入重点词" aria-pressed="false"><svg><use href="#star"/></svg></button></div>
+<div class="line"><button id="mask" data-keycap="C" aria-label="遮住中文" aria-pressed="false"></button><button id="favorite" data-keycap="F" title="收藏（F）" aria-label="加入重点词" aria-pressed="false"><svg><use href="#star"/></svg></button></div>
 </div>
 <div id="card"></div>
 <div class="spread reviewrow"><button id="done" data-keycap="E" title="标记已复习（E）" aria-pressed="false">标记已复习</button><span id="book" class="muted"></span></div>
@@ -1959,14 +1967,18 @@ function onRoute(){
 }
 window.addEventListener('hashchange',onRoute);
 
-function zh(text,label='看中文'){
-  return '<span class="zh"><button class="cover">'+label+'</button><span>'+esc(text)+'</span></span>';
+function zh(text,label='揭晓中文释义'){
+  return '<span class="zh"><button type="button" class="cover" aria-label="'+esc(label)+'" title="'+esc(label)+'"></button><span>'+esc(text)+'</span></span>';
 }
 function cover(){
   document.body.classList.toggle('masked',masked);
   $('#card h2').dataset.studyTerm=current.word;
   $('#mask').setAttribute('aria-pressed',masked);
-  $('#mask').textContent=masked?'显示中文':'遮住中文';
+  for(const button of [$('#mask'),$('#s-zh')]){
+    button.querySelector('use')?.setAttribute('href',masked?'#eyeOff':'#eye');
+    button.title=(masked?'显示全部中文':'遮住全部中文')+'（C，长按临时查看）';
+    button.setAttribute('aria-pressed',String(masked));
+  }
   document.querySelectorAll('.zh.open').forEach(x=>x.classList.remove('open'));
   if(selectedRow!==null&&phone.matches&&player.busy()){
     const active=$('#card [aria-current]');
@@ -2104,7 +2116,7 @@ $('#jump').onchange=e=>{
 $('#done').onclick=()=>{flip(done,current.id);markers();};
 $('#favorite').onclick=()=>{flip(stars,current.id);markers();};
 $('#mask').classList.add('study-hold');
-$('#mask').title='切换中文（C），按住临时查看';
+$('#mask').innerHTML=icon('eye');
 $('#mask').onclick=()=>{masked=!masked;state.masked=masked;cover();save();Study.refreshMode();Study.update()};
 // Releasing a long press above the dialog can otherwise tap its backdrop.
 $('#card').addEventListener('touchend',e=>{
@@ -2112,9 +2124,10 @@ $('#card').addEventListener('touchend',e=>{
 },{passive:false});
 $('#card').onclick=e=>{
   if(e.target.closest('#explain')){toggleGuide();return}
-  if(e.target.matches('.cover')){
-    e.target.parentNode.classList.add('open');
-    const row=e.target.closest('.entry');
+  const revealButton=e.target.closest('.cover');
+  if(revealButton){
+    revealButton.parentNode.classList.add('open');
+    const row=revealButton.closest('.entry');
     if(row)followRow(row);
     return;
   }
@@ -2240,6 +2253,7 @@ for(const [id,label] of [['prev','上一词'],['next','下一词']]){
   $('#s-'+id).setAttribute('aria-label',label);
   $('#s-'+id).title=label+' ('+(id==='prev'?'←':'→')+')';
 }
+$('#s-zh .s-zh-label').insertAdjacentHTML('afterend',icon('eye'));
 onRoute();
 if(Study.base){
   const add=document.createElement('button');
