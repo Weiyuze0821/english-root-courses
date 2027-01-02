@@ -189,6 +189,7 @@ window.StudyCloud=(()=>{
      const now=snapshot();
      const final=merge(local,remote.data,now);
      if(!eq(final,now))apply(final);
+     account.identity=remote.identity;
      account.base=remote.data;
      account.synced=Date.now();
      account.revision=remote.revision;
@@ -213,14 +214,28 @@ window.StudyCloud=(()=>{
    }).catch(e=>update({message:'待同步',reason:e.message})).finally(()=>pending=null);
    return pending;
  }
+ const toHex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ const sha=async bytes=>new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ const digest=text=>sha(new TextEncoder().encode(text));
  async function connect(code){
+   if(!code.startsWith('ES1.')){
+     const name=code.trim().toLowerCase();
+     if(!/^[a-z0-9_-]{3,48}$/.test(name))throw Error('请输入正确的同步账号。');
+     const token=toHex(await digest('english-study:login:v1:'+name));
+     code='ES1.xsnxknfmcydtqfbfjnyx.sb_publishable_urxzTWDFpFNK-oeDdXU0sw_6xsUwBMG.'+token;
+   }
    return lock(async()=>{
      const a=await storage();
      parse(code);
      if(a.code&&a.code!==code)throw Error('请先退出当前账号。');
-     const id=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.split('.').at(-1)));
-     const owner=Array.from(new Uint8Array(id)).join('.');
-     if(a.owner&&a.owner!==owner)throw Error('本机进度属于另一私密账号，请用独立浏览器资料登录。');
+     const id=await digest(parse(code).token);
+     const owner=Array.from(id).join('.');
+     // A previously signed-out browser may have used the other login method.
+     if(a.owner&&a.owner!==owner){
+       const identity=a.identity||toHex(await sha(Uint8Array.from(a.owner.split('.'),Number)));
+       const remote=await rpc(code);
+       if(!identity||remote.identity!==identity)throw Error('本机进度属于另一账号，请用独立浏览器资料登录。');
+     }
      await reconcile({...a,owner,code,backup:a.backup||snapshot()});
    });
  }
@@ -361,16 +376,17 @@ window.StudyCloud=(()=>{
    const account=$('account').value.trim();
    $('connect').disabled=true;$('syncMessage').textContent='正在连接…';
    try{
-     await api.connect(account);$('account').value='';$('accountFile').value='';
+     await api.connect(account);$('account').value='';$('account').type='text';$('accountFile').value='';
      $('syncMessage').textContent='本机进度已合并。';
    }catch(e){
      $('syncMessage').textContent=e.name==='TypeError'?'连接失败，请检查网络和项目状态。':e.message;
    }finally{$('connect').disabled=false}
  };
+ $('account').oninput=()=>{$('account').type=$('account').value.startsWith('ES1.')?'password':'text'};
  $('accountFile').onchange=async e=>{
    const f=e.target.files[0];if(!f)return;
    if(f.size>1024){$('syncMessage').textContent='请选用专属账号文件。';return}
-   $('account').value=(await f.text()).trim();$('syncMessage').textContent='已读取，请点「登录并合并」。';
+   $('account').type='password';$('account').value=(await f.text()).trim();$('syncMessage').textContent='已读取，请点「登录并同步」。';
  };
  $('logout').onclick=async()=>{await api.disconnect();$('syncMessage').textContent='本机已退出，保留学习记录。'};
  $('sync').onclick=()=>api.sync();
