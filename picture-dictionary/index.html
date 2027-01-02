@@ -548,7 +548,7 @@ window.Study = (() => {
       ...(base?[['T','选择词或例句加入智能复习']]:[]),
       ...(cfg.explain?[['Enter','展开 / 收起英文释义讲解'],['B','播放 / 停止所选连播']]:[]),
       ...(base&&cfg.explain?[['Q','本组测试 · 选义和拼写']]:[]),
-      ...(round?[['本轮 A / D','上 / 下一张，不退出复习']]:[]),
+      ...(round?[[cfg.wsMovesWords?'本轮 W / S':'本轮 A / D','上 / 下一张，不退出复习']]:[]),
       ...(cfg.navigationHelp || [
         ['A / D · ← →',rootPage?'切换阶段':'切换单词'],
         ...(rootPage?[['⌘← → · ⌘A D','切换单词']]:[]),
@@ -731,18 +731,24 @@ window.Study = (() => {
     else if(key==='?'&&!e.metaKey)fn=help;
     else if(key==='escape')fn=()=>{cancelPreview();if(focus)setFocus(false);cfg.stop?.()};
     else if(studying()){
-      const dir=['arrowleft','a'].includes(key)?-1:['arrowright','d'].includes(key)?1:0;
-      const vertical=['arrowup','w'].includes(key)?-1:['arrowdown','s'].includes(key)?1:0;
+      if(cfg.wsMovesWords&&e.metaKey)return;
+      const ws=key==='w'?-1:key==='s'?1:0;
+      const ad=key==='a'?-1:key==='d'?1:0;
+      const horizontal=key==='arrowleft'?-1:key==='arrowright'?1:0;
+      const vertical=key==='arrowup'?-1:key==='arrowdown'?1:0;
+      const dir=horizontal||(cfg.wsMovesWords?ws:ad);
+      const line=vertical||(cfg.wsMovesWords?0:ws);
       if(round&&dir&&!e.shiftKey)fn=()=>move(dir);
       else if(cfg.root&&dir&&!e.shiftKey)fn=()=>e.metaKey?move(dir):cfg.step(dir);
       else if(e.metaKey)return;
+      else if(cfg.wsMovesWords&&e.shiftKey&&ws)fn=()=>cfg.line(ws);
       else if(e.shiftKey&&key==='r')fn=cfg.stage;
       else if(!e.shiftKey){
         if(key==='enter'&&cfg.explain&&!(keyboardFocus&&target.closest('button,a')))fn=cfg.explain;
         else if(key==='b'&&cfg.runList)fn=cfg.runList;
         else if(key==='t'&&base)fn=enroll;
         else if(dir)fn=()=>move(dir);
-        else if(vertical)fn=()=>cfg.line(vertical);
+        else if(line)fn=()=>cfg.line(line);
         else if(/^[1-9]$/.test(key))fn=()=>cfg.pick(+key-1);
         else if(key===' '&&!(target.closest('button,a')&&target.matches(':focus-visible')&&keyboardFocus))fn=cfg.toggle;
         else fn=({c:startPeek,r:cfg.replay,f:()=>mark('star'),e:()=>mark('done'),j:()=>mark('easy'),
